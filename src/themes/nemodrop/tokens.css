@@ -1,0 +1,155 @@
+:root {
+  --ref-ink-0: oklch(1 0 0);
+  --ref-ink-50: oklch(0.972 0.004 260);
+  --ref-ink-100: oklch(0.945 0.006 260);
+  --ref-ink-150: oklch(0.92 0.008 260);
+  --ref-ink-200: oklch(0.89 0.01 260);
+  --ref-ink-300: oklch(0.82 0.013 260);
+  --ref-ink-400: oklch(0.7 0.017 260);
+  --ref-ink-500: oklch(0.585 0.02 260);
+  --ref-ink-600: oklch(0.48 0.022 260);
+  --ref-ink-700: oklch(0.385 0.022 260);
+  --ref-ink-800: oklch(0.3 0.02 260);
+  --ref-ink-850: oklch(0.255 0.018 260);
+  --ref-ink-900: oklch(0.215 0.016 260);
+  --ref-ink-925: oklch(0.19 0.014 260);
+  --ref-ink-950: oklch(0.165 0.012 260);
+  --ref-ink-1000: oklch(0.135 0.01 260);
+  --ref-cobalt-50: oklch(0.97 0.018 265);
+  --ref-cobalt-100: oklch(0.935 0.04 265);
+  --ref-cobalt-300: oklch(0.785 0.125 265);
+  --ref-cobalt-400: oklch(0.69 0.17 265);
+  --ref-cobalt-500: oklch(0.605 0.2 265);
+  --ref-cobalt-600: oklch(0.535 0.215 265);
+  --ref-cobalt-700: oklch(0.465 0.195 265);
+  --ref-cobalt-900: oklch(0.3 0.11 265);
+  --ref-mint-400: oklch(0.77 0.14 178);
+  --ref-mint-600: oklch(0.58 0.115 178);
+  --ref-coral-50: oklch(0.97 0.018 25);
+  --ref-coral-400: oklch(0.71 0.165 25);
+  --ref-coral-500: oklch(0.635 0.2 25);
+  --ref-coral-600: oklch(0.565 0.205 25);
+  --ref-coral-700: oklch(0.49 0.18 25);
+  --ref-amber-400: oklch(0.83 0.15 80);
+  --ref-amber-600: oklch(0.67 0.15 62);
+  --ref-font-size-12: 0.75rem;
+  --ref-font-size-13: 0.8125rem;
+  --ref-font-size-15: 0.9375rem;
+  --ref-radius-4: 4px;
+  --ref-radius-6: 6px;
+  --ref-radius-10: 10px;
+  --ref-radius-12: 12px;
+  --ref-radius-16: 16px;
+  --ref-duration-120: 120ms;
+}
+:root {
+  --sys-color-background: var(--ref-ink-50);
+  --sys-color-card: var(--ref-ink-0);
+  --sys-color-muted: var(--ref-ink-50);
+  --sys-color-accent: var(--ref-ink-100);
+  --sys-color-popover: var(--ref-ink-0);
+  --sys-color-foreground: var(--ref-ink-950);
+  --sys-color-muted-foreground: var(--ref-ink-600);
+  --sys-color-subtle-foreground: var(--ref-ink-500);
+  --sys-color-border-subtle: var(--ref-ink-150);
+  --sys-color-border: var(--ref-ink-200);
+  --sys-color-border-strong: var(--ref-ink-300);
+  --sys-color-primary: var(--ref-cobalt-600);
+  --sys-color-primary-hover: var(--ref-cobalt-700);
+  --sys-color-primary-soft: var(--ref-cobalt-50);
+  --sys-color-primary-soft-hover: var(--ref-cobalt-100);
+  --sys-color-primary-soft-foreground: var(--ref-cobalt-700);
+  --sys-color-primary-foreground: var(--ref-ink-0);
+  --sys-color-success: var(--ref-mint-600);
+  --sys-color-destructive: var(--ref-coral-600);
+  --sys-color-destructive-soft: var(--ref-coral-50);
+  --sys-color-destructive-foreground: var(--ref-ink-0);
+  --sys-color-destructive-hover: var(--ref-coral-700);
+  --sys-color-warning: var(--ref-amber-600);
+  --sys-color-ring: var(--ref-cobalt-500);
+  --sys-shadow-xs: 0 1px 2px 0
+    color-mix(in oklch, var(--ref-ink-900) 7%, transparent);
+  --sys-shadow-raised:
+    0 1px 2px color-mix(in oklch, var(--ref-ink-900) 5%, transparent),
+    0 4px 12px -2px color-mix(in oklch, var(--ref-ink-900) 6%, transparent);
+  --sys-shadow-overlay:
+    0 4px 12px color-mix(in oklch, var(--ref-ink-1000) 8%, transparent),
+    0 32px 64px -16px color-mix(in oklch, var(--ref-ink-1000) 28%, transparent);
+  --sys-shadow-brand:
+    0 1px 2px color-mix(in oklch, var(--ref-cobalt-900) 22%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 18%, transparent);
+  --sys-radius-xs: var(--ref-radius-4);
+  --sys-radius-sm: var(--ref-radius-6);
+  --sys-radius-control: var(--ref-radius-10);
+  --sys-radius-tile: var(--ref-radius-12);
+  --sys-radius-panel: var(--ref-radius-16);
+  --sys-text-body: var(--ref-font-size-15);
+  --sys-text-label: var(--ref-font-size-13);
+  --sys-text-caption: var(--ref-font-size-12);
+  --sys-motion-fast: var(--ref-duration-120);
+}
+.dark {
+  --sys-color-background: var(--ref-ink-1000);
+  --sys-color-card: var(--ref-ink-925);
+  --sys-color-muted: var(--ref-ink-950);
+  --sys-color-accent: var(--ref-ink-850);
+  --sys-color-popover: var(--ref-ink-900);
+  --sys-color-foreground: var(--ref-ink-50);
+  --sys-color-muted-foreground: var(--ref-ink-400);
+  --sys-color-subtle-foreground: var(--ref-ink-500);
+  --sys-color-border-subtle: var(--ref-ink-850);
+  --sys-color-border: var(--ref-ink-800);
+  --sys-color-border-strong: var(--ref-ink-700);
+  --sys-color-primary: var(--ref-cobalt-500);
+  --sys-color-primary-hover: var(--ref-cobalt-400);
+  --sys-color-primary-soft: color-mix(
+    in oklch,
+    var(--ref-cobalt-500) 16%,
+    transparent
+  );
+  --sys-color-primary-soft-hover: color-mix(
+    in oklch,
+    var(--ref-cobalt-500) 24%,
+    transparent
+  );
+  --sys-color-primary-soft-foreground: var(--ref-cobalt-300);
+  --sys-color-primary-foreground: var(--ref-ink-0);
+  --sys-color-success: var(--ref-mint-400);
+  --sys-color-destructive: var(--ref-coral-400);
+  --sys-color-destructive-soft: color-mix(
+    in oklch,
+    var(--ref-coral-500) 14%,
+    transparent
+  );
+  --sys-color-destructive-hover: var(--ref-coral-400);
+  --sys-color-warning: var(--ref-amber-400);
+  --sys-color-ring: var(--ref-cobalt-400);
+  --sys-shadow-xs: 0 1px 2px 0 color-mix(in oklch, black 30%, transparent);
+  --sys-shadow-raised:
+    inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 4%, transparent),
+    0 1px 2px color-mix(in oklch, black 40%, transparent);
+  --sys-shadow-overlay:
+    inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 5%, transparent),
+    0 32px 64px -16px color-mix(in oklch, black 70%, transparent);
+  --sys-shadow-brand:
+    0 1px 2px color-mix(in oklch, black 40%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 16%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sys-motion-fast: 0ms;
+  }
+}
+:root {
+  --comp-control-h-sm: 2rem;
+  --comp-control-h-md: 2.5rem;
+  --comp-control-h-lg: 3rem;
+  --comp-control-radius: var(--sys-radius-control);
+  --comp-panel-radius: var(--sys-radius-panel);
+  --comp-panel-padding: 1.25rem;
+}
+@media (min-width: 40rem) {
+  :root {
+    --comp-panel-padding: 1.5rem;
+  }
+}

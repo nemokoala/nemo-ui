@@ -1,0 +1,66 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "./tokens.css";
+@source "../../components";
+@source "../../../stories";
+@source "./appearance.ts";
+@custom-variant dark (&:is(.dark *));
+@theme inline {
+  --color-background: var(--sys-color-background);
+  --color-foreground: var(--sys-color-foreground);
+  --color-card: var(--sys-color-card);
+  --color-card-foreground: var(--sys-color-foreground);
+  --color-popover: var(--sys-color-popover);
+  --color-popover-foreground: var(--sys-color-foreground);
+  --color-primary: var(--sys-color-primary);
+  --color-primary-foreground: var(--sys-color-primary-foreground);
+  --color-primary-soft: var(--sys-color-primary-soft);
+  --color-primary-soft-foreground: var(--sys-color-primary-soft-foreground);
+  --color-secondary: var(--sys-color-muted);
+  --color-secondary-foreground: var(--sys-color-foreground);
+  --color-muted: var(--sys-color-muted);
+  --color-muted-foreground: var(--sys-color-muted-foreground);
+  --color-accent: var(--sys-color-accent);
+  --color-accent-foreground: var(--sys-color-foreground);
+  --color-destructive: var(--sys-color-destructive);
+  --color-destructive-foreground: var(--sys-color-destructive-foreground);
+  --color-border: var(--sys-color-border);
+  --color-input: var(--sys-color-border);
+  --color-ring: var(--sys-color-ring);
+  --color-success: var(--sys-color-success);
+  --color-warning: var(--sys-color-warning);
+  --color-primary-hover: var(--sys-color-primary-hover);
+  --color-primary-soft-hover: var(--sys-color-primary-soft-hover);
+  --color-destructive-hover: var(--sys-color-destructive-hover);
+  --color-destructive-soft: var(--sys-color-destructive-soft);
+  --color-subtle-foreground: var(--sys-color-subtle-foreground);
+  --color-border-subtle: var(--sys-color-border-subtle);
+  --color-border-strong: var(--sys-color-border-strong);
+  --radius-xs: var(--sys-radius-xs);
+  --radius-sm: var(--sys-radius-sm);
+  --radius-md: var(--sys-radius-control);
+  --radius-lg: var(--sys-radius-tile);
+  --radius-xl: var(--sys-radius-panel);
+  --text-xs: var(--sys-text-caption);
+  --text-sm: var(--sys-text-label);
+  --text-base: var(--sys-text-body);
+  --text-xs--line-height: 1.45;
+  --text-sm--line-height: 1.4;
+  --text-base--line-height: 1.6;
+  --shadow-brand: var(--sys-shadow-brand);
+  --shadow-xs: var(--sys-shadow-xs);
+  --shadow-sm: var(--sys-shadow-raised);
+  --shadow-lg: var(--sys-shadow-overlay);
+  --shadow-md: var(--sys-shadow-overlay);
+  --font-sans: "IBM Plex Sans KR", system-ui, sans-serif;
+  --radius-modal: 1.25rem;
+  --radius-check: 4px;
+}
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans text-base;
+  }
+}

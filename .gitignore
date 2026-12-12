@@ -1,0 +1,16 @@
+node_modules/
+storybook-static/
+dist/
+coverage/
+.cache/
+.vite/
+*.tsbuildinfo
+*.log
+.env*
+.npmrc
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

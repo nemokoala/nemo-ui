@@ -1,0 +1,65 @@
+.demo {
+  min-height: 100vh;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+.demo h1 {
+  font-size: 1.75em;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.demo h2 {
+  font-size: 1.125em;
+  font-weight: 600;
+}
+.demo small {
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+}
+.demo section,
+.fields,
+.demo .tokens {
+  display: grid;
+  gap: 1rem;
+}
+.demo section {
+  max-width: 64rem;
+  margin: auto;
+}
+.demo .row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.demo .columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  gap: 1.5rem;
+}
+.demo label {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 500;
+}
+.demo .sample {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+}
+.demo .chip {
+  height: 2rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+}
+.demo [data-slot="card"] {
+  padding-inline: var(--comp-panel-padding, 1.5rem);
+}
+.demo [role="alert"] {
+  color: var(--destructive, var(--sys-color-destructive));
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
