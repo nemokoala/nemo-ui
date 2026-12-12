@@ -45,7 +45,7 @@ npm run typecheck
 npm run build-storybook
 ```
 
-main에 반영하면 GitHub Actions가 위 검사를 수행하고 정적 Storybook을 GitHub Pages에 배포합니다. 앱 반영은 각 프로젝트에서 별도로 실행합니다.
+공개 배포는 저장소 쓰기 권한이 있는 개인 GitHub 계정으로 npm run deploy를 실행합니다. 동기화 테스트, 타입 검사와 정적 빌드가 통과하면 결과물만 gh-pages 브랜치에 올립니다. GitHub Pages가 이 브랜치의 루트에서 게시합니다. npm run deploy -- --dry-run으로 푸시 없이 변경량을 확인할 수 있습니다. main에 푸시하는 것만으로는 웹사이트가 갱신되지 않습니다. 앱 반영은 각 프로젝트에서 별도로 실행합니다.
 
 ```sh
 npm run ui:update
