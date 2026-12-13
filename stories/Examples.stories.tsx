@@ -30,11 +30,30 @@ import {
   TabsTrigger,
   Textarea,
 } from "../src";
+import { sectionPage } from "./docs/page";
+import guide from "./docs/examples.md?raw";
 
 export default {
   title: "Examples",
   tags: ["autodocs"],
-  parameters: { layout: "centered" },
+  parameters: {
+    layout: "centered",
+    docs: {
+      page: sectionPage(guide, () => [
+        { section: "intro" },
+        { section: "dialog", story: Confirm },
+        { section: "options", story: Options },
+        { section: "tabs", story: Navigation },
+        { section: "list", story: List },
+        { section: "actions", story: Actions },
+        { section: "status", story: Status },
+      ]),
+      description: {
+        component:
+          "여러 컴포넌트를 함께 쓰는 예시입니다. 따로 문서가 없는 Dialog, Select, Label, Tabs, DataTable의 사용법도 여기에 있습니다.",
+      },
+    },
+  },
 } satisfies Meta;
 type Story = StoryObj;
 export const Actions: Story = {
@@ -108,17 +127,22 @@ export const Options: Story = {
       <Label>
         <Switch /> 알림
       </Label>
-      <Select defaultValue="ko">
-        <SelectTrigger aria-label="언어">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="ko">한국어</SelectItem>
-          <SelectItem value="en">English</SelectItem>
-        </SelectContent>
-      </Select>
-      <Label htmlFor="note">메모</Label>
-      <Textarea id="note" placeholder="내용을 입력하세요" />
+      <div className="grid gap-2">
+        <Label htmlFor="language">언어</Label>
+        <Select defaultValue="ko">
+          <SelectTrigger id="language">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="ko">한국어</SelectItem>
+            <SelectItem value="en">English</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+      <div className="grid gap-2">
+        <Label htmlFor="note">메모</Label>
+        <Textarea id="note" placeholder="내용을 입력하세요" />
+      </div>
     </div>
   ),
 };

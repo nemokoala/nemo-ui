@@ -1,0 +1,46 @@
+{
+  "$comment": "테마별로 앱에 들어가는 파일. 키는 앱 기준 경로, 값은 이 저장소의 원본. scripts/nemo-ui.mjs가 읽는다. 구조가 바뀌면 version을 올린다.",
+  "version": 2,
+  "themes": {
+    "imagen": {
+      "components/ui/button.tsx": "src/components/ui/button.tsx",
+      "components/ui/input.tsx": "src/components/ui/input.tsx",
+      "components/ui/card.tsx": "src/components/ui/card.tsx",
+      "components/ui/textarea.tsx": "src/components/ui/textarea.tsx",
+      "components/ui/badge.tsx": "src/components/ui/badge.tsx",
+      "components/ui/checkbox.tsx": "src/components/ui/checkbox.tsx",
+      "components/ui/data-table.tsx": "src/components/ui/data-table.tsx",
+      "components/ui/dialog.tsx": "src/components/ui/dialog.tsx",
+      "components/ui/label.tsx": "src/components/ui/label.tsx",
+      "components/ui/loading-button.tsx": "src/components/ui/loading-button.tsx",
+      "components/ui/plain-button.tsx": "src/components/ui/plain-button.tsx",
+      "components/ui/select.tsx": "src/components/ui/select.tsx",
+      "components/ui/skeleton.tsx": "src/components/ui/skeleton.tsx",
+      "components/ui/sliding-indicator.tsx": "src/components/ui/sliding-indicator.tsx",
+      "components/ui/switch.tsx": "src/components/ui/switch.tsx",
+      "components/ui/table.tsx": "src/components/ui/table.tsx",
+      "components/ui/tabs.tsx": "src/components/ui/tabs.tsx",
+      "components/ui/appearance.ts": "src/themes/imagen/appearance.ts",
+      "styles/nemo.css": "src/themes/imagen/tokens.css",
+      "scripts/nemo-ui.mjs": "scripts/nemo-ui.mjs"
+    },
+    "nemodrop": {
+      "components/ui/button.tsx": "src/components/ui/button.tsx",
+      "components/ui/input.tsx": "src/components/ui/input.tsx",
+      "components/ui/card.tsx": "src/components/ui/card.tsx",
+      "components/ui/textarea.tsx": "src/components/ui/textarea.tsx",
+      "components/ui/appearance.ts": "src/themes/nemodrop/appearance.ts",
+      "styles/nemo.css": "src/themes/nemodrop/tokens.css",
+      "scripts/nemo-ui.mjs": "scripts/nemo-ui.mjs"
+    },
+    "jukeroom": {
+      "src/components/ui/button.tsx": "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx": "src/components/ui/input.tsx",
+      "src/components/ui/card.tsx": "src/components/ui/card.tsx",
+      "src/components/ui/textarea.tsx": "src/components/ui/textarea.tsx",
+      "src/components/ui/appearance.ts": "src/themes/jukeroom/appearance.ts",
+      "src/styles/nemo.css": "src/themes/jukeroom/tokens.css",
+      "scripts/nemo-ui.mjs": "scripts/nemo-ui.mjs"
+    }
+  }
+}
