@@ -3,6 +3,8 @@
 //   node scripts/visual.mjs shoot <storybook-static> <이미지 폴더>
 //   node scripts/visual.mjs compare <기준 폴더> <새 폴더> <결과 폴더>
 // 1px 이내로 밀린 차이는 같다고 본다.
+// compare는 화면이 달라졌으면 3으로 끝난다. 그 밖의 0이 아닌 코드는 실행 오류다.
+const DIFFERENT = 3;
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";
@@ -171,7 +173,7 @@ async function compare(before, after, out) {
   writeFileSync(join(out, "report.md"), report);
   console.log(report);
   // 새 화면은 견줄 대상이 없어 통과시키고, 달라지거나 없어진 화면은 확인이 필요하다.
-  if (changed.length || removed.length) process.exit(1);
+  if (changed.length || removed.length) process.exit(DIFFERENT);
 }
 
 if (command === "shoot" && args.length === 2) await shoot(...args);
