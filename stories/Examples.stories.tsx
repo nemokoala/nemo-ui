@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 import { useState } from "react";
+import { toast } from "sonner";
 import {
   Button,
   Badge,
@@ -29,6 +30,7 @@ import {
   TabsList,
   TabsTrigger,
   Textarea,
+  Toaster,
 } from "../src";
 import { sectionPage } from "./docs/page";
 import guide from "./docs/examples.md?raw";
@@ -47,6 +49,7 @@ export default {
         { section: "list", story: List },
         { section: "actions", story: Actions },
         { section: "status", story: Status },
+        { section: "toast", story: Toast },
       ]),
       description: {
         component:
@@ -68,6 +71,31 @@ export const Actions: Story = {
       <Button variant="destructive">삭제</Button>
       <PlainButton aria-label="닫기">×</PlainButton>
       <LoadingButton loading>저장</LoadingButton>
+    </div>
+  ),
+};
+export const Toast: Story = {
+  name: "토스트",
+  render: (_, { globals }) => (
+    <div className="flex flex-wrap gap-2">
+      {/* 앱에서는 next-themes가 모드를 알려 준다. 카탈로그에서는 도구 막대의 모드를 넘긴다. */}
+      <Toaster theme={globals.mode} position="top-center" richColors />
+      <Button variant="outline" onClick={() => toast("링크를 복사했습니다")}>
+        기본
+      </Button>
+      <Button variant="outline" onClick={() => toast.success("저장했습니다")}>
+        성공
+      </Button>
+      <Button
+        variant="outline"
+        onClick={() =>
+          toast.error("올리지 못했습니다", {
+            description: "파일이 너무 큽니다.",
+          })
+        }
+      >
+        오류
+      </Button>
     </div>
   ),
 };
