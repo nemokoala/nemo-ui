@@ -483,3 +483,21 @@ test("JukeRoom 입력 placeholder는 기본·포커스 배경에서 4.5:1 이상
     }
   }
 });
+
+test("JukeRoom 기본 버튼과 강조 글자는 두 모드에서 4.5:1 이상이다", async () => {
+  const rules = parse(await read("src/themes/jukeroom/tokens.css"));
+  for (const mode of ["light", "dark"]) {
+    const map = scope(rules, mode);
+    for (const [foreground, background] of [
+      ["--comp-button-primary-fg", "--comp-button-primary-bg"],
+      ["--comp-button-primary-fg", "--comp-button-primary-bg-hover"],
+      ["--sys-color-primary", "--sys-color-background"],
+      ["--sys-color-primary", "--sys-color-card"],
+    ]) {
+      const fg = luminance(resolve(map, foreground));
+      const bg = luminance(resolve(map, background));
+      const ratio = (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+      assert.ok(ratio >= 4.5, mode + " " + background + " " + ratio.toFixed(2));
+    }
+  }
+});
