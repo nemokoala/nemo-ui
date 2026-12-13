@@ -27,7 +27,14 @@ function useTabsMotion() {
       );
     let previous = ownTabs().find((tab) => tab.matches(ACTIVE_TAB_SELECTOR));
 
-    const observer = new MutationObserver(() => {
+    const observer = new MutationObserver((records) => {
+      // 패널 안의 다른 Radix 요소도 data-state를 바꾼다. 탭이 바뀐 경우만 본다.
+      if (
+        !records.some(
+          (record) => (record.target as Element).getAttribute("role") === "tab",
+        )
+      )
+        return;
       const tabs = ownTabs();
       const current = tabs.find((tab) => tab.matches(ACTIVE_TAB_SELECTOR));
       if (!current || current === previous) return;

@@ -74,7 +74,7 @@ export const appearance = {
     tabs.TabsIndicator,
     "shadow-xs ring-1 ring-(--sys-color-border)",
   ),
-  // 사용자가 탭을 바꿀 때만 새 내용이 방향을 따라 들어온다(data-motion은 Tabs가 붙인다).
+  // 선택이 바뀔 때만 새 내용이 방향을 따라 들어온다(data-motion은 Tabs가 붙인다).
   TabsContent: cn(
     tabs.TabsContent,
     "data-[motion]:data-[state=active]:animate-in data-[motion]:data-[state=active]:duration-(--comp-tabs-content-duration) data-[motion]:data-[state=active]:ease-(--comp-tabs-indicator-ease) data-[motion]:data-[state=active]:fade-in data-[motion=backward]:data-[state=active]:slide-in-from-left-3 data-[motion=forward]:data-[state=active]:slide-in-from-right-3",
