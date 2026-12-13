@@ -1,3 +1,13 @@
+/* NemoDrop 테마 · nemo-ui에서 관리합니다. 앱에서 직접 고치지 말고 원본을 바꾼 뒤 동기화하세요.
+ *
+ * 1. 원시   --ref-*   값 자체. 컴포넌트에서 직접 쓰지 않는다.
+ * 2. 의미   --sys-*   역할 이름. 라이트·다크는 이 계층에서만 갈린다.
+ * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card 규격. 세 서비스가 같은 이름을 쓴다.
+ *
+ * 다른 토큰을 참조하는 값은 `:root, .dark`에 둔다. 일부 영역에만 `.dark`를 붙여도
+ * 그 안에서 다크 값으로 다시 계산된다. 제품 전용 토큰은 앱의 styles/tokens에 둔다. */
+
+/* ─── 1. 원시 ─────────────────────────────────────────────────────────── */
 :root {
   --ref-ink-0: oklch(1 0 0);
   --ref-ink-50: oklch(0.972 0.004 260);
@@ -42,6 +52,8 @@
   --ref-radius-16: 16px;
   --ref-duration-120: 120ms;
 }
+
+/* ─── 2. 의미 · 라이트 ────────────────────────────────────────────────── */
 :root {
   --sys-color-background: var(--ref-ink-50);
   --sys-color-card: var(--ref-ink-0);
@@ -67,6 +79,8 @@
   --sys-color-destructive-hover: var(--ref-coral-700);
   --sys-color-warning: var(--ref-amber-600);
   --sys-color-ring: var(--ref-cobalt-500);
+  /* 사진·앨범 아트 위의 글자. 사진은 테마와 상관없으므로 라이트·다크 모두 흰색이다. */
+  --sys-color-on-media: var(--ref-ink-0);
   --sys-shadow-xs: 0 1px 2px 0
     color-mix(in oklch, var(--ref-ink-900) 7%, transparent);
   --sys-shadow-raised:
@@ -84,10 +98,15 @@
   --sys-radius-tile: var(--ref-radius-12);
   --sys-radius-panel: var(--ref-radius-16);
   --sys-text-body: var(--ref-font-size-15);
+  --sys-text-body-leading: 1.6;
   --sys-text-label: var(--ref-font-size-13);
+  --sys-text-label-leading: 1.4;
   --sys-text-caption: var(--ref-font-size-12);
+  --sys-text-caption-leading: 1.45;
   --sys-motion-fast: var(--ref-duration-120);
 }
+
+/* ─── 2. 의미 · 다크 ──────────────────────────────────────────────────── */
 .dark {
   --sys-color-background: var(--ref-ink-1000);
   --sys-color-card: var(--ref-ink-925);
@@ -135,21 +154,127 @@
     0 1px 2px color-mix(in oklch, black 40%, transparent),
     inset 0 1px 0 color-mix(in oklch, var(--ref-ink-0) 16%, transparent);
 }
+
+/* NemoDrop은 보조 면과 입력 테두리를 따로 두지 않는다. 같은 역할을 가리킨다. */
+:root,
+.dark {
+  --sys-color-card-foreground: var(--sys-color-foreground);
+  --sys-color-popover-foreground: var(--sys-color-foreground);
+  --sys-color-secondary: var(--sys-color-muted);
+  --sys-color-secondary-foreground: var(--sys-color-foreground);
+  --sys-color-accent-foreground: var(--sys-color-foreground);
+  --sys-color-input: var(--sys-color-border);
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --sys-motion-fast: 0ms;
   }
 }
-:root {
+
+/* ─── 3. 컴포넌트 ─────────────────────────────────────────────────────── */
+:root,
+.dark {
+  --comp-control-h-xs: 1.75rem;
   --comp-control-h-sm: 2rem;
   --comp-control-h-md: 2.5rem;
   --comp-control-h-lg: 3rem;
   --comp-control-radius: var(--sys-radius-control);
+  --comp-control-radius-xs: var(--sys-radius-sm);
+
+  --comp-focus-ring-width: 2px;
+  --comp-focus-ring-color: var(--sys-color-ring);
+  --comp-focus-ring-offset: 2px;
+  --comp-focus-ring-offset-color: var(--sys-color-card);
+
+  --comp-button-font-weight: 600;
+  --comp-button-font-size-xs: var(--sys-text-caption);
+  --comp-button-font-size-sm: var(--sys-text-label);
+  --comp-button-font-size-md: var(--sys-text-label);
+  --comp-button-font-size-lg: var(--sys-text-body);
+  --comp-button-leading-xs: var(--sys-text-caption-leading);
+  --comp-button-leading-sm: var(--sys-text-label-leading);
+  --comp-button-leading-md: var(--sys-text-label-leading);
+  --comp-button-leading-lg: var(--sys-text-body-leading);
+  --comp-button-px-xs: 0.5rem;
+  --comp-button-px-sm: 0.75rem;
+  --comp-button-px-md: 1rem;
+  --comp-button-px-lg: 1.25rem;
+  --comp-button-py: 0px;
+  --comp-button-icon-px-xs: var(--comp-button-px-xs);
+  --comp-button-icon-px-sm: var(--comp-button-px-sm);
+  --comp-button-icon-px-md: var(--comp-button-px-md);
+  --comp-button-icon-px-lg: var(--comp-button-px-lg);
+  --comp-button-square-xs: var(--comp-control-h-xs);
+  --comp-button-square-sm: var(--comp-control-h-sm);
+  --comp-button-square-md: var(--comp-control-h-md);
+  --comp-button-square-lg: var(--comp-control-h-lg);
+  --comp-button-icon-size: 1rem;
+  --comp-button-icon-size-xs: 0.875rem;
+
+  --comp-button-primary-bg: var(--sys-color-primary);
+  --comp-button-primary-bg-hover: var(--sys-color-primary-hover);
+  --comp-button-primary-fg: var(--sys-color-primary-foreground);
+  --comp-button-primary-shadow: var(--sys-shadow-brand);
+  --comp-button-outline-bg: var(--sys-color-card);
+  --comp-button-outline-bg-hover: var(--sys-color-accent);
+  --comp-button-outline-fg: var(--sys-color-foreground);
+  --comp-button-outline-fg-hover: var(--sys-color-foreground);
+  --comp-button-outline-border: var(--sys-color-border);
+  --comp-button-outline-border-hover: var(--sys-color-border-strong);
+  --comp-button-outline-shadow: var(--sys-shadow-xs);
+  --comp-button-ghost-fg: var(--sys-color-muted-foreground);
+  --comp-button-ghost-bg-hover: var(--sys-color-accent);
+  --comp-button-ghost-fg-hover: var(--sys-color-foreground);
+  --comp-button-overlay-fg: color-mix(
+    in oklab,
+    var(--sys-color-on-media) 90%,
+    transparent
+  );
+  --comp-button-overlay-fg-hover: var(--sys-color-on-media);
+  --comp-button-overlay-bg-hover: color-mix(
+    in oklab,
+    var(--sys-color-on-media) 10%,
+    transparent
+  );
+
+  --comp-field-h: var(--comp-control-h-lg);
+  --comp-field-px: 0.875rem;
+  --comp-field-radius: var(--comp-control-radius);
+  --comp-field-font-size: var(--sys-text-body);
+  --comp-field-leading: var(--sys-text-body-leading);
+  --comp-field-bg: var(--sys-color-muted);
+  --comp-field-bg-focus: var(--sys-color-card);
+  --comp-field-border: var(--sys-color-border);
+  --comp-field-border-hover: var(--sys-color-border-strong);
+  --comp-field-border-focus: var(--sys-color-primary);
+  --comp-field-placeholder: var(--sys-color-subtle-foreground);
+  --comp-field-shadow: 0 0 #0000;
+  --comp-field-focus-ring-width: 4px;
+  --comp-field-focus-ring-color: var(--sys-color-primary-soft);
+  --comp-field-invalid-ring-color: var(--sys-color-destructive-soft);
+
+  --comp-textarea-py: 0.75rem;
+  --comp-textarea-min-h: auto;
+  --comp-textarea-radius: var(--comp-field-radius);
+  --comp-textarea-leading: 1.625;
+
   --comp-panel-radius: var(--sys-radius-panel);
   --comp-panel-padding: 1.25rem;
+  --comp-card-gap: 1.25rem;
+  --comp-card-bg: var(--sys-color-card);
+  --comp-card-fg: var(--sys-color-card-foreground);
+  --comp-card-border: var(--sys-color-border);
+  --comp-card-shadow: var(--sys-shadow-raised);
+  --comp-card-header-gap: 0.375rem;
+  --comp-card-title-font-size: 1.0625rem;
+  --comp-card-title-leading: 1.4;
+  --comp-card-title-weight: 600;
+  --comp-card-title-tracking: normal;
 }
 @media (min-width: 40rem) {
-  :root {
+  :root,
+  .dark {
     --comp-panel-padding: 1.5rem;
   }
 }

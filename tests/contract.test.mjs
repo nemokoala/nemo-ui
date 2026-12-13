@@ -1,0 +1,291 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { parse, refs, resolve, scope } from "./css.mjs";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const read = (path) => readFile(root + path, "utf8");
+const contract = JSON.parse(await read("src/tokens/contract.json"));
+const keys = (prefix, groups) =>
+  Object.entries(groups).flatMap(([group, names]) =>
+    names.map((name) => prefix + group + "-" + name),
+  );
+const sys = keys("--sys-", contract.sys);
+const comp = keys("--comp-", contract.comp);
+const layer = (name) => /^--(ref|sys|comp)-/.exec(name)?.[1] ?? "alias";
+
+for (const theme of contract.themes) {
+  const css = await read("src/themes/" + theme + "/tokens.css");
+  const rules = parse(css);
+  const names = new Set(rules.map((rule) => rule.name));
+
+  test(
+    theme + " 토큰은 공통 의미·컴포넌트 키를 빠짐없이 같은 이름으로 정의한다",
+    () => {
+      const declared = (prefix) =>
+        [...names].filter((name) => name.startsWith(prefix)).sort();
+      assert.deepEqual(declared("--sys-"), [...sys].sort());
+      assert.deepEqual(declared("--comp-"), [...comp].sort());
+      assert.deepEqual(
+        [...names].filter((name) => layer(name) === "alias").sort(),
+        [...contract.aliases[theme]].sort(),
+      );
+    },
+  );
+
+  test(theme + " 토큰은 원시 → 의미 → 컴포넌트 방향으로만 참조한다", () => {
+    const allowed = {
+      ref: [],
+      sys: ["ref", "sys"],
+      comp: ["ref", "sys", "comp"],
+      alias: ["ref", "sys"],
+    };
+    for (const rule of rules)
+      for (const ref of refs(rule.value)) {
+        assert.ok(names.has(ref), rule.name + "이 없는 " + ref + "를 참조");
+        assert.ok(
+          allowed[layer(rule.name)].includes(layer(ref)),
+          rule.name + " → " + ref,
+        );
+      }
+  });
+
+  test(theme + " 토큰은 라이트·다크 모두 값으로 풀린다", () => {
+    for (const mode of ["light", "dark"]) {
+      const map = scope(rules, mode);
+      for (const name of [...sys, ...comp, ...contract.aliases[theme]]) {
+        const value = resolve(map, name);
+        assert.ok(value, mode + " " + name + " 값 없음");
+        assert.doesNotMatch(value, /<--/, mode + " " + name + " = " + value);
+      }
+    }
+  });
+
+  // :root에서만 계산된 값은 하위의 .dark 영역에 라이트 값으로 상속된다.
+  test(
+    theme + " 토큰은 일부 영역의 .dark에서도 다크 값으로 다시 계산된다",
+    () => {
+      const covers = (rule) =>
+        rule.selectors.includes(".dark") || rule.media?.includes("prefers-");
+      const varies = new Set(
+        rules
+          .filter(
+            (r) =>
+              r.selectors.includes(".dark") && !r.selectors.includes(":root"),
+          )
+          .map((r) => r.name),
+      );
+      let grew = true;
+      while (grew) {
+        grew = false;
+        for (const rule of rules)
+          if (
+            !varies.has(rule.name) &&
+            refs(rule.value).some((r) => varies.has(r))
+          ) {
+            varies.add(rule.name);
+            grew = true;
+          }
+      }
+      const stale = rules.filter(
+        (rule) =>
+          !covers(rule) &&
+          refs(rule.value).some((ref) => varies.has(ref)) &&
+          !rules.some((other) => other.name === rule.name && covers(other)),
+      );
+      assert.deepEqual(
+        stale.map((rule) => rule.name),
+        [],
+      );
+      for (const rule of rules)
+        if (layer(rule.name) === "comp")
+          assert.ok(covers(rule), rule.name + "는 :root, .dark에 둔다");
+    },
+  );
+}
+
+test("NemoDrop 기존 키의 이름과 값을 유지한다", async () => {
+  const before = parse(await read("tests/fixtures/v1-nemodrop-tokens.css"));
+  const after = parse(await read("src/themes/nemodrop/tokens.css"));
+  for (const mode of ["light", "dark"]) {
+    const old = scope(before, mode);
+    const now = scope(after, mode);
+    for (const name of old.keys())
+      assert.equal(now.get(name), old.get(name), mode + " " + name);
+  }
+  const media = (rules, name) =>
+    rules
+      .filter((r) => r.name === name && r.media)
+      .map((r) => r.media + " " + r.value);
+  assert.deepEqual(
+    media(after, "--comp-panel-padding"),
+    media(before, "--comp-panel-padding"),
+  );
+  assert.deepEqual(
+    media(after, "--sys-motion-fast"),
+    media(before, "--sys-motion-fast"),
+  );
+});
+
+test("ImageGen 기존 변수는 같은 색과 반경으로 풀린다", async () => {
+  const before = parse(await read("tests/fixtures/v1-imagen-tokens.css"));
+  const after = parse(await read("src/themes/imagen/tokens.css"));
+  for (const mode of ["light", "dark"]) {
+    const old = scope(before, mode);
+    const now = scope(after, mode);
+    for (const name of contract.aliases.imagen)
+      assert.equal(resolve(now, name), resolve(old, name), mode + " " + name);
+  }
+});
+
+test("각 테마 appearance는 핵심 규격을 --comp-*로 읽고 크기를 하드코딩하지 않는다", async () => {
+  const required = [
+    "--comp-control-h-md",
+    "--comp-control-radius",
+    "--comp-button-font-weight",
+    "--comp-button-font-size-md",
+    "--comp-button-px-md",
+    "--comp-button-primary-bg",
+    "--comp-field-h",
+    "--comp-field-radius",
+    "--comp-field-font-size",
+    "--comp-textarea-py",
+    "--comp-panel-radius",
+    "--comp-panel-padding",
+    "--comp-card-gap",
+    "--comp-card-shadow",
+  ];
+  for (const theme of contract.themes) {
+    const source = await read("src/themes/" + theme + "/appearance.ts");
+    for (const name of required)
+      assert.ok(source.includes(name), theme + " " + name);
+    for (const [, name] of source.matchAll(/\((?:[\w-]+:)?(--comp-[\w-]+)\)/g))
+      assert.ok(comp.includes(name), theme + "의 " + name + "은 계약에 없음");
+    const sizes = source
+      .slice(source.indexOf("size: {"))
+      .split(/compoundVariants|defaultVariants/)[0]
+      .replace(/\/\/.*$/gm, "");
+    assert.doesNotMatch(
+      sizes,
+      /(?<![\w-])(?:h|px|size|rounded|text)-(?:\d|xs\b|sm\b|base\b|lg\b|md\b|xl\b)/,
+      theme + " 버튼 크기",
+    );
+  }
+});
+
+// 앱의 기본 tailwind-merge가 같은 문자열 안의 토큰 클래스를 서로 지우지 않아야 한다.
+// 예: ring-offset-(length:--x)와 ring-offset-(--y)는 기본 설정에서 하나가 사라진다.
+test("appearance의 각 클래스 묶음은 기본 tailwind-merge를 거쳐도 그대로 남는다", async () => {
+  const { twMerge } = await import("tailwind-merge");
+  assert.equal(
+    twMerge(
+      "focus-visible:ring-offset-[length:var(--comp-focus-ring-offset)] focus-visible:ring-offset-(--comp-focus-ring-offset-color)",
+    ).split(" ").length,
+    2,
+  );
+  for (const theme of contract.themes) {
+    const source = await read("src/themes/" + theme + "/appearance.ts");
+    for (const [, group] of source.matchAll(/"([^"\n]*--comp-[^"\n]*)"/g)) {
+      const before = group.split(/\s+/).filter(Boolean);
+      const after = new Set(twMerge(group).split(" "));
+      assert.deepEqual(
+        before.filter((name) => !after.has(name)),
+        [],
+        theme + ": " + group,
+      );
+    }
+  }
+});
+
+// ImageGen 기존 동작: 입력은 호출부 bg-*가 포커스 중에도 유지되고, 다크 배경·버튼 hover는
+// dark: 유틸리티라 호출부의 bg-*·hover:bg-*보다 우선한다. 다른 테마에는 적용하지 않는다.
+test("ImageGen 입력·버튼은 호출부 배경과 다크 우선순위를 기존대로 유지한다", async () => {
+  const { twMerge } = await import("tailwind-merge");
+  const source = await read("src/themes/imagen/appearance.ts");
+  const field = [
+    ...source
+      .slice(source.indexOf("const field = cn("))
+      .split(");")[0]
+      .matchAll(/"([^"]*)"/g),
+  ]
+    .map((match) => match[1])
+    .join(" ");
+  const variant = (name) =>
+    source.match(new RegExp("\\n\\s*" + name + ':\\s*"([^"]*)"'))[1];
+
+  assert.doesNotMatch(field, /focus-visible:bg-|hover:border-/);
+  for (const caller of ["bg-background", "bg-card", "bg-muted/60"]) {
+    const merged = twMerge(field, caller).split(" ");
+    assert.ok(merged.includes(caller), caller);
+    assert.ok(merged.includes("dark:bg-(--comp-field-bg)"), caller);
+  }
+  const ghost = twMerge(variant("ghost"), "hover:bg-muted").split(" ");
+  assert.ok(ghost.includes("dark:hover:bg-(--comp-button-ghost-bg-hover)"));
+  const outline = twMerge(variant("outline"), "bg-card hover:bg-muted").split(
+    " ",
+  );
+  assert.ok(outline.includes("dark:bg-(--comp-button-outline-bg)"));
+  assert.ok(outline.includes("dark:hover:bg-(--comp-button-outline-bg-hover)"));
+  assert.match(source, /default:[^}]*py-\(--comp-button-py\)/);
+  assert.match(
+    await read("src/themes/imagen/tokens.css"),
+    /--comp-button-py:\s*0\.5rem/,
+  );
+});
+
+// ImageGen 기존 outline은 hover에서 링 색을 다시 정하지 않았다. 호출부가 기본 링 색을
+// 바꾸면(좋아요 버튼의 ring-like/30 등) hover 중에도 그 색이 유지되어야 한다.
+test("ImageGen outline은 호출부가 바꾼 링 색을 hover에서 덮지 않는다", async () => {
+  const { twMerge } = await import("tailwind-merge");
+  const source = await read("src/themes/imagen/appearance.ts");
+  const outline = source.match(/\n\s*outline:\s*"([^"]*)"/)[1];
+  const classes = outline.split(" ");
+
+  assert.ok(classes.includes("ring-(--comp-button-outline-border)"));
+  assert.ok(classes.includes("dark:ring-(--comp-button-outline-border)"));
+  const merged = twMerge(outline, "ring-like/30").split(" ");
+  assert.ok(merged.includes("ring-like/30"));
+  assert.deepEqual(
+    merged.filter((name) => /^hover:ring-/.test(name)),
+    [],
+  );
+});
+
+// oklch(L C h) → WCAG 상대 휘도. 토큰 원시 값은 모두 oklch로 적는다.
+function luminance(value) {
+  const [L, C, h] = /^oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)$/
+    .exec(value)
+    .slice(1)
+    .map(Number);
+  const a = C * Math.cos((h * Math.PI) / 180);
+  const b = C * Math.sin((h * Math.PI) / 180);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const rgb = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ].map((x) => {
+    const c = Math.min(1, Math.max(0, x));
+    return c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+  });
+  const lin = rgb.map((c) =>
+    c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4,
+  );
+  return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+}
+
+test("JukeRoom 입력 placeholder는 기본·포커스 배경에서 4.5:1 이상이다", async () => {
+  const rules = parse(await read("src/themes/jukeroom/tokens.css"));
+  for (const mode of ["light", "dark"]) {
+    const map = scope(rules, mode);
+    const fg = luminance(resolve(map, "--comp-field-placeholder"));
+    for (const bg of ["--comp-field-bg", "--comp-field-bg-focus"]) {
+      const back = luminance(resolve(map, bg));
+      const ratio = (Math.max(fg, back) + 0.05) / (Math.min(fg, back) + 0.05);
+      assert.ok(ratio >= 4.5, mode + " " + bg + " " + ratio.toFixed(2));
+    }
+  }
+});
