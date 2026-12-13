@@ -11,7 +11,9 @@ const script = join(root, "scripts/nemo-ui.mjs");
 const v1Script = join(root, "tests/fixtures/v1-nemo-ui.mjs");
 const manifest = JSON.parse(await readFile(join(root, "nemo-ui.json"), "utf8"));
 const normalize = (text) => text.replaceAll("\r\n", "\n");
-const counts = { imagen: 20, nemodrop: 7, jukeroom: 7 };
+const counts = { imagen: 21, nemodrop: 8, jukeroom: 8 };
+// v1 스크립트가 관리하던 파일 수. 동기화 스크립트와 appearance-base.ts는 그 뒤에 더해졌다.
+const v1Counts = { imagen: 19, nemodrop: 6 };
 
 async function temp(t) {
   const dir = await mkdtemp(join(tmpdir(), "nemo-"));
@@ -135,7 +137,7 @@ for (const theme of ["imagen", "nemodrop"]) {
       assert.equal(v1.status, 0, v1.stderr);
       const v1Lock = JSON.parse(await read(app, "nemo-ui.lock.json"));
       assert.equal(v1Lock.version, undefined);
-      assert.equal(Object.keys(v1Lock.files).length, counts[theme] - 1);
+      assert.equal(Object.keys(v1Lock.files).length, v1Counts[theme]);
 
       // 앱에 남아 있는 v1 스크립트는 관리 대상이 아니므로 먼저 새 스크립트로 바꾼다.
       await put(

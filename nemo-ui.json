@@ -21,6 +21,7 @@
       "components/ui/table.tsx": "src/components/ui/table.tsx",
       "components/ui/tabs.tsx": "src/components/ui/tabs.tsx",
       "components/ui/appearance.ts": "src/themes/imagen/appearance.ts",
+      "components/ui/appearance-base.ts": "src/components/ui/appearance-base.ts",
       "styles/nemo.css": "src/themes/imagen/tokens.css",
       "scripts/nemo-ui.mjs": "scripts/nemo-ui.mjs"
     },
@@ -30,6 +31,7 @@
       "components/ui/card.tsx": "src/components/ui/card.tsx",
       "components/ui/textarea.tsx": "src/components/ui/textarea.tsx",
       "components/ui/appearance.ts": "src/themes/nemodrop/appearance.ts",
+      "components/ui/appearance-base.ts": "src/components/ui/appearance-base.ts",
       "styles/nemo.css": "src/themes/nemodrop/tokens.css",
       "scripts/nemo-ui.mjs": "scripts/nemo-ui.mjs"
     },
@@ -39,6 +41,7 @@
       "src/components/ui/card.tsx": "src/components/ui/card.tsx",
       "src/components/ui/textarea.tsx": "src/components/ui/textarea.tsx",
       "src/components/ui/appearance.ts": "src/themes/jukeroom/appearance.ts",
+      "src/components/ui/appearance-base.ts": "src/components/ui/appearance-base.ts",
       "src/styles/nemo.css": "src/themes/jukeroom/tokens.css",
       "scripts/nemo-ui.mjs": "scripts/nemo-ui.mjs"
     }

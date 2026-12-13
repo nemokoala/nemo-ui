@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { parse, refs, resolve, scope } from "./css.mjs";
+import { load, sizes, variants } from "./appearance.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (path) => readFile(root + path, "utf8");
@@ -139,7 +140,19 @@ test("ImageGen 기존 변수는 같은 색과 반경으로 풀린다", async () 
   }
 });
 
-test("각 테마 appearance는 핵심 규격을 --comp-*로 읽고 크기를 하드코딩하지 않는다", async () => {
+// 공통 스타일은 src/components/ui/appearance-base.ts에 있고 테마는 예외만 덧붙인다.
+// 그래서 소스가 아니라 테마가 실제로 내보내는 클래스 문자열을 검사한다.
+const appearances = Object.fromEntries(
+  await Promise.all(
+    contract.themes.map(async (theme) => [theme, await load(theme)]),
+  ),
+);
+const sources = [
+  "src/components/ui/appearance-base.ts",
+  ...contract.themes.map((theme) => "src/themes/" + theme + "/appearance.ts"),
+];
+
+test("각 테마 appearance는 핵심 규격을 --comp-*로 읽고 크기를 하드코딩하지 않는다", () => {
   const required = [
     "--comp-control-h-md",
     "--comp-control-radius",
@@ -157,77 +170,147 @@ test("각 테마 appearance는 핵심 규격을 --comp-*로 읽고 크기를 하
     "--comp-card-shadow",
   ];
   for (const theme of contract.themes) {
-    const source = await read("src/themes/" + theme + "/appearance.ts");
+    const { button, buttons, slots, same } = appearances[theme];
+    assert.ok(same, theme + " appearance.buttonVariants");
+    const all = [...Object.values(buttons), ...Object.values(slots)].join(" ");
     for (const name of required)
-      assert.ok(source.includes(name), theme + " " + name);
-    for (const [, name] of source.matchAll(/\((?:[\w-]+:)?(--comp-[\w-]+)\)/g))
+      assert.ok(all.includes(name), theme + " " + name);
+    for (const [name] of all.matchAll(/--comp-[\w-]+/g))
       assert.ok(comp.includes(name), theme + "의 " + name + "은 계약에 없음");
-    const sizes = source
-      .slice(source.indexOf("size: {"))
-      .split(/compoundVariants|defaultVariants/)[0]
-      .replace(/\/\/.*$/gm, "");
-    assert.doesNotMatch(
-      sizes,
-      /(?<![\w-])(?:h|px|size|rounded|text)-(?:\d|xs\b|sm\b|base\b|lg\b|md\b|xl\b)/,
-      theme + " 버튼 크기",
-    );
+    for (const size of sizes)
+      for (const name of button("default", size))
+        assert.doesNotMatch(
+          name,
+          /^(?:h|px|size|rounded|text)-(?:\d|xs\b|sm\b|base\b|lg\b|md\b|xl\b)/,
+          theme + " 버튼 크기 " + size,
+        );
   }
+});
+
+// 세 테마는 같은 variant·size와 슬롯을 내보낸다. 타입 검사(parity)와 같은 내용을 값으로도 본다.
+test("세 테마는 같은 variant·size·슬롯을 내보낸다", () => {
+  const [first, ...rest] = contract.themes.map((theme) => appearances[theme]);
+  assert.equal(
+    Object.keys(first.buttons).length,
+    variants.length * sizes.length,
+  );
+  for (const other of rest) {
+    assert.deepEqual(Object.keys(other.buttons), Object.keys(first.buttons));
+    assert.deepEqual(Object.keys(other.slots), Object.keys(first.slots));
+  }
+  for (const theme of contract.themes)
+    for (const [name, value] of Object.entries({
+      ...appearances[theme].buttons,
+      ...appearances[theme].slots,
+    }))
+      assert.doesNotMatch(value, /undefined|null|\s{2}/, theme + " " + name);
 });
 
 // 앱의 기본 tailwind-merge가 같은 문자열 안의 토큰 클래스를 서로 지우지 않아야 한다.
 // 예: ring-offset-(length:--x)와 ring-offset-(--y)는 기본 설정에서 하나가 사라진다.
 test("appearance의 각 클래스 묶음은 기본 tailwind-merge를 거쳐도 그대로 남는다", async () => {
   const { twMerge } = await import("tailwind-merge");
+  const lost = (group) => {
+    const after = new Set(twMerge(group).split(" "));
+    return group.split(/\s+/).filter((name) => name && !after.has(name));
+  };
   assert.equal(
     twMerge(
       "focus-visible:ring-offset-[length:var(--comp-focus-ring-offset)] focus-visible:ring-offset-(--comp-focus-ring-offset-color)",
     ).split(" ").length,
     2,
   );
+  // 소스의 문자열 하나하나
+  for (const path of sources)
+    for (const [, group] of (await read(path)).matchAll(
+      /"([^"\n]*--(?:comp|sys)-[^"\n]*)"/g,
+    ))
+      assert.deepEqual(lost(group), [], path + ": " + group);
+  // 공통과 테마 예외를 합친 결과. 버튼은 size가 base를 덮는 것(xs의 모서리·간격, 링크 여백)만 허용한다.
   for (const theme of contract.themes) {
-    const source = await read("src/themes/" + theme + "/appearance.ts");
-    for (const [, group] of source.matchAll(/"([^"\n]*--comp-[^"\n]*)"/g)) {
-      const before = group.split(/\s+/).filter(Boolean);
-      const after = new Set(twMerge(group).split(" "));
-      assert.deepEqual(
-        before.filter((name) => !after.has(name)),
-        [],
-        theme + ": " + group,
-      );
-    }
+    const { buttons, slots } = appearances[theme];
+    for (const [name, value] of Object.entries(slots))
+      assert.deepEqual(lost(value), [], theme + " " + name);
+    for (const [name, value] of Object.entries(buttons))
+      for (const dropped of lost(value))
+        assert.match(
+          dropped,
+          /^(?:gap-2|rounded-\(--comp-control-radius\)|\[&_svg:not\(\[class\*='size-'\]\)\]:size-\(--comp-button-icon-size\)|h-\(--comp-control-h-\w+\)|px-\(--comp-button-px-\w+\)|has-\[>svg\]:px-\(--comp-button-icon-px-\w+\)|focus-visible:ring-\(--comp-focus-ring-color\))$/,
+          theme + " " + name,
+        );
   }
+});
+
+// NemoDrop·JukeRoom의 포커스 링은 간격(2px)과 간격 색을 함께 가진다.
+test("포커스 링의 간격과 색은 버튼 결과에 함께 남는다", async () => {
+  const { twMerge } = await import("tailwind-merge");
+  for (const theme of contract.themes)
+    for (const variant of variants) {
+      const merged = twMerge(appearances[theme].button(variant).join(" "));
+      for (const name of [
+        "focus-visible:ring-(length:--comp-focus-ring-width)",
+        "focus-visible:ring-offset-[length:var(--comp-focus-ring-offset)]",
+        "focus-visible:ring-offset-(--comp-focus-ring-offset-color)",
+      ])
+        assert.ok(merged.split(" ").includes(name), theme + " " + variant);
+    }
+});
+
+// NemoDrop·JukeRoom의 링크 버튼은 size가 정한 높이와 좌우 여백(아이콘 포함)을 없앤다.
+// ImageGen의 링크 버튼은 기존대로 size의 여백을 유지한다.
+test("링크 버튼의 높이와 아이콘 여백은 테마별 기존 동작을 유지한다", async () => {
+  const { twMerge } = await import("tailwind-merge");
+  for (const theme of contract.themes)
+    for (const size of ["default", "xs", "sm", "lg"]) {
+      const merged = twMerge(
+        appearances[theme].button("link", size).join(" "),
+      ).split(" ");
+      const padded = merged.filter((name) =>
+        /^(?:h|px|has-\[>svg\]:px)-\(--comp-/.test(name),
+      );
+      if (theme === "imagen") assert.equal(padded.length, 3, size);
+      else {
+        assert.deepEqual(padded, [], theme + " " + size);
+        for (const name of ["h-auto", "px-0", "has-[>svg]:px-0"])
+          assert.ok(merged.includes(name), theme + " " + size + " " + name);
+      }
+    }
 });
 
 // ImageGen 기존 동작: 입력은 호출부 bg-*가 포커스 중에도 유지되고, 다크 배경·버튼 hover는
 // dark: 유틸리티라 호출부의 bg-*·hover:bg-*보다 우선한다. 다른 테마에는 적용하지 않는다.
 test("ImageGen 입력·버튼은 호출부 배경과 다크 우선순위를 기존대로 유지한다", async () => {
   const { twMerge } = await import("tailwind-merge");
-  const source = await read("src/themes/imagen/appearance.ts");
-  const field = [
-    ...source
-      .slice(source.indexOf("const field = cn("))
-      .split(");")[0]
-      .matchAll(/"([^"]*)"/g),
-  ]
-    .map((match) => match[1])
-    .join(" ");
-  const variant = (name) =>
-    source.match(new RegExp("\\n\\s*" + name + ':\\s*"([^"]*)"'))[1];
+  const { button, slots } = appearances.imagen;
 
-  assert.doesNotMatch(field, /focus-visible:bg-|hover:border-/);
-  for (const caller of ["bg-background", "bg-card", "bg-muted/60"]) {
-    const merged = twMerge(field, caller).split(" ");
-    assert.ok(merged.includes(caller), caller);
-    assert.ok(merged.includes("dark:bg-(--comp-field-bg)"), caller);
+  for (const field of [slots.fieldClassName, slots.input, slots.textarea]) {
+    assert.doesNotMatch(field, /focus-visible:bg-|hover:border-/);
+    for (const caller of ["bg-background", "bg-card", "bg-muted/60"]) {
+      const merged = twMerge(field, caller).split(" ");
+      assert.ok(merged.includes(caller), caller);
+      assert.ok(merged.includes("dark:bg-(--comp-field-bg)"), caller);
+      assert.ok(!merged.includes("bg-(--comp-field-bg)"), caller);
+    }
   }
-  const ghost = twMerge(variant("ghost"), "hover:bg-muted").split(" ");
+  for (const theme of ["nemodrop", "jukeroom"]) {
+    const { slots, buttons } = appearances[theme];
+    assert.match(slots.input, /focus-visible:bg-\(--comp-field-bg-focus\)/);
+    assert.match(slots.input, /hover:border-\(--comp-field-border-hover\)/);
+    assert.doesNotMatch(
+      [...Object.values(slots), ...Object.values(buttons)].join(" "),
+      /(?:^|\s)dark:/,
+      theme,
+    );
+  }
+  const ghost = twMerge(button("ghost").join(" "), "hover:bg-muted").split(" ");
   assert.ok(ghost.includes("dark:hover:bg-(--comp-button-ghost-bg-hover)"));
-  const outline = twMerge(variant("outline"), "bg-card hover:bg-muted").split(
-    " ",
-  );
+  const outline = twMerge(
+    button("outline").join(" "),
+    "bg-card hover:bg-muted",
+  ).split(" ");
   assert.ok(outline.includes("dark:bg-(--comp-button-outline-bg)"));
   assert.ok(outline.includes("dark:hover:bg-(--comp-button-outline-bg-hover)"));
-  assert.match(source, /default:[^}]*py-\(--comp-button-py\)/);
+  assert.ok(button().includes("py-(--comp-button-py)"));
   assert.match(
     await read("src/themes/imagen/tokens.css"),
     /--comp-button-py:\s*0\.5rem/,
@@ -238,18 +321,23 @@ test("ImageGen 입력·버튼은 호출부 배경과 다크 우선순위를 기�
 // 바꾸면(좋아요 버튼의 ring-like/30 등) hover 중에도 그 색이 유지되어야 한다.
 test("ImageGen outline은 호출부가 바꾼 링 색을 hover에서 덮지 않는다", async () => {
   const { twMerge } = await import("tailwind-merge");
-  const source = await read("src/themes/imagen/appearance.ts");
-  const outline = source.match(/\n\s*outline:\s*"([^"]*)"/)[1];
-  const classes = outline.split(" ");
+  const classes = appearances.imagen.button("outline");
 
   assert.ok(classes.includes("ring-(--comp-button-outline-border)"));
   assert.ok(classes.includes("dark:ring-(--comp-button-outline-border)"));
-  const merged = twMerge(outline, "ring-like/30").split(" ");
+  const merged = twMerge(classes.join(" "), "ring-like/30").split(" ");
   assert.ok(merged.includes("ring-like/30"));
   assert.deepEqual(
     merged.filter((name) => /^hover:ring-/.test(name)),
     [],
   );
+  for (const theme of ["nemodrop", "jukeroom"])
+    assert.ok(
+      appearances[theme]
+        .button("outline")
+        .includes("hover:ring-(--comp-button-outline-border-hover)"),
+      theme,
+    );
 });
 
 // oklch(L C h) → WCAG 상대 휘도. 토큰 원시 값은 모두 oklch로 적는다.
