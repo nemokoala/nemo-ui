@@ -1,8 +1,8 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{I as t,i as n,n as r,r as i}from"./iframe-d33RVQ4G.js";import{$ as a,Q as o,ct as s,et as c,it as l,nt as u,ot as d,rt as f,t as p,tt as m,ut as h}from"./src-BOWHIi1s.js";var g,_,v,y,b,x;function S(){return(S=e((()=>{g=`세 서비스가 같은 이름으로 정의하는 의미(sys)·컴포넌트(comp) 토큰 목록. 원시(ref) 이름은 서비스마다 다르다. tests/contract.test.mjs가 각 테마의 tokens.css와 비교한다.`,_=[`imagen`,`nemodrop`,`jukeroom`],v={color:`background.foreground.card.card-foreground.popover.popover-foreground.primary.primary-foreground.primary-hover.primary-soft.primary-soft-foreground.primary-soft-hover.secondary.secondary-foreground.muted.muted-foreground.subtle-foreground.accent.accent-foreground.border.border-subtle.border-strong.input.ring.destructive.destructive-foreground.destructive-hover.destructive-soft.success.warning.on-media`.split(`.`),radius:[`xs`,`sm`,`control`,`tile`,`panel`],text:[`caption`,`caption-leading`,`label`,`label-leading`,`body`,`body-leading`],shadow:[`xs`,`raised`,`overlay`,`brand`],motion:[`fast`]},y={control:[`h-xs`,`h-sm`,`h-md`,`h-lg`,`radius`,`radius-xs`],focus:[`ring-width`,`ring-color`,`ring-offset`,`ring-offset-color`],button:`font-weight.font-size-xs.font-size-sm.font-size-md.font-size-lg.leading-xs.leading-sm.leading-md.leading-lg.px-xs.px-sm.px-md.px-lg.py.icon-px-xs.icon-px-sm.icon-px-md.icon-px-lg.square-xs.square-sm.square-md.square-lg.icon-size.icon-size-xs.primary-bg.primary-bg-hover.primary-fg.primary-shadow.outline-bg.outline-bg-hover.outline-fg.outline-fg-hover.outline-border.outline-border-hover.outline-shadow.ghost-fg.ghost-bg-hover.ghost-fg-hover.overlay-fg.overlay-fg-hover.overlay-bg-hover`.split(`.`),field:[`h`,`px`,`radius`,`font-size`,`leading`,`bg`,`bg-focus`,`border`,`border-hover`,`border-focus`,`placeholder`,`shadow`,`focus-ring-width`,`focus-ring-color`,`invalid-ring-color`],textarea:[`py`,`min-h`,`radius`,`leading`],panel:[`radius`,`padding`],card:[`gap`,`bg`,`fg`,`border`,`shadow`,`header-gap`,`title-font-size`,`title-leading`,`title-weight`,`title-tracking`]},b={$comment:`기존 사용처 호환용 별칭. 새 코드는 --sys-*와 --comp-*를 쓴다.`,imagen:`--background.--foreground.--card.--card-foreground.--popover.--popover-foreground.--primary.--primary-foreground.--primary-soft.--primary-soft-foreground.--secondary.--secondary-foreground.--muted.--muted-foreground.--accent.--accent-foreground.--destructive.--destructive-foreground.--success.--warning.--border.--input.--ring.--radius.--palette-zinc-50.--palette-zinc-100.--palette-zinc-200.--palette-zinc-900.--palette-ink-16.--palette-ink-20.--palette-ink-26.--palette-violet-400.--palette-violet-500.--palette-violet-600.--palette-white-a9`.split(`.`),nemodrop:[],jukeroom:[`--background`,`--foreground`,`--card`,`--card-foreground`,`--popover`,`--popover-foreground`,`--primary`,`--primary-foreground`,`--secondary`,`--secondary-foreground`,`--muted`,`--muted-foreground`,`--accent`,`--accent-foreground`,`--destructive`,`--border`,`--input`,`--ring`,`--radius`]},x={$comment:g,themes:_,sys:v,comp:y,aliases:b}})))()}var C;function w(){return(w=e((()=>{C=`/* ImageGen 테마 · nemo-ui에서 관리합니다. 앱에서 직접 고치지 말고 원본을 바꾼 뒤 동기화하세요.\r
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{P as t,i as n,n as r,r as i}from"./iframe-DGZUsLn-.js";import{at as a,ct as o,ft as s,it as c,mt as l,nt as u,ot as d,rt as f,st as p,t as m,ut as h}from"./src-B5jVqefd.js";var g,_,v,y,b,x;function S(){return(S=e((()=>{g=`세 서비스가 같은 이름으로 정의하는 의미(sys)·컴포넌트(comp) 토큰 목록. 원시(ref) 이름은 서비스마다 다르다. tests/contract.test.mjs가 각 테마의 tokens.css와 비교한다.`,_=[`imagen`,`nemodrop`,`jukeroom`],v={color:`background.foreground.card.card-foreground.popover.popover-foreground.primary.primary-foreground.primary-hover.primary-soft.primary-soft-foreground.primary-soft-hover.secondary.secondary-foreground.muted.muted-foreground.subtle-foreground.accent.accent-foreground.border.border-subtle.border-strong.input.ring.destructive.destructive-foreground.destructive-hover.destructive-soft.success.warning.on-media`.split(`.`),radius:[`xs`,`sm`,`control`,`tile`,`panel`],text:[`caption`,`caption-leading`,`label`,`label-leading`,`body`,`body-leading`],shadow:[`xs`,`raised`,`overlay`,`brand`],motion:[`fast`]},y={control:[`h-xs`,`h-sm`,`h-md`,`h-lg`,`radius`,`radius-xs`],focus:[`ring-width`,`ring-color`,`ring-offset`,`ring-offset-color`],button:`font-weight.font-size-xs.font-size-sm.font-size-md.font-size-lg.leading-xs.leading-sm.leading-md.leading-lg.px-xs.px-sm.px-md.px-lg.py.icon-px-xs.icon-px-sm.icon-px-md.icon-px-lg.square-xs.square-sm.square-md.square-lg.icon-size.icon-size-xs.primary-bg.primary-bg-hover.primary-fg.primary-shadow.outline-bg.outline-bg-hover.outline-fg.outline-fg-hover.outline-border.outline-border-hover.outline-shadow.ghost-fg.ghost-bg-hover.ghost-fg-hover.overlay-fg.overlay-fg-hover.overlay-bg-hover`.split(`.`),field:[`h`,`px`,`radius`,`font-size`,`leading`,`bg`,`bg-focus`,`border`,`border-hover`,`border-focus`,`placeholder`,`shadow`,`focus-ring-width`,`focus-ring-color`,`invalid-ring-color`],textarea:[`py`,`min-h`,`radius`,`leading`],panel:[`radius`,`padding`],card:[`gap`,`bg`,`fg`,`border`,`shadow`,`header-gap`,`title-font-size`,`title-leading`,`title-weight`,`title-tracking`],dialog:[`scrim`,`bg`,`fg`,`radius`,`padding`,`duration`,`title-font-size`,`title-leading`,`title-weight`,`title-tracking`],badge:[`radius`,`px`,`py`,`font-weight`,`primary-bg`,`primary-bg-hover`,`primary-fg`,`destructive-bg`,`destructive-bg-hover`,`destructive-fg`],tabs:[`radius`,`gap`,`trigger-fg`,`trigger-font-weight`,`disabled-opacity`,`indicator-radius`,`indicator-bg`,`indicator-duration`,`indicator-ease`,`selected-shadow`,`content-duration`],toast:[`bg`,`fg`,`border`,`radius`,`success-bg`,`success-fg`,`success-border`,`error-bg`,`error-fg`,`error-border`]},b={$comment:`기존 사용처 호환용 별칭. 새 코드는 --sys-*와 --comp-*를 쓴다.`,imagen:`--background.--foreground.--card.--card-foreground.--popover.--popover-foreground.--primary.--primary-foreground.--primary-soft.--primary-soft-foreground.--secondary.--secondary-foreground.--muted.--muted-foreground.--accent.--accent-foreground.--destructive.--destructive-foreground.--success.--warning.--border.--input.--ring.--radius.--palette-zinc-50.--palette-zinc-100.--palette-zinc-200.--palette-zinc-900.--palette-ink-16.--palette-ink-20.--palette-ink-26.--palette-violet-400.--palette-violet-500.--palette-violet-600.--palette-white-a9`.split(`.`),nemodrop:[],jukeroom:[`--background`,`--foreground`,`--card`,`--card-foreground`,`--popover`,`--popover-foreground`,`--primary`,`--primary-foreground`,`--secondary`,`--secondary-foreground`,`--muted`,`--muted-foreground`,`--accent`,`--accent-foreground`,`--destructive`,`--border`,`--input`,`--ring`,`--radius`]},x={$comment:g,themes:_,sys:v,comp:y,aliases:b}})))()}var C;function w(){return(w=e((()=>{C=`/* ImageGen 테마 · nemo-ui에서 관리합니다. 앱에서 직접 고치지 말고 원본을 바꾼 뒤 동기화하세요.\r
  *\r
  * 1. 원시   --ref-*   값 자체. 컴포넌트에서 직접 쓰지 않는다.\r
  * 2. 의미   --sys-*   역할 이름. 라이트·다크는 이 계층에서만 갈린다.\r
- * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card 규격. 세 서비스가 같은 이름을 쓴다.\r
+ * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card·Dialog·Badge·Tabs·Toast 규격. 세 서비스가 같은 이름을 쓴다.\r
  * 4. 호환   --primary, --palette-* 등 기존 이름. 앱의 기존 사용처를 위해서만 둔다.\r
  *\r
  * 다른 토큰을 참조하는 값은 \`:root, .dark\`에 둔다. 일부 영역에만 \`.dark\`를 붙여도\r
@@ -269,8 +269,62 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{I as t,i as n,n as r,r
   --comp-card-title-leading: 1;\r
   --comp-card-title-weight: 600;\r
   --comp-card-title-tracking: normal;\r
+\r
+  --comp-dialog-scrim: color-mix(in oklab, black 50%, transparent);\r
+  --comp-dialog-bg: var(--sys-color-background);\r
+  --comp-dialog-fg: currentColor;\r
+  --comp-dialog-radius: var(--sys-radius-control);\r
+  --comp-dialog-padding: 1.5rem;\r
+  --comp-dialog-duration: 200ms;\r
+  --comp-dialog-title-font-size: 1.125rem;\r
+  --comp-dialog-title-leading: 1;\r
+  --comp-dialog-title-weight: 600;\r
+  /* 자간은 부모 값을 그대로 따른다(letter-spacing에만 쓴다). */\r
+  --comp-dialog-title-tracking: inherit;\r
+\r
+  --comp-badge-radius: calc(var(--sys-radius-control) - 2px);\r
+  --comp-badge-px: 0.5rem;\r
+  --comp-badge-py: 0.125rem;\r
+  --comp-badge-font-weight: 500;\r
+  --comp-badge-primary-bg: var(--sys-color-primary);\r
+  --comp-badge-primary-bg-hover: var(--sys-color-primary-hover);\r
+  --comp-badge-primary-fg: var(--sys-color-primary-foreground);\r
+  --comp-badge-destructive-bg: var(--sys-color-destructive);\r
+  --comp-badge-destructive-bg-hover: var(--sys-color-destructive-hover);\r
+  --comp-badge-destructive-fg: var(--sys-color-destructive-foreground);\r
+\r
+  --comp-tabs-radius: var(--sys-radius-control);\r
+  --comp-tabs-gap: 0.25rem;\r
+  --comp-tabs-trigger-fg: var(--sys-color-muted-foreground);\r
+  --comp-tabs-trigger-font-weight: 500;\r
+  --comp-tabs-disabled-opacity: 0.5;\r
+  --comp-tabs-indicator-radius: calc(var(--sys-radius-control) - 2px);\r
+  --comp-tabs-indicator-bg: var(--sys-color-card);\r
+  --comp-tabs-indicator-duration: 300ms;\r
+  --comp-tabs-indicator-ease: cubic-bezier(0.32, 0.72, 0, 1);\r
+  /* 선택 표시가 준비되기 전(하이드레이션 전) 선택된 탭이 직접 그리는 그림자. 표시 요소의 그림자와 같다. */\r
+  --comp-tabs-selected-shadow: var(--sys-shadow-raised);\r
+  --comp-tabs-content-duration: 0ms;\r
+\r
+  --comp-toast-bg: var(--sys-color-popover);\r
+  --comp-toast-fg: var(--sys-color-popover-foreground);\r
+  --comp-toast-border: var(--sys-color-border);\r
+  --comp-toast-radius: var(--sys-radius-tile);\r
+  /* richColors를 줄 때의 성공·오류 색. Sonner 기본값이다. */\r
+  --comp-toast-success-bg: hsl(143 85% 96%);\r
+  --comp-toast-success-fg: hsl(140 100% 27%);\r
+  --comp-toast-success-border: hsl(145 92% 87%);\r
+  --comp-toast-error-bg: hsl(359 100% 97%);\r
+  --comp-toast-error-fg: hsl(360 100% 45%);\r
+  --comp-toast-error-border: hsl(359 100% 94%);\r
 }\r
 .dark {\r
+  --comp-toast-success-bg: hsl(150 100% 6%);\r
+  --comp-toast-success-fg: hsl(150 86% 65%);\r
+  --comp-toast-success-border: hsl(147 100% 12%);\r
+  --comp-toast-error-bg: hsl(358 76% 10%);\r
+  --comp-toast-error-fg: hsl(358 100% 81%);\r
+  --comp-toast-error-border: hsl(357 89% 16%);\r
   --comp-button-outline-bg: color-mix(\r
     in oklab,\r
     var(--sys-color-input) 30%,\r
@@ -344,7 +398,7 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{I as t,i as n,n as r,r
  *\r
  * 1. 원시   --ref-*   값 자체. 컴포넌트에서 직접 쓰지 않는다.\r
  * 2. 의미   --sys-*   역할 이름. 라이트·다크는 이 계층에서만 갈린다.\r
- * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card 규격. 세 서비스가 같은 이름을 쓴다.\r
+ * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card·Dialog·Badge·Tabs·Toast 규격. 세 서비스가 같은 이름을 쓴다.\r
  *\r
  * 다른 토큰을 참조하는 값은 \`:root, .dark\`에 둔다. 일부 영역에만 \`.dark\`를 붙여도\r
  * 그 안에서 다크 값으로 다시 계산된다. 제품 전용 토큰은 앱의 styles/tokens에 둔다. */\r
@@ -375,8 +429,10 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{I as t,i as n,n as r,r
   --ref-cobalt-600: oklch(0.535 0.215 265);\r
   --ref-cobalt-700: oklch(0.465 0.195 265);\r
   --ref-cobalt-900: oklch(0.3 0.11 265);\r
+  --ref-mint-300: oklch(0.84 0.12 178);\r
   --ref-mint-400: oklch(0.77 0.14 178);\r
   --ref-mint-600: oklch(0.58 0.115 178);\r
+  --ref-mint-700: oklch(0.48 0.095 178);\r
   --ref-coral-50: oklch(0.97 0.018 25);\r
   --ref-coral-400: oklch(0.71 0.165 25);\r
   --ref-coral-500: oklch(0.635 0.2 25);\r
@@ -613,6 +669,77 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{I as t,i as n,n as r,r
   --comp-card-title-leading: 1.4;\r
   --comp-card-title-weight: 600;\r
   --comp-card-title-tracking: normal;\r
+\r
+  --comp-dialog-scrim: color-mix(\r
+    in oklch,\r
+    var(--ref-ink-1000) 40%,\r
+    transparent\r
+  );\r
+  --comp-dialog-bg: var(--sys-color-popover);\r
+  --comp-dialog-fg: var(--sys-color-foreground);\r
+  --comp-dialog-radius: var(--comp-panel-radius);\r
+  --comp-dialog-padding: 1.5rem;\r
+  --comp-dialog-duration: 200ms;\r
+  --comp-dialog-title-font-size: 1.0625rem;\r
+  --comp-dialog-title-leading: 1.4;\r
+  --comp-dialog-title-weight: 600;\r
+  /* 자간은 부모 값을 그대로 따른다(letter-spacing에만 쓴다). */\r
+  --comp-dialog-title-tracking: inherit;\r
+\r
+  --comp-badge-radius: calc(infinity * 1px);\r
+  --comp-badge-px: 0.625rem;\r
+  --comp-badge-py: 0.25rem;\r
+  --comp-badge-font-weight: 600;\r
+  --comp-badge-primary-bg: var(--sys-color-primary-soft);\r
+  --comp-badge-primary-bg-hover: var(--comp-badge-primary-bg);\r
+  --comp-badge-primary-fg: var(--sys-color-primary-soft-foreground);\r
+  --comp-badge-destructive-bg: var(--sys-color-destructive-soft);\r
+  --comp-badge-destructive-bg-hover: var(--comp-badge-destructive-bg);\r
+  --comp-badge-destructive-fg: var(--ref-coral-700);\r
+\r
+  --comp-tabs-radius: var(--comp-control-radius);\r
+  --comp-tabs-gap: 0.25rem;\r
+  --comp-tabs-trigger-fg: var(--sys-color-subtle-foreground);\r
+  --comp-tabs-trigger-font-weight: 600;\r
+  --comp-tabs-disabled-opacity: 0.45;\r
+  --comp-tabs-indicator-radius: calc(var(--comp-control-radius) - 3px);\r
+  --comp-tabs-indicator-bg: var(--sys-color-card);\r
+  --comp-tabs-indicator-duration: 320ms;\r
+  --comp-tabs-indicator-ease: cubic-bezier(0.25, 1, 0.5, 1);\r
+  /* 선택 표시가 준비되기 전(하이드레이션 전) 선택된 탭이 직접 그리는 그림자. 표시 요소의 그림자와 같다. */\r
+  --comp-tabs-selected-shadow:\r
+    0 0 0 1px var(--sys-color-border), var(--sys-shadow-xs);\r
+  --comp-tabs-content-duration: 200ms;\r
+\r
+  --comp-toast-bg: var(--sys-color-popover);\r
+  --comp-toast-fg: var(--sys-color-foreground);\r
+  --comp-toast-border: var(--sys-color-border);\r
+  --comp-toast-radius: var(--sys-radius-tile);\r
+  /* richColors에서도 바탕과 테두리는 그대로 두고 글자색만 바꾼다. */\r
+  --comp-toast-success-bg: var(--sys-color-popover);\r
+  --comp-toast-success-fg: var(--ref-mint-700);\r
+  --comp-toast-success-border: var(--sys-color-border);\r
+  --comp-toast-error-bg: var(--sys-color-popover);\r
+  --comp-toast-error-fg: var(--ref-coral-700);\r
+  --comp-toast-error-border: var(--sys-color-border);\r
+}\r
+.dark {\r
+  --comp-dialog-scrim: color-mix(\r
+    in oklch,\r
+    var(--ref-ink-1000) 72%,\r
+    transparent\r
+  );\r
+  --comp-badge-destructive-fg: var(--ref-coral-400);\r
+  --comp-toast-success-fg: var(--ref-mint-300);\r
+  --comp-toast-error-fg: var(--ref-coral-400);\r
+}\r
+@media (prefers-reduced-motion: reduce) {\r
+  :root,\r
+  .dark {\r
+    --comp-dialog-duration: 0ms;\r
+    --comp-tabs-indicator-duration: 0ms;\r
+    --comp-tabs-content-duration: 0ms;\r
+  }\r
 }\r
 @media (min-width: 40rem) {\r
   :root,\r
@@ -627,7 +754,7 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{I as t,i as n,n as r,r
  *\r
  * 1. 원시   --ref-*   값 자체. 컴포넌트에서 직접 쓰지 않는다.\r
  * 2. 의미   --sys-*   역할 이름. 라이트·다크는 이 계층에서만 갈린다.\r
- * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card 규격. 세 서비스가 같은 이름을 쓴다.\r
+ * 3. 컴포넌트 --comp-* Button·Input·Textarea·Card·Dialog·Badge·Tabs·Toast 규격. 세 서비스가 같은 이름을 쓴다.\r
  * 4. 호환   --primary 등 shadcn 이름. 앱의 기존 Tailwind 매핑과 컴포넌트를 위해서만 둔다.\r
  *\r
  * 다른 토큰을 참조하는 값은 \`:root, .dark\`에 둔다. 일부 영역에만 \`.dark\`를 붙여도\r
@@ -909,10 +1036,75 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{I as t,i as n,n as r,r
   --comp-card-title-leading: 1.35;\r
   --comp-card-title-weight: 650;\r
   --comp-card-title-tracking: -0.01em;\r
+\r
+  --comp-dialog-scrim: color-mix(\r
+    in oklch,\r
+    var(--ref-charcoal-ink) 45%,\r
+    transparent\r
+  );\r
+  --comp-dialog-bg: var(--sys-color-popover);\r
+  --comp-dialog-fg: var(--sys-color-popover-foreground);\r
+  --comp-dialog-radius: var(--sys-radius-panel);\r
+  --comp-dialog-padding: 1.25rem;\r
+  --comp-dialog-duration: 200ms;\r
+  --comp-dialog-title-font-size: 1.125rem;\r
+  --comp-dialog-title-leading: 1.375;\r
+  --comp-dialog-title-weight: 700;\r
+  --comp-dialog-title-tracking: -0.025em;\r
+\r
+  --comp-badge-radius: calc(infinity * 1px);\r
+  --comp-badge-px: 0.5rem;\r
+  --comp-badge-py: 0.125rem;\r
+  --comp-badge-font-weight: 500;\r
+  --comp-badge-primary-bg: var(--sys-color-primary);\r
+  --comp-badge-primary-bg-hover: var(--sys-color-primary-hover);\r
+  --comp-badge-primary-fg: var(--sys-color-primary-foreground);\r
+  --comp-badge-destructive-bg: var(--sys-color-destructive);\r
+  --comp-badge-destructive-bg-hover: var(--sys-color-destructive-hover);\r
+  --comp-badge-destructive-fg: var(--sys-color-destructive-foreground);\r
+\r
+  --comp-tabs-radius: calc(infinity * 1px);\r
+  --comp-tabs-gap: 0rem;\r
+  --comp-tabs-trigger-fg: var(--sys-color-muted-foreground);\r
+  --comp-tabs-trigger-font-weight: 600;\r
+  --comp-tabs-disabled-opacity: 0.5;\r
+  --comp-tabs-indicator-radius: calc(infinity * 1px);\r
+  --comp-tabs-indicator-bg: var(--sys-color-card);\r
+  --comp-tabs-indicator-duration: 300ms;\r
+  --comp-tabs-indicator-ease: cubic-bezier(0.32, 0.72, 0, 1);\r
+  /* 선택 표시가 준비되기 전(하이드레이션 전) 선택된 탭이 직접 그리는 그림자. 표시 요소의 그림자와 같다. */\r
+  --comp-tabs-selected-shadow: var(--sys-shadow-xs);\r
+  --comp-tabs-content-duration: 0ms;\r
+\r
+  --comp-toast-bg: var(--sys-color-popover);\r
+  --comp-toast-fg: var(--sys-color-foreground);\r
+  --comp-toast-border: var(--sys-color-border);\r
+  --comp-toast-radius: var(--sys-radius-tile);\r
+  /* richColors의 성공·오류 색. Sonner 기본값이다. */\r
+  --comp-toast-success-bg: hsl(143 85% 96%);\r
+  --comp-toast-success-fg: hsl(140 100% 27%);\r
+  --comp-toast-success-border: hsl(145 92% 87%);\r
+  --comp-toast-error-bg: hsl(359 100% 97%);\r
+  --comp-toast-error-fg: hsl(360 100% 45%);\r
+  --comp-toast-error-border: hsl(359 100% 94%);\r
+}\r
+@media (min-width: 40rem) {\r
+  :root,\r
+  .dark {\r
+    --comp-dialog-padding: 1.5rem;\r
+  }\r
 }\r
 .dark {\r
   --comp-field-bg: var(--sys-color-muted);\r
   --comp-field-bg-focus: var(--sys-color-muted);\r
+  --comp-dialog-scrim: color-mix(in oklch, black 62%, transparent);\r
+  --comp-tabs-indicator-bg: var(--sys-color-accent);\r
+  --comp-toast-success-bg: hsl(150 100% 6%);\r
+  --comp-toast-success-fg: hsl(150 86% 65%);\r
+  --comp-toast-success-border: hsl(147 100% 12%);\r
+  --comp-toast-error-bg: hsl(358 76% 10%);\r
+  --comp-toast-error-fg: hsl(358 100% 81%);\r
+  --comp-toast-error-border: hsl(357 89% 16%);\r
 }\r
 @media (min-width: 48rem) {\r
   :root,\r
@@ -948,4 +1140,4 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{I as t,i as n,n as r,r
 :root {\r
   --radius: var(--sys-radius-tile);\r
 }\r
-`})))()}function k(){return(0,U.jsxs)(`div`,{className:`fields`,children:[(0,U.jsxs)(`div`,{className:`row`,children:[(0,U.jsx)(h,{children:`저장`}),(0,U.jsx)(h,{variant:`outline`,children:`취소`}),(0,U.jsx)(h,{variant:`ghost`,children:`초기화`}),(0,U.jsx)(h,{disabled:!0,children:`비활성`})]}),(0,U.jsxs)(`div`,{className:`row`,children:[(0,U.jsx)(h,{size:`sm`,children:`작게`}),(0,U.jsx)(h,{children:`기본`}),(0,U.jsx)(h,{size:`lg`,children:`크게`})]})]})}function A(){let e=(0,H.useId)();return(0,U.jsxs)(`div`,{className:`fields`,children:[(0,U.jsxs)(`label`,{children:[`이름`,(0,U.jsx)(d,{placeholder:`이름을 입력하세요`})]}),(0,U.jsxs)(`div`,{children:[(0,U.jsxs)(`label`,{children:[`표시 이름`,(0,U.jsx)(d,{defaultValue:`가`,"aria-invalid":!0,"aria-describedby":e})]}),(0,U.jsx)(`small`,{id:e,role:`alert`,children:`두 글자 이상 입력하세요.`})]}),(0,U.jsxs)(`label`,{children:[`그룹`,(0,U.jsx)(d,{disabled:!0,defaultValue:`기본 그룹`})]})]})}function j(){return(0,U.jsxs)(o,{children:[(0,U.jsx)(`h2`,{children:`기본 정보`}),(0,U.jsx)(A,{}),(0,U.jsx)(k,{})]})}function M(e,t){return RegExp(`(?:^|[;{\\s])`+t+`:\\s*([^;]+);`).exec(W[e])?.[1].replace(/\s+/g,` `).trim()??``}function N(e){let t=(0,H.useContext)(i),n=(0,H.useRef)(null),[r,a]=(0,H.useState)({}),o=e.join();return(0,H.useLayoutEffect)(()=>{let t=document.documentElement;function r(){if(!n.current)return;let t=getComputedStyle(n.current);a(Object.fromEntries(e.map(e=>[e,t.getPropertyValue(e).trim()])))}let i=new MutationObserver(()=>requestAnimationFrame(r));i.observe(t,{attributes:!0}),i.observe(document.head,{childList:!0,subtree:!0,characterData:!0});let o=requestAnimationFrame(r);return()=>{i.disconnect(),cancelAnimationFrame(o)}},[t,o]),{root:n,values:r,theme:t}}function P({name:e,value:t}){return(0,U.jsxs)(`div`,{className:`sample`,children:[(0,U.jsx)(`span`,{className:`chip`,style:{background:t}}),(0,U.jsxs)(`div`,{children:[(0,U.jsx)(`code`,{children:e}),(0,U.jsx)(`br`,{}),(0,U.jsx)(`small`,{children:t})]})]})}function F({compact:e=!1}){let t=e?J.slice(0,7):J,{root:n,values:r}=N(t);return(0,U.jsx)(`div`,{ref:n,className:`tokens`,children:t.map(e=>(0,U.jsx)(P,{name:e,value:r[e]},e))})}function I({caption:e,rows:t,values:n,theme:r}){return(0,U.jsxs)(`table`,{className:`token-table`,children:[(0,U.jsx)(`caption`,{children:e}),(0,U.jsx)(`thead`,{children:(0,U.jsxs)(`tr`,{children:[(0,U.jsx)(`th`,{scope:`col`,children:`이름`}),(0,U.jsx)(`th`,{scope:`col`,children:`원본 선언(첫 값)`}),(0,U.jsx)(`th`,{scope:`col`,children:`적용 값`})]})}),(0,U.jsx)(`tbody`,{children:t.map(e=>(0,U.jsxs)(`tr`,{children:[(0,U.jsx)(`th`,{scope:`row`,children:(0,U.jsx)(`code`,{children:e})}),(0,U.jsx)(`td`,{children:(0,U.jsx)(`small`,{children:M(r,e)})}),(0,U.jsxs)(`td`,{children:[/color/.test(e)&&(0,U.jsx)(`span`,{className:`dot`,style:{background:n[e]}}),(0,U.jsx)(`small`,{children:n[e]})]})]},e))})]})}function L(){let e=(0,H.useContext)(i),t=[...W[e].matchAll(/(--ref-[\w-]+):/g)].map(e=>e[1]),n=x.aliases[e],{root:r,values:a}=N([...t,...K.flatMap(e=>e.names),...q.flatMap(e=>e.names),...n]);return(0,U.jsxs)(`div`,{ref:r,className:`layers`,children:[(0,U.jsxs)(`section`,{"aria-labelledby":`layer-ref`,children:[(0,U.jsx)(`h2`,{id:`layer-ref`,children:`1. 원시 --ref-*`}),(0,U.jsx)(`p`,{children:`서비스마다 이름이 다릅니다. 컴포넌트에서 직접 쓰지 않고 의미 토큰이 가리킵니다.`}),(0,U.jsx)(`div`,{className:`tokens grid-tokens`,children:t.filter(e=>!/font|radius|duration|size/.test(e)).map(e=>(0,U.jsx)(P,{name:e,value:a[e]},e))})]}),(0,U.jsxs)(`section`,{"aria-labelledby":`layer-sys`,children:[(0,U.jsx)(`h2`,{id:`layer-sys`,children:`2. 의미 --sys-*`}),(0,U.jsx)(`p`,{children:`세 서비스가 같은 이름을 씁니다. 라이트와 다크는 이 계층에서 갈립니다.`}),K.map(({group:t,names:n})=>(0,U.jsx)(I,{caption:t,rows:n,values:a,theme:e},t))]}),(0,U.jsxs)(`section`,{"aria-labelledby":`layer-comp`,children:[(0,U.jsx)(`h2`,{id:`layer-comp`,children:`3. 컴포넌트 --comp-*`}),(0,U.jsx)(`p`,{children:`Button, Input, Textarea, Card가 이 값만 읽어 크기와 모양을 정합니다.`}),q.map(({group:t,names:n})=>(0,U.jsx)(I,{caption:t,rows:n,values:a,theme:e},t))]}),(0,U.jsxs)(`section`,{"aria-labelledby":`layer-alias`,children:[(0,U.jsx)(`h2`,{id:`layer-alias`,children:`호환 별칭`}),(0,U.jsx)(`p`,{children:n.length?`앱의 기존 사용처를 위해 남긴 이름입니다. 새 코드는 --sys-*와 --comp-*를 씁니다.`:`이 서비스는 별칭 없이 --sys-*와 --comp-*를 직접 씁니다.`}),n.length>0&&(0,U.jsx)(I,{caption:`alias`,rows:n,values:a,theme:e})]})]})}function R(){return(0,U.jsxs)(`div`,{className:`matrix`,children:[Y.map(e=>(0,U.jsxs)(`div`,{className:`row`,children:[(0,U.jsx)(`code`,{className:`label`,children:e}),X.map(t=>(0,U.jsx)(h,{variant:e,size:t,children:t},t)),Z.map(t=>(0,U.jsx)(h,{variant:e,size:t,"aria-label":t,children:(0,U.jsx)(z,{})},t)),(0,U.jsx)(h,{variant:e,disabled:!0,children:`비활성`})]},e)),(0,U.jsxs)(`div`,{className:`row photo`,children:[(0,U.jsx)(`code`,{className:`label`,children:`overlay`}),(0,U.jsxs)(h,{variant:`overlay`,size:`sm`,children:[(0,U.jsx)(z,{}),` 좋아요`]}),(0,U.jsx)(h,{variant:`overlay`,size:`icon`,"aria-label":`공유`,children:(0,U.jsx)(z,{})})]})]})}function z(){return(0,U.jsx)(`svg`,{viewBox:`0 0 16 16`,"aria-hidden":!0,fill:`none`,stroke:`currentColor`,children:(0,U.jsx)(`path`,{d:`M8 3v10M3 8h10`,strokeWidth:`1.5`,strokeLinecap:`round`})})}function B(){let e=(0,H.useId)();return(0,U.jsxs)(`div`,{className:`fields`,children:[(0,U.jsx)(d,{"aria-label":`기본`,placeholder:`기본`}),(0,U.jsx)(d,{"aria-label":`값`,defaultValue:`입력한 값`}),(0,U.jsx)(d,{"aria-label":`오류`,defaultValue:`가`,"aria-invalid":!0,"aria-describedby":e}),(0,U.jsx)(`small`,{id:e,role:`alert`,children:`두 글자 이상 입력하세요.`}),(0,U.jsx)(d,{"aria-label":`비활성`,disabled:!0,defaultValue:`비활성`}),(0,U.jsx)(s,{"aria-label":`메모`,placeholder:`여러 줄 입력`}),(0,U.jsx)(s,{"aria-label":`오류 메모`,"aria-invalid":!0,defaultValue:`오류`})]})}function V({className:e}){return(0,U.jsxs)(o,{className:e,children:[(0,U.jsxs)(f,{children:[(0,U.jsx)(l,{children:`재생 목록`}),(0,U.jsx)(m,{children:`카드 머리글, 동작, 본문, 바닥글`}),(0,U.jsx)(a,{children:(0,U.jsx)(h,{variant:`ghost`,size:`icon-sm`,"aria-label":`추가`,children:(0,U.jsx)(z,{})})})]}),(0,U.jsx)(c,{children:(0,U.jsx)(d,{"aria-label":`제목`,placeholder:`제목`})}),(0,U.jsxs)(u,{className:`gap-2`,children:[(0,U.jsx)(h,{size:`sm`,children:`저장`}),(0,U.jsx)(h,{size:`sm`,variant:`outline`,children:`취소`})]})]})}var H,U,W,G,K,q,J,Y,X,Z;function Q(){return(Q=e((()=>{H=t(),n(),S(),w(),E(),O(),p(),U=r(),W={imagen:C,nemodrop:T,jukeroom:D},G=(e,t)=>Object.entries(t).map(([t,n])=>({group:t,names:n.map(n=>e+t+`-`+n)})),K=G(`--sys-`,x.sys),q=G(`--comp-`,x.comp),J=[`--sys-color-background`,`--sys-color-card`,`--sys-color-foreground`,`--sys-color-muted-foreground`,`--sys-color-primary`,`--sys-color-primary-foreground`,`--sys-color-primary-soft`,`--sys-color-accent`,`--sys-color-border`,`--sys-color-ring`,`--sys-color-destructive`,`--sys-color-success`,`--sys-color-warning`],Y=[`default`,`secondary`,`outline`,`ghost`,`soft`,`destructive`,`link`],X=[`xs`,`sm`,`default`,`lg`],Z=[`icon-xs`,`icon-sm`,`icon`,`icon-lg`],k.__docgenInfo={description:``,methods:[],displayName:`Buttons`},A.__docgenInfo={description:``,methods:[],displayName:`Fields`},j.__docgenInfo={description:``,methods:[],displayName:`ExampleCard`},F.__docgenInfo={description:``,methods:[],displayName:`Tokens`,props:{compact:{required:!1,tsType:{name:`boolean`},description:``,defaultValue:{value:`false`,computed:!1}}}},L.__docgenInfo={description:``,methods:[],displayName:`TokenLayers`},R.__docgenInfo={description:``,methods:[],displayName:`ButtonMatrix`},z.__docgenInfo={description:``,methods:[],displayName:`PlusIcon`},B.__docgenInfo={description:``,methods:[],displayName:`FieldMatrix`},V.__docgenInfo={description:``,methods:[],displayName:`CardAnatomy`,props:{className:{required:!1,tsType:{name:`string`},description:``}}}})))()}export{C as _,B as a,L as c,N as d,O as f,w as g,T as h,j as i,F as l,E as m,k as n,A as o,D as p,V as r,z as s,R as t,Q as u};
+`})))()}function k(){return(0,U.jsxs)(`div`,{className:`fields`,children:[(0,U.jsxs)(`div`,{className:`row`,children:[(0,U.jsx)(l,{children:`저장`}),(0,U.jsx)(l,{variant:`outline`,children:`취소`}),(0,U.jsx)(l,{variant:`ghost`,children:`초기화`}),(0,U.jsx)(l,{disabled:!0,children:`비활성`})]}),(0,U.jsxs)(`div`,{className:`row`,children:[(0,U.jsx)(l,{size:`sm`,children:`작게`}),(0,U.jsx)(l,{children:`기본`}),(0,U.jsx)(l,{size:`lg`,children:`크게`})]})]})}function A(){let e=(0,H.useId)();return(0,U.jsxs)(`div`,{className:`fields`,children:[(0,U.jsxs)(`label`,{children:[`이름`,(0,U.jsx)(h,{placeholder:`이름을 입력하세요`})]}),(0,U.jsxs)(`div`,{children:[(0,U.jsxs)(`label`,{children:[`표시 이름`,(0,U.jsx)(h,{defaultValue:`가`,"aria-invalid":!0,"aria-describedby":e})]}),(0,U.jsx)(`small`,{id:e,role:`alert`,children:`두 글자 이상 입력하세요.`})]}),(0,U.jsxs)(`label`,{children:[`그룹`,(0,U.jsx)(h,{disabled:!0,defaultValue:`기본 그룹`})]})]})}function j(){return(0,U.jsxs)(u,{children:[(0,U.jsx)(`h2`,{children:`기본 정보`}),(0,U.jsx)(A,{}),(0,U.jsx)(k,{})]})}function M(e,t){return RegExp(`(?:^|[;{\\s])`+t+`:\\s*([^;]+);`).exec(W[e])?.[1].replace(/\s+/g,` `).trim()??``}function N(e){let t=(0,H.useContext)(i),n=(0,H.useRef)(null),[r,a]=(0,H.useState)({}),o=e.join();return(0,H.useLayoutEffect)(()=>{let t=document.documentElement;function r(){if(!n.current)return;let t=getComputedStyle(n.current);a(Object.fromEntries(e.map(e=>[e,t.getPropertyValue(e).trim()])))}let i=new MutationObserver(()=>requestAnimationFrame(r));i.observe(t,{attributes:!0}),i.observe(document.head,{childList:!0,subtree:!0,characterData:!0});let o=requestAnimationFrame(r);return()=>{i.disconnect(),cancelAnimationFrame(o)}},[t,o]),{root:n,values:r,theme:t}}function P({name:e,value:t}){return(0,U.jsxs)(`div`,{className:`sample`,children:[(0,U.jsx)(`span`,{className:`chip`,style:{background:t}}),(0,U.jsxs)(`div`,{children:[(0,U.jsx)(`code`,{children:e}),(0,U.jsx)(`br`,{}),(0,U.jsx)(`small`,{children:t})]})]})}function F({compact:e=!1}){let t=e?J.slice(0,7):J,{root:n,values:r}=N(t);return(0,U.jsx)(`div`,{ref:n,className:`tokens`,children:t.map(e=>(0,U.jsx)(P,{name:e,value:r[e]},e))})}function I({caption:e,rows:t,values:n,theme:r}){return(0,U.jsxs)(`table`,{className:`token-table`,children:[(0,U.jsx)(`caption`,{children:e}),(0,U.jsx)(`thead`,{children:(0,U.jsxs)(`tr`,{children:[(0,U.jsx)(`th`,{scope:`col`,children:`이름`}),(0,U.jsx)(`th`,{scope:`col`,children:`원본 선언(첫 값)`}),(0,U.jsx)(`th`,{scope:`col`,children:`적용 값`})]})}),(0,U.jsx)(`tbody`,{children:t.map(e=>(0,U.jsxs)(`tr`,{children:[(0,U.jsx)(`th`,{scope:`row`,children:(0,U.jsx)(`code`,{children:e})}),(0,U.jsx)(`td`,{children:(0,U.jsx)(`small`,{children:M(r,e)})}),(0,U.jsxs)(`td`,{children:[/color/.test(e)&&(0,U.jsx)(`span`,{className:`dot`,style:{background:n[e]}}),(0,U.jsx)(`small`,{children:n[e]})]})]},e))})]})}function L(){let e=(0,H.useContext)(i),t=[...W[e].matchAll(/(--ref-[\w-]+):/g)].map(e=>e[1]),n=x.aliases[e],{root:r,values:a}=N([...t,...K.flatMap(e=>e.names),...q.flatMap(e=>e.names),...n]);return(0,U.jsxs)(`div`,{ref:r,className:`layers`,children:[(0,U.jsxs)(`section`,{"aria-labelledby":`layer-ref`,children:[(0,U.jsx)(`h2`,{id:`layer-ref`,children:`1. 원시 --ref-*`}),(0,U.jsx)(`p`,{children:`서비스마다 이름이 다릅니다. 컴포넌트에서 직접 쓰지 않고 의미 토큰이 가리킵니다.`}),(0,U.jsx)(`div`,{className:`tokens grid-tokens`,children:t.filter(e=>!/font|radius|duration|size/.test(e)).map(e=>(0,U.jsx)(P,{name:e,value:a[e]},e))})]}),(0,U.jsxs)(`section`,{"aria-labelledby":`layer-sys`,children:[(0,U.jsx)(`h2`,{id:`layer-sys`,children:`2. 의미 --sys-*`}),(0,U.jsx)(`p`,{children:`세 서비스가 같은 이름을 씁니다. 라이트와 다크는 이 계층에서 갈립니다.`}),K.map(({group:t,names:n})=>(0,U.jsx)(I,{caption:t,rows:n,values:a,theme:e},t))]}),(0,U.jsxs)(`section`,{"aria-labelledby":`layer-comp`,children:[(0,U.jsx)(`h2`,{id:`layer-comp`,children:`3. 컴포넌트 --comp-*`}),(0,U.jsx)(`p`,{children:`Button, Input, Textarea, Card가 이 값만 읽어 크기와 모양을 정합니다.`}),q.map(({group:t,names:n})=>(0,U.jsx)(I,{caption:t,rows:n,values:a,theme:e},t))]}),(0,U.jsxs)(`section`,{"aria-labelledby":`layer-alias`,children:[(0,U.jsx)(`h2`,{id:`layer-alias`,children:`호환 별칭`}),(0,U.jsx)(`p`,{children:n.length?`앱의 기존 사용처를 위해 남긴 이름입니다. 새 코드는 --sys-*와 --comp-*를 씁니다.`:`이 서비스는 별칭 없이 --sys-*와 --comp-*를 직접 씁니다.`}),n.length>0&&(0,U.jsx)(I,{caption:`alias`,rows:n,values:a,theme:e})]})]})}function R(){return(0,U.jsxs)(`div`,{className:`matrix`,children:[Y.map(e=>(0,U.jsxs)(`div`,{className:`row`,children:[(0,U.jsx)(`code`,{className:`label`,children:e}),X.map(t=>(0,U.jsx)(l,{variant:e,size:t,children:t},t)),Z.map(t=>(0,U.jsx)(l,{variant:e,size:t,"aria-label":t,children:(0,U.jsx)(z,{})},t)),(0,U.jsx)(l,{variant:e,disabled:!0,children:`비활성`})]},e)),(0,U.jsxs)(`div`,{className:`row photo`,children:[(0,U.jsx)(`code`,{className:`label`,children:`overlay`}),(0,U.jsxs)(l,{variant:`overlay`,size:`sm`,children:[(0,U.jsx)(z,{}),` 좋아요`]}),(0,U.jsx)(l,{variant:`overlay`,size:`icon`,"aria-label":`공유`,children:(0,U.jsx)(z,{})})]})]})}function z(){return(0,U.jsx)(`svg`,{viewBox:`0 0 16 16`,"aria-hidden":!0,fill:`none`,stroke:`currentColor`,children:(0,U.jsx)(`path`,{d:`M8 3v10M3 8h10`,strokeWidth:`1.5`,strokeLinecap:`round`})})}function B(){let e=(0,H.useId)();return(0,U.jsxs)(`div`,{className:`fields`,children:[(0,U.jsx)(h,{"aria-label":`기본`,placeholder:`기본`}),(0,U.jsx)(h,{"aria-label":`값`,defaultValue:`입력한 값`}),(0,U.jsx)(h,{"aria-label":`오류`,defaultValue:`가`,"aria-invalid":!0,"aria-describedby":e}),(0,U.jsx)(`small`,{id:e,role:`alert`,children:`두 글자 이상 입력하세요.`}),(0,U.jsx)(h,{"aria-label":`비활성`,disabled:!0,defaultValue:`비활성`}),(0,U.jsx)(s,{"aria-label":`메모`,placeholder:`여러 줄 입력`}),(0,U.jsx)(s,{"aria-label":`오류 메모`,"aria-invalid":!0,defaultValue:`오류`})]})}function V({className:e}){return(0,U.jsxs)(u,{className:e,children:[(0,U.jsxs)(p,{children:[(0,U.jsx)(o,{children:`재생 목록`}),(0,U.jsx)(a,{children:`카드 머리글, 동작, 본문, 바닥글`}),(0,U.jsx)(f,{children:(0,U.jsx)(l,{variant:`ghost`,size:`icon-sm`,"aria-label":`추가`,children:(0,U.jsx)(z,{})})})]}),(0,U.jsx)(c,{children:(0,U.jsx)(h,{"aria-label":`제목`,placeholder:`제목`})}),(0,U.jsxs)(d,{className:`gap-2`,children:[(0,U.jsx)(l,{size:`sm`,children:`저장`}),(0,U.jsx)(l,{size:`sm`,variant:`outline`,children:`취소`})]})]})}var H,U,W,G,K,q,J,Y,X,Z;function Q(){return(Q=e((()=>{H=t(),n(),S(),w(),E(),O(),m(),U=r(),W={imagen:C,nemodrop:T,jukeroom:D},G=(e,t)=>Object.entries(t).map(([t,n])=>({group:t,names:n.map(n=>e+t+`-`+n)})),K=G(`--sys-`,x.sys),q=G(`--comp-`,x.comp),J=[`--sys-color-background`,`--sys-color-card`,`--sys-color-foreground`,`--sys-color-muted-foreground`,`--sys-color-primary`,`--sys-color-primary-foreground`,`--sys-color-primary-soft`,`--sys-color-accent`,`--sys-color-border`,`--sys-color-ring`,`--sys-color-destructive`,`--sys-color-success`,`--sys-color-warning`],Y=[`default`,`secondary`,`outline`,`ghost`,`soft`,`destructive`,`link`],X=[`xs`,`sm`,`default`,`lg`],Z=[`icon-xs`,`icon-sm`,`icon`,`icon-lg`],k.__docgenInfo={description:``,methods:[],displayName:`Buttons`},A.__docgenInfo={description:``,methods:[],displayName:`Fields`},j.__docgenInfo={description:``,methods:[],displayName:`ExampleCard`},F.__docgenInfo={description:``,methods:[],displayName:`Tokens`,props:{compact:{required:!1,tsType:{name:`boolean`},description:``,defaultValue:{value:`false`,computed:!1}}}},L.__docgenInfo={description:``,methods:[],displayName:`TokenLayers`},R.__docgenInfo={description:``,methods:[],displayName:`ButtonMatrix`},z.__docgenInfo={description:``,methods:[],displayName:`PlusIcon`},B.__docgenInfo={description:``,methods:[],displayName:`FieldMatrix`},V.__docgenInfo={description:``,methods:[],displayName:`CardAnatomy`,props:{className:{required:!1,tsType:{name:`string`},description:``}}}})))()}export{C as _,B as a,L as c,N as d,O as f,w as g,T as h,j as i,F as l,E as m,k as n,A as o,D as p,V as r,z as s,R as t,Q as u};
