@@ -68,7 +68,15 @@ export function useSlidingIndicator(activeSelector: string) {
       // 선택 변경·비활성 변경·항목 추가/제거(프로필의 "생성 요청" 탭)를 따라간다.
       const mutationObserver = new MutationObserver((records) => {
         place();
-        if (records.some((record) => record.type === "childList")) watchSizes();
+        // 지켜보는 것은 직계 자식뿐이라 항목 안쪽 변화에는 다시 붙이지 않는다.
+        if (
+          records.some(
+            (record) =>
+              record.type === "childList" && record.target === container,
+          )
+        ) {
+          watchSizes();
+        }
       });
       mutationObserver.observe(container, {
         subtree: true,
