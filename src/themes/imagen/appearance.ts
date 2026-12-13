@@ -96,7 +96,7 @@ export const appearance = {
   ...tabs,
   TabsTrigger: cn(
     tabs.TabsTrigger,
-    "h-full cursor-pointer gap-1.5 px-3 py-1 transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 data-[state=active]:shadow-sm group-data-[indicator]/segment:data-[state=active]:shadow-none",
+    "h-full cursor-pointer gap-1.5 px-3 py-1 transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50",
   ),
 };
 

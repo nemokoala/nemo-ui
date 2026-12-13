@@ -67,8 +67,6 @@ export const appearance = {
   TabsTrigger: cn(
     tabs.TabsTrigger,
     "cursor-pointer gap-2 transition-[color,box-shadow] duration-(--sys-motion-fast) focus-visible:ring-2 focus-visible:ring-(--sys-color-ring) group-data-[variant=default]/tabs-list:h-(--comp-control-h-md)",
-    // 선택 표시가 준비되기 전에도 테두리와 그림자를 그린다. 포커스 링과 겹치지 않게 그림자 하나로 쓴다.
-    "data-[state=active]:shadow-[0_0_0_1px_var(--sys-color-border),var(--sys-shadow-xs)] group-data-[indicator]/segment:data-[state=active]:shadow-none",
   ),
   TabsIndicator: cn(
     tabs.TabsIndicator,
