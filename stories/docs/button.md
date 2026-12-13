@@ -14,6 +14,8 @@
 
 세 서비스(ImageGen, NemoDrop, JukeRoom)에 모두 동기화됩니다. 앱에서는 `@/components/ui/button`에서 가져옵니다.
 
+JukeRoom의 기본 버튼은 밝은 배경에서 짙은 오렌지와 흰 글자, 어두운 배경에서 밝은 오렌지와 차콜 글자를 씁니다. 재생처럼 주요 동작에는 기본 버튼을, 보조 동작에는 outline을 선택하세요.
+
 ## 기본 사용
 
 ```tsx
