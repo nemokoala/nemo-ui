@@ -1,0 +1,37 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+concurrency:
+  group: check-${{ github.ref }}
+  # main은 커밋마다 결과를 남기고, PR은 새 푸시가 오면 앞선 실행을 취소한다.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # 동기화 테스트, 타입 검사, Storybook 정적 빌드. 배포 전 검사(predeploy)와 같은 명령이다.
+      - run: npm run check
+
+      # 모든 스토리를 테마·모드별로 열어 접근성을 검사한다. 기준선보다 위반이 늘면 실패한다.
+      - run: npx playwright install --with-deps chromium
+
+      - run: npm run a11y

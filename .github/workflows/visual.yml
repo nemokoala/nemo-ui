@@ -1,0 +1,80 @@
+name: Visual
+
+# PR이 바꾼 화면을 찾는다. 기준 이미지를 저장하지 않고, 같은 러너에서 기준 브랜치와 PR을
+# 각각 빌드해 찍은 뒤 견준다. 의도한 화면 변경이면 PR에 visual-change 라벨을 붙인다.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+concurrency:
+  group: visual-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: head
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            head/package-lock.json
+            base/package-lock.json
+
+      - name: Build base
+        working-directory: base
+        run: npm ci && npx storybook build -o ../static-base
+
+      - name: Build head
+        working-directory: head
+        run: npm ci && npx storybook build -o ../static-head
+
+      - name: Install browser
+        working-directory: head
+        run: npx playwright install --with-deps chromium
+
+      # 두 빌드 모두 PR의 스크립트로 찍어 찍는 방법이 같게 한다.
+      - name: Shoot
+        working-directory: head
+        run: |
+          node scripts/visual.mjs shoot ../static-base ../shots-base
+          node scripts/visual.mjs shoot ../static-head ../shots-head
+
+      # 종료 코드 3은 화면이 달라졌다는 뜻이다. 그 밖의 실패는 스크립트 오류라 여기서 바로 실패한다.
+      - name: Compare
+        id: compare
+        working-directory: head
+        run: |
+          code=0
+          node scripts/visual.mjs compare ../shots-base ../shots-head ../visual-diff || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          cat ../visual-diff/report.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" != 0 ] && [ "$code" != 3 ]; then exit "$code"; fi
+
+      - uses: actions/upload-artifact@v4
+        if: steps.compare.outputs.code == '3'
+        with:
+          name: visual-diff
+          path: visual-diff
+          retention-days: 14
+
+      - name: Require the visual-change label
+        if: steps.compare.outputs.code == '3' && !contains(github.event.pull_request.labels.*.name, 'visual-change')
+        run: |
+          echo "화면이 달라졌습니다. visual-diff 아티팩트를 확인하고, 의도한 변경이면 PR에 visual-change 라벨을 붙이세요."
+          exit 1
