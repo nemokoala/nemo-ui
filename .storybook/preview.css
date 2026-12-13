@@ -2,6 +2,35 @@
   min-height: 100vh;
   padding: clamp(1rem, 4vw, 3rem);
 }
+/* Docs에서는 각 예시가 내용 높이만큼만 공간을 차지한다. */
+#storybook-docs .demo {
+  min-height: 0;
+  padding: 1rem;
+}
+/* Docs의 예시 칸도 선택한 서비스·모드의 배경을 따른다. 다크에서 흰 글자가 흰 바탕에 놓이지 않게 한다. */
+#storybook-docs .docs-story {
+  background-color: var(--sys-color-background);
+  color: var(--sys-color-foreground);
+}
+/* 좁은 화면에서는 props 표·가이드 표·코드가 문서 폭을 넘지 않고 제자리에서 가로로 스크롤된다. */
+@media (max-width: 48rem) {
+  #storybook-docs .sbdocs-content table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  #storybook-docs .sbdocs-content pre,
+  #storybook-docs .docblock-source {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  /* 예시 칸의 Table·DataTable은 컴포넌트가 만든 스크롤 상자를 그대로 쓴다. */
+  #storybook-docs .sbdocs-content .docs-story table {
+    display: table;
+    max-width: none;
+    overflow: visible;
+  }
+}
 .demo h1 {
   font-size: 1.75em;
   font-weight: 700;
@@ -52,7 +81,7 @@
   border: 1px solid currentColor;
   border-radius: 0.5rem;
 }
-.demo [data-slot="card"] {
+.demo [data-slot="card"]:not(:has(> [data-slot^="card-"])) {
   padding-inline: var(--comp-panel-padding, 1.5rem);
 }
 .demo [role="alert"] {
@@ -62,4 +91,65 @@
   to {
     transform: translateX(100%);
   }
+}
+.demo .layers {
+  display: grid;
+  gap: 2.5rem;
+}
+.demo .layers > section {
+  max-width: none;
+  margin: 0;
+}
+.demo .grid-tokens {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+.demo .token-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.demo .token-table caption {
+  padding-block: 0.5rem;
+  text-align: left;
+  font-weight: 600;
+}
+.demo .token-table th,
+.demo .token-table td {
+  padding: 0.375rem 0.5rem;
+  border-top: 1px solid var(--sys-color-border);
+  vertical-align: top;
+}
+.demo .token-table thead th {
+  font-size: 0.8125rem;
+  color: var(--sys-color-muted-foreground);
+}
+.demo .dot {
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-right: 0.375rem;
+  vertical-align: -2px;
+  border: 1px solid var(--sys-color-border);
+  border-radius: 999px;
+}
+.demo .matrix {
+  display: grid;
+  gap: 0.75rem;
+}
+.demo .matrix .label {
+  min-width: 6rem;
+}
+.demo .matrix .photo {
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #2b2b33, #4a4058);
+}
+.demo .matrix .photo .label {
+  color: #fff;
+}
+.demo .nested-dark {
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--sys-color-background);
+  color: var(--sys-color-foreground);
 }

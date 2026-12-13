@@ -1,17 +1,20 @@
 import type { Preview } from "@storybook/react-vite";
 import { useLayoutEffect, type ReactNode } from "react";
-import { Service } from "../src/components/ui/appearance";
+import { Service, type Theme } from "../src/components/ui/appearance";
 import imagen from "../src/themes/imagen/preview.css?inline";
 import nemodrop from "../src/themes/nemodrop/preview.css?inline";
+import jukeroom from "../src/themes/jukeroom/preview.css?inline";
 import "./preview.css";
 
+const sheets: Record<Theme, string> = { imagen, nemodrop, jukeroom };
+
 // 포털로 열리는 목록과 대화상자에도 같은 테마가 적용되어야 한다.
-function Theme({
+function ThemeScope({
   theme,
   mode,
   children,
 }: {
-  theme: string;
+  theme: Theme;
   mode: string;
   children: ReactNode;
 }) {
@@ -28,7 +31,7 @@ function Theme({
       sheet.id = "nemo-theme";
       document.head.appendChild(sheet);
     }
-    sheet.textContent = theme === "nemodrop" ? nemodrop : imagen;
+    sheet.textContent = sheets[theme] ?? imagen;
   }, [theme, mode]);
   return <Service.Provider value={theme}>{children}</Service.Provider>;
 }
@@ -43,6 +46,7 @@ export default {
         items: [
           { value: "imagen", title: "ImageGen" },
           { value: "nemodrop", title: "NemoDrop" },
+          { value: "jukeroom", title: "JukeRoom" },
         ],
       },
     },
@@ -61,18 +65,27 @@ export default {
   initialGlobals: { theme: "imagen", mode: "light" },
   decorators: [
     (Story, context) => (
-      <Theme theme={context.globals.theme} mode={context.globals.mode}>
-        <div className={context.parameters.layout === "centered" ? "" : "demo"}>
+      <ThemeScope theme={context.globals.theme} mode={context.globals.mode}>
+        {/* bare: 자체 레이아웃을 가진 스토리(Overview)는 .demo 공통 규칙을 받지 않는다. */}
+        <div
+          className={
+            context.parameters.layout === "centered" || context.parameters.bare
+              ? ""
+              : "demo"
+          }
+        >
           <Story />
         </div>
-      </Theme>
+      </ThemeScope>
     ),
   ],
   parameters: {
     layout: "fullscreen",
     backgrounds: { disable: true },
     options: {
-      storySort: { order: ["Overview", "Tokens", "Button", "Input", "Card"] },
+      storySort: {
+        order: ["Overview", "Tokens", "Button", "Input", "Textarea", "Card"],
+      },
     },
   },
 } satisfies Preview;
