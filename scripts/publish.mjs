@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 
 const source = "storybook-static";
 const repo = "https://github.com/nemokoala/nemo-ui.git";
+const domain = "storybook.nemokoala.com";
 const args = process.argv.slice(2);
 const preview = args.length === 1 && args[0] === "--dry-run";
 if (args.length && !preview) throw Error("지원하는 옵션은 --dry-run입니다.");
@@ -59,6 +60,8 @@ try {
         !/[\\/](?:\.git|\.env[^\\/]*)$|\.(?:map|pem|key)$/i.test(file),
     });
   writeFileSync(join(work, ".nojekyll"), "");
+  // 빌드에 없는 파일은 지워지므로 커스텀 도메인 파일도 매번 쓴다.
+  writeFileSync(join(work, "CNAME"), domain);
   git("-c", "core.autocrlf=false", "add", "-A");
   const changes = git("diff", "--cached", "--shortstat");
   console.info(changes || "공개된 빌드와 동일합니다.");

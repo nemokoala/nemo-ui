@@ -1,6 +1,6 @@
 # Nemo UI
 
-[Storybook 열기](https://nemokoala.github.io/nemo-ui/) · [세 테마 비교하기](https://nemokoala.github.io/nemo-ui/?path=/story/overview--playground)
+[Storybook 열기](https://storybook.nemokoala.com/) · [세 테마 비교하기](https://storybook.nemokoala.com/?path=/story/overview--playground)
 
 ImageGen, NemoDrop, JukeRoom이 함께 쓰는 React 19 컴포넌트와 Tailwind CSS 4 테마입니다. Storybook 상단에서 서비스를 고르고 라이트와 다크 모드를 전환해 보세요. 같은 입력 폼에서 색상, 입력 높이, 카드 모서리가 바뀝니다.
 
