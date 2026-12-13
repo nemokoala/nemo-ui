@@ -1,0 +1,14 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{F as t,t as n}from"./src-BOWHIi1s.js";import{n as r,t as i}from"./page-Cewetv_d.js";var a;function o(){return(o=e((()=>{a='## 언제 쓰나요\r\n\r\n`Button`의 변형으로 담기지 않는 모양의 클릭 영역에 씁니다. 썸네일 확대, 업로드 영역, 캐러셀 점, 표 머리글 정렬 같은 곳입니다. 모양은 쓰는 쪽 `className`이 정합니다. **ImageGen에만 동기화**되며 `@/components/ui/plain-button`에서 가져옵니다.\r\n\r\n`div`나 `span`에 `onClick`을 다는 대신 이것을 쓰면 다음이 보장됩니다.\r\n\r\n- 키보드로 포커스하고 Enter·Space로 누를 수 있습니다(네이티브 `<button>`).\r\n- 포커스 링(`focus-visible`)과 비활성 커서가 붙습니다.\r\n- `type` 기본값이 `"button"`이라 폼 안에서도 제출하지 않습니다.\r\n\r\n## 기본 사용\r\n\r\n```tsx\r\nimport { PlainButton } from "@/components/ui/plain-button";\r\n\r\n<PlainButton\r\n  className="overflow-hidden rounded-lg"\r\n  aria-label="사진 크게 보기"\r\n  onClick={() => openViewer(photo.id)}\r\n>\r\n  <img src={photo.thumb} alt="" />\r\n</PlainButton>;\r\n```\r\n\r\n## 고르는 기준\r\n\r\n| 상황                           | 쓸 것                                         |\r\n| ------------------------------ | --------------------------------------------- |\r\n| 일반적인 글자·아이콘 버튼      | `Button`                                      |\r\n| 요청 중 표시가 필요한 버튼     | `LoadingButton`                               |\r\n| 다른 페이지로 이동             | `<a>`·`Link` (버튼 모양이면 `Button asChild`) |\r\n| 모양이 정해지지 않은 클릭 영역 | `PlainButton`                                 |\r\n\r\n## 접근성\r\n\r\n- 안에 글자가 없으면 `aria-label`로 동작 이름을 붙입니다. 위 예처럼 이미지는 `alt=""`로 두고 버튼에 이름을 줍니다.\r\n- 선택 상태가 있는 타일은 `aria-pressed`로 알려 줍니다.\r\n- 모양을 직접 정하므로 누를 수 있다는 것이 보이도록 hover·선택 스타일을 함께 줍니다.\r\n'})))()}var s,c,l,u;function d(){return(d=e((()=>{n(),r(),o(),s={title:`PlainButton`,component:t,tags:[`autodocs`],parameters:{layout:`centered`,docs:{page:i(a),description:{component:'Button 변형으로 담기지 않는 모양의 클릭 영역입니다. 모양은 `className`이 정하고, 키보드 조작·포커스 링·`type="button"`은 이 컴포넌트가 맡습니다. ImageGen에만 있습니다.'}}},argTypes:{children:{description:`안에 그릴 내용`,control:`text`},"aria-label":{description:`글자가 없을 때 동작 이름`,control:`text`},type:{description:`폼 안에서도 제출하지 않도록 기본값이 button`,table:{defaultValue:{summary:`"button"`}},control:`select`,options:[`button`,`submit`,`reset`]},disabled:{description:`누를 수 없음`,control:`boolean`},className:{description:`모양(크기·모서리·배경 등)`,control:`text`}}},c={name:`기본`,args:{children:`×`,"aria-label":`닫기`}},l={name:`비활성`,args:{children:`×`,"aria-label":`닫기`,disabled:!0}},u=[`Default`,`Disabled`],c.parameters={...c.parameters,docs:{...c.parameters?.docs,source:{originalSource:`{
+  name: "기본",
+  args: {
+    children: "×",
+    "aria-label": "닫기"
+  }
+}`,...c.parameters?.docs?.source}}},l.parameters={...l.parameters,docs:{...l.parameters?.docs,source:{originalSource:`{
+  name: "비활성",
+  args: {
+    children: "×",
+    "aria-label": "닫기",
+    disabled: true
+  }
+}`,...l.parameters?.docs?.source}}}})))()}d();export{c as Default,l as Disabled,u as __namedExportsOrder,s as default};

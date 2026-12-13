@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{X as t,t as n}from"./src-CKRvpN1R.js";import{n as r,t as i}from"./page-BC2zSRxV.js";var a;function o(){return(o=e((()=>{a=`## 언제 쓰나요\r
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{X as t,t as n}from"./src-BOWHIi1s.js";import{n as r,t as i}from"./page-Cewetv_d.js";var a;function o(){return(o=e((()=>{a=`## 언제 쓰나요\r
 \r
 상태나 분류를 짧은 낱말로 붙일 때 씁니다. 누르는 요소가 아니므로 동작이 필요하면 \`Button\`을 씁니다. **ImageGen에만 동기화**되며 \`@/components/ui/badge\`에서 가져옵니다.\r
 \r

@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-DxHF7Vrh.js";import{Q as n,t as r}from"./src-CKRvpN1R.js";import{n as i,t as a}from"./page-BC2zSRxV.js";import{i as o,r as s,u as c}from"./Examples-I9IWOQjF.js";var l;function u(){return(u=e((()=>{l=`## 언제 쓰나요\r
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{n as t}from"./iframe-d33RVQ4G.js";import{Q as n,t as r}from"./src-BOWHIi1s.js";import{n as i,t as a}from"./page-Cewetv_d.js";import{i as o,r as s,u as c}from"./Examples-J3z6zvUe.js";var l;function u(){return(u=e((()=>{l=`## 언제 쓰나요\r
 \r
 관련된 정보와 동작을 한 덩어리로 묶을 때 씁니다. 세 서비스에 모두 동기화되며 \`@/components/ui/card\`에서 가져옵니다. 페이지 전체를 감싸거나 카드 안에 카드를 겹치는 용도로는 쓰지 않습니다.\r
 \r
