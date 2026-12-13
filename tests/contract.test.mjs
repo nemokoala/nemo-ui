@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { parse, refs, resolve, scope } from "./css.mjs";
-import { load, sizes, variants } from "./appearance.mjs";
+import { badgeVariantNames, load, sizes, variants } from "./appearance.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (path) => readFile(root + path, "utf8");
@@ -168,11 +168,22 @@ test("각 테마 appearance는 핵심 규격을 --comp-*로 읽고 크기를 하
     "--comp-panel-padding",
     "--comp-card-gap",
     "--comp-card-shadow",
+    "--comp-dialog-scrim",
+    "--comp-dialog-radius",
+    "--comp-dialog-padding",
+    "--comp-dialog-title-font-size",
+    "--comp-badge-radius",
+    "--comp-badge-px",
+    "--comp-badge-primary-bg",
   ];
   for (const theme of contract.themes) {
-    const { button, buttons, slots, same } = appearances[theme];
-    assert.ok(same, theme + " appearance.buttonVariants");
-    const all = [...Object.values(buttons), ...Object.values(slots)].join(" ");
+    const { badges, button, buttons, slots, same } = appearances[theme];
+    assert.ok(same, theme + " appearance.buttonVariants·badgeVariants");
+    const all = [
+      ...Object.values(buttons),
+      ...Object.values(badges),
+      ...Object.values(slots),
+    ].join(" ");
     for (const name of required)
       assert.ok(all.includes(name), theme + " " + name);
     for (const [name] of all.matchAll(/--comp-[\w-]+/g))
@@ -197,10 +208,12 @@ test("세 테마는 같은 variant·size·슬롯을 내보낸다", () => {
   for (const other of rest) {
     assert.deepEqual(Object.keys(other.buttons), Object.keys(first.buttons));
     assert.deepEqual(Object.keys(other.slots), Object.keys(first.slots));
+    assert.deepEqual(Object.keys(other.badges), badgeVariantNames);
   }
   for (const theme of contract.themes)
     for (const [name, value] of Object.entries({
       ...appearances[theme].buttons,
+      ...appearances[theme].badges,
       ...appearances[theme].slots,
     }))
       assert.doesNotMatch(value, /undefined|null|\s{2}/, theme + " " + name);
@@ -228,9 +241,17 @@ test("appearance의 각 클래스 묶음은 기본 tailwind-merge를 거쳐도 �
       assert.deepEqual(lost(group), [], path + ": " + group);
   // 공통과 테마 예외를 합친 결과. 버튼은 size가 base를 덮는 것(xs의 모서리·간격, 링크 여백)만 허용한다.
   for (const theme of contract.themes) {
-    const { buttons, slots } = appearances[theme];
+    const { badges, buttons, slots } = appearances[theme];
     for (const [name, value] of Object.entries(slots))
       assert.deepEqual(lost(value), [], theme + " " + name);
+    // 배지는 variant가 base의 테두리 색과 포커스 링 색을 덮는 것만 허용한다.
+    for (const [name, value] of Object.entries(badges))
+      for (const dropped of lost(value))
+        assert.match(
+          dropped,
+          /^(?:border-transparent|focus-visible:ring-\(--sys-color-ring\)\/50)$/,
+          theme + " 배지 " + name,
+        );
     for (const [name, value] of Object.entries(buttons))
       for (const dropped of lost(value))
         assert.match(
@@ -338,6 +359,35 @@ test("ImageGen outline은 호출부가 바꾼 링 색을 hover에서 덮지 않�
         .includes("hover:ring-(--comp-button-outline-border-hover)"),
       theme,
     );
+});
+
+// 호출부가 한 클래스로 덮어쓰던 것이 토큰 클래스로 바뀐 뒤에도 그대로 덮이는지 본다.
+test("Dialog·Badge는 호출부 override가 기존처럼 통한다", async () => {
+  const { twMerge } = await import("tailwind-merge");
+  for (const theme of contract.themes) {
+    const { badges, slots } = appearances[theme];
+    const merged = (base, caller) => twMerge(base, caller).split(" ");
+    const content = merged(slots.DialogContent, "bg-background p-0 max-w-2xl");
+    for (const name of content)
+      assert.doesNotMatch(name, /^(?:bg|p|max-w)-[(\[]/, theme + " " + name);
+    assert.deepEqual(
+      merged(slots.DialogTitle, "text-2xl").filter((name) =>
+        /^(?:text-\(length|leading-)/.test(name),
+      ),
+      [],
+      theme + " 제목 크기",
+    );
+    assert.ok(merged(slots.DialogDescription, "sr-only").includes("sr-only"));
+    const badge = merged(badges.outline, "text-xs text-muted-foreground");
+    assert.ok(!badge.includes("text-(length:--sys-text-caption)"), theme);
+    assert.ok(!badge.includes("leading-(--sys-text-caption-leading)"), theme);
+    const filled = merged(badges.default, "border-transparent bg-primary-soft");
+    assert.ok(!filled.includes("bg-(--comp-badge-primary-bg)"), theme);
+  }
+  // ImageGen은 호출부가 max-w-*만 바꿔도 넓은 화면의 폭까지 바뀐다.
+  assert.doesNotMatch(appearances.imagen.slots.DialogContent, /sm:max-w-/);
+  for (const theme of ["nemodrop", "jukeroom"])
+    assert.match(appearances[theme].slots.DialogContent, /sm:max-w-lg/);
 });
 
 // oklch(L C h) → WCAG 상대 휘도. 토큰 원시 값은 모두 oklch로 적는다.

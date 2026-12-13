@@ -1,12 +1,13 @@
 ## 언제 쓰나요
 
-상태나 분류를 짧은 낱말로 붙일 때 씁니다. 누르는 요소가 아니므로 동작이 필요하면 `Button`을 씁니다. **ImageGen에만 동기화**되며 `@/components/ui/badge`에서 가져옵니다.
+상태나 분류를 짧은 낱말로 붙일 때 씁니다. 누르는 요소가 아니므로 동작이 필요하면 `Button`을 씁니다. 세 서비스에 모두 동기화되며 `@/components/ui/badge`에서 가져옵니다. variant 이름은 같고 채움 방식은 테마가 정합니다. ImageGen·JukeRoom의 `default`·`destructive`는 진한 채움, NemoDrop은 연한 채움입니다.
 
 | variant            | 쓰는 곳                              |
 | ------------------ | ------------------------------------ |
 | `default` (기본값) | 신규, 추천처럼 눈에 띄어야 하는 표시 |
 | `secondary`        | 덜 중요한 분류                       |
 | `outline`          | 진행 중, 검토 중 같은 중립 상태      |
+| `neutral`          | 만료 시각, 개수 같은 부가 정보       |
 | `destructive`      | 실패, 오류                           |
 
 ## 기본 사용

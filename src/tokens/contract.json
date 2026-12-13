@@ -123,6 +123,30 @@
       "title-leading",
       "title-weight",
       "title-tracking"
+    ],
+    "dialog": [
+      "scrim",
+      "bg",
+      "fg",
+      "radius",
+      "padding",
+      "duration",
+      "title-font-size",
+      "title-leading",
+      "title-weight",
+      "title-tracking"
+    ],
+    "badge": [
+      "radius",
+      "px",
+      "py",
+      "font-weight",
+      "primary-bg",
+      "primary-bg-hover",
+      "primary-fg",
+      "destructive-bg",
+      "destructive-bg-hover",
+      "destructive-fg"
     ]
   },
   "aliases": {

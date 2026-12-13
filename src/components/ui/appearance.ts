@@ -4,7 +4,11 @@ import { createContext, useContext } from "react";
 import { appearance as imagen } from "../../themes/imagen/appearance";
 import { appearance as nemodrop } from "../../themes/nemodrop/appearance";
 import { appearance as jukeroom } from "../../themes/jukeroom/appearance";
-export { buttonVariants, fieldClassName } from "../../themes/imagen/appearance";
+export {
+  badgeVariants,
+  buttonVariants,
+  fieldClassName,
+} from "../../themes/imagen/appearance";
 
 export const themes = { imagen, nemodrop, jukeroom };
 export type Theme = keyof typeof themes;
@@ -14,13 +18,19 @@ export const Service = createContext<Theme>("imagen");
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 type Options<T extends { buttonVariants: (...args: never[]) => unknown }> =
   NonNullable<Parameters<T["buttonVariants"]>[0]>;
-type Shape<T> = { [K in keyof T]: K extends "buttonVariants" ? unknown : T[K] };
+type Shape<T> = {
+  [K in keyof T]: K extends "buttonVariants" | "badgeVariants" ? unknown : T[K];
+};
+type BadgeOptions<T extends { badgeVariants: (...args: never[]) => unknown }> =
+  NonNullable<Parameters<T["badgeVariants"]>[0]>;
 const parity: [
   Same<Options<typeof imagen>, Options<typeof nemodrop>>,
   Same<Options<typeof imagen>, Options<typeof jukeroom>>,
+  Same<BadgeOptions<typeof imagen>, BadgeOptions<typeof nemodrop>>,
+  Same<BadgeOptions<typeof imagen>, BadgeOptions<typeof jukeroom>>,
   Same<Shape<typeof imagen>, Shape<typeof nemodrop>>,
   Same<Shape<typeof imagen>, Shape<typeof jukeroom>>,
-] = [true, true, true, true];
+] = [true, true, true, true, true, true];
 void parity;
 
 export function useAppearance() {

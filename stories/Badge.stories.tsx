@@ -12,7 +12,7 @@ const meta = {
       page: guidePage(guide),
       description: {
         component:
-          "분류나 상태를 짧은 낱말로 표시합니다. 누르는 요소가 아니며, 색과 함께 상태 이름을 씁니다. ImageGen에만 있습니다.",
+          "분류나 상태를 짧은 낱말로 표시합니다. 누르는 요소가 아니며, 색과 함께 상태 이름을 씁니다. 세 서비스에 모두 있고 채움 방식은 테마가 정합니다.",
       },
     },
   },
@@ -22,7 +22,7 @@ const meta = {
       description: "강조 정도",
       table: { defaultValue: { summary: '"default"' } },
       control: "select",
-      options: ["default", "secondary", "outline", "destructive"],
+      options: ["default", "secondary", "outline", "neutral", "destructive"],
     },
     asChild: {
       description: "자식 요소(`<a>` 등)에 모양을 넘깁니다.",

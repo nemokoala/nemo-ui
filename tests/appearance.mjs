@@ -32,22 +32,37 @@ export const sizes = [
   "icon-lg",
 ];
 
-// 테마가 내보내는 모든 클래스 문자열: 버튼은 variant × size, 나머지는 슬롯 이름별.
+export const badgeVariantNames = [
+  "default",
+  "secondary",
+  "destructive",
+  "outline",
+  "neutral",
+];
+
+// 테마가 내보내는 모든 클래스 문자열: 버튼은 variant × size, 배지는 variant, 나머지는 슬롯 이름별.
 export async function load(theme) {
-  const { appearance, buttonVariants, fieldClassName } = await import(
-    src + "themes/" + theme + "/appearance.ts"
-  );
+  const { appearance, badgeVariants, buttonVariants, fieldClassName } =
+    await import(src + "themes/" + theme + "/appearance.ts");
   const buttons = {};
   for (const variant of variants)
     for (const size of sizes)
       buttons[variant + "/" + size] = buttonVariants({ variant, size });
-  const { buttonVariants: same, ...slots } = appearance;
+  const badges = {};
+  for (const variant of badgeVariantNames)
+    badges[variant] = badgeVariants({ variant });
+  const {
+    buttonVariants: same,
+    badgeVariants: sameBadge,
+    ...slots
+  } = appearance;
   return {
     button: (variant = "default", size = "default") =>
       buttons[variant + "/" + size].split(" "),
     buttonVariants,
     buttons,
+    badges,
     slots: { fieldClassName, ...slots },
-    same: same === buttonVariants,
+    same: same === buttonVariants && sameBadge === badgeVariants,
   };
 }
