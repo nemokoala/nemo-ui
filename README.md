@@ -65,7 +65,11 @@ npm run build-storybook
 
 공개 배포는 저장소 쓰기 권한이 있는 개인 GitHub 계정으로 npm run deploy를 실행합니다. 동기화 테스트, 타입 검사와 정적 빌드가 통과하면 결과물만 gh-pages 브랜치에 올립니다. GitHub Pages가 이 브랜치의 루트에서 게시합니다. npm run deploy -- --dry-run으로 푸시 없이 변경량을 확인할 수 있습니다. main에 푸시하는 것만으로는 웹사이트가 갱신되지 않습니다.
 
-PR과 main 푸시마다 GitHub Actions(`.github/workflows/check.yml`)가 동기화 테스트, 타입 검사, Storybook 정적 빌드를 돌립니다. 배포는 하지 않습니다.
+PR과 main 푸시마다 GitHub Actions(`.github/workflows/check.yml`)가 동기화 테스트, 타입 검사, Storybook 정적 빌드, 접근성 검사를 돌립니다. 배포는 하지 않습니다.
+
+- **접근성 검사** (`npm run a11y`): 빌드된 Storybook의 모든 스토리를 세 테마의 라이트·다크로 열어 axe-core(WCAG 2.1 A·AA)로 검사합니다. `tests/a11y-baseline.json`은 이미 알고 있는 위반(색 대비)의 개수이고, 이보다 늘면 실패합니다. 위반을 줄였으면 `npm run a11y -- --update`로 기준선을 낮춥니다.
+- **화면 비교** (`.github/workflows/visual.yml`): PR마다 기준 브랜치와 PR을 같은 러너에서 빌드해 스토리 화면을 찍고 견줍니다. 기준 이미지는 저장하지 않습니다. 1px 이내로 밀린 차이는 같다고 봅니다. 화면이 달라지면 실패하고 `visual-diff` 아티팩트에 전·후·차이 이미지를 남깁니다. 의도한 변경이면 PR에 `visual-change` 라벨을 붙입니다.
+- 로컬에서 돌릴 때는 `npm run build-storybook` 뒤에 실행합니다. Playwright 브라우저를 받지 않았다면 `PLAYWRIGHT_CHANNEL=chrome`으로 설치된 Chrome을 씁니다.
 
 ## 앱에 반영하기
 
