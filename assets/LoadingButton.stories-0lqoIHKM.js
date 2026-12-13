@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{S as t,t as n}from"./src-B5jVqefd.js";import{n as r,t as i}from"./page-BX0GpVdH.js";var a;function o(){return(o=e((()=>{a=`## 언제 쓰나요\r
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{S as t,t as n}from"./src-DtyxtnC3.js";import{n as r,t as i}from"./page-BUOSMNSk.js";var a;function o(){return(o=e((()=>{a=`## 언제 쓰나요\r
 \r
 누른 뒤 서버 응답을 기다리는 동작(저장, 제출, 결제 요청 등)에 씁니다. **ImageGen에만 동기화**되며 \`@/components/ui/loading-button\`에서 가져옵니다.\r
 \r

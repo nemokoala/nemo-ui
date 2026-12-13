@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{P as t,i as n,n as r,r as i}from"./iframe-DGZUsLn-.js";import{at as a,ct as o,ft as s,it as c,mt as l,nt as u,ot as d,rt as f,st as p,t as m,ut as h}from"./src-B5jVqefd.js";var g,_,v,y,b,x;function S(){return(S=e((()=>{g=`세 서비스가 같은 이름으로 정의하는 의미(sys)·컴포넌트(comp) 토큰 목록. 원시(ref) 이름은 서비스마다 다르다. tests/contract.test.mjs가 각 테마의 tokens.css와 비교한다.`,_=[`imagen`,`nemodrop`,`jukeroom`],v={color:`background.foreground.card.card-foreground.popover.popover-foreground.primary.primary-foreground.primary-hover.primary-soft.primary-soft-foreground.primary-soft-hover.secondary.secondary-foreground.muted.muted-foreground.subtle-foreground.accent.accent-foreground.border.border-subtle.border-strong.input.ring.destructive.destructive-foreground.destructive-hover.destructive-soft.success.warning.on-media`.split(`.`),radius:[`xs`,`sm`,`control`,`tile`,`panel`],text:[`caption`,`caption-leading`,`label`,`label-leading`,`body`,`body-leading`],shadow:[`xs`,`raised`,`overlay`,`brand`],motion:[`fast`]},y={control:[`h-xs`,`h-sm`,`h-md`,`h-lg`,`radius`,`radius-xs`],focus:[`ring-width`,`ring-color`,`ring-offset`,`ring-offset-color`],button:`font-weight.font-size-xs.font-size-sm.font-size-md.font-size-lg.leading-xs.leading-sm.leading-md.leading-lg.px-xs.px-sm.px-md.px-lg.py.icon-px-xs.icon-px-sm.icon-px-md.icon-px-lg.square-xs.square-sm.square-md.square-lg.icon-size.icon-size-xs.primary-bg.primary-bg-hover.primary-fg.primary-shadow.outline-bg.outline-bg-hover.outline-fg.outline-fg-hover.outline-border.outline-border-hover.outline-shadow.ghost-fg.ghost-bg-hover.ghost-fg-hover.overlay-fg.overlay-fg-hover.overlay-bg-hover`.split(`.`),field:[`h`,`px`,`radius`,`font-size`,`leading`,`bg`,`bg-focus`,`border`,`border-hover`,`border-focus`,`placeholder`,`shadow`,`focus-ring-width`,`focus-ring-color`,`invalid-ring-color`],textarea:[`py`,`min-h`,`radius`,`leading`],panel:[`radius`,`padding`],card:[`gap`,`bg`,`fg`,`border`,`shadow`,`header-gap`,`title-font-size`,`title-leading`,`title-weight`,`title-tracking`],dialog:[`scrim`,`bg`,`fg`,`radius`,`padding`,`duration`,`title-font-size`,`title-leading`,`title-weight`,`title-tracking`],badge:[`radius`,`px`,`py`,`font-weight`,`primary-bg`,`primary-bg-hover`,`primary-fg`,`destructive-bg`,`destructive-bg-hover`,`destructive-fg`],tabs:[`radius`,`gap`,`trigger-fg`,`trigger-font-weight`,`disabled-opacity`,`indicator-radius`,`indicator-bg`,`indicator-duration`,`indicator-ease`,`selected-shadow`,`content-duration`],toast:[`bg`,`fg`,`border`,`radius`,`success-bg`,`success-fg`,`success-border`,`error-bg`,`error-fg`,`error-border`]},b={$comment:`기존 사용처 호환용 별칭. 새 코드는 --sys-*와 --comp-*를 쓴다.`,imagen:`--background.--foreground.--card.--card-foreground.--popover.--popover-foreground.--primary.--primary-foreground.--primary-soft.--primary-soft-foreground.--secondary.--secondary-foreground.--muted.--muted-foreground.--accent.--accent-foreground.--destructive.--destructive-foreground.--success.--warning.--border.--input.--ring.--radius.--palette-zinc-50.--palette-zinc-100.--palette-zinc-200.--palette-zinc-900.--palette-ink-16.--palette-ink-20.--palette-ink-26.--palette-violet-400.--palette-violet-500.--palette-violet-600.--palette-white-a9`.split(`.`),nemodrop:[],jukeroom:[`--background`,`--foreground`,`--card`,`--card-foreground`,`--popover`,`--popover-foreground`,`--primary`,`--primary-foreground`,`--secondary`,`--secondary-foreground`,`--muted`,`--muted-foreground`,`--accent`,`--accent-foreground`,`--destructive`,`--border`,`--input`,`--ring`,`--radius`]},x={$comment:g,themes:_,sys:v,comp:y,aliases:b}})))()}var C;function w(){return(w=e((()=>{C=`/* ImageGen 테마 · nemo-ui에서 관리합니다. 앱에서 직접 고치지 말고 원본을 바꾼 뒤 동기화하세요.\r
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{P as t,i as n,n as r,r as i}from"./iframe-r-Vbz8n7.js";import{at as a,ct as o,ft as s,it as c,mt as l,nt as u,ot as d,rt as f,st as p,t as m,ut as h}from"./src-DtyxtnC3.js";var g,_,v,y,b,x;function S(){return(S=e((()=>{g=`세 서비스가 같은 이름으로 정의하는 의미(sys)·컴포넌트(comp) 토큰 목록. 원시(ref) 이름은 서비스마다 다르다. tests/contract.test.mjs가 각 테마의 tokens.css와 비교한다.`,_=[`imagen`,`nemodrop`,`jukeroom`],v={color:`background.foreground.card.card-foreground.popover.popover-foreground.primary.primary-foreground.primary-hover.primary-soft.primary-soft-foreground.primary-soft-hover.secondary.secondary-foreground.muted.muted-foreground.subtle-foreground.accent.accent-foreground.border.border-subtle.border-strong.input.ring.destructive.destructive-foreground.destructive-hover.destructive-soft.success.warning.on-media`.split(`.`),radius:[`xs`,`sm`,`control`,`tile`,`panel`],text:[`caption`,`caption-leading`,`label`,`label-leading`,`body`,`body-leading`],shadow:[`xs`,`raised`,`overlay`,`brand`],motion:[`fast`]},y={control:[`h-xs`,`h-sm`,`h-md`,`h-lg`,`radius`,`radius-xs`],focus:[`ring-width`,`ring-color`,`ring-offset`,`ring-offset-color`],button:`font-weight.font-size-xs.font-size-sm.font-size-md.font-size-lg.leading-xs.leading-sm.leading-md.leading-lg.px-xs.px-sm.px-md.px-lg.py.icon-px-xs.icon-px-sm.icon-px-md.icon-px-lg.square-xs.square-sm.square-md.square-lg.icon-size.icon-size-xs.primary-bg.primary-bg-hover.primary-fg.primary-shadow.outline-bg.outline-bg-hover.outline-fg.outline-fg-hover.outline-border.outline-border-hover.outline-shadow.ghost-fg.ghost-bg-hover.ghost-fg-hover.overlay-fg.overlay-fg-hover.overlay-bg-hover`.split(`.`),field:[`h`,`px`,`radius`,`font-size`,`leading`,`bg`,`bg-focus`,`border`,`border-hover`,`border-focus`,`placeholder`,`shadow`,`focus-ring-width`,`focus-ring-color`,`invalid-ring-color`],textarea:[`py`,`min-h`,`radius`,`leading`],panel:[`radius`,`padding`],card:[`gap`,`bg`,`fg`,`border`,`shadow`,`header-gap`,`title-font-size`,`title-leading`,`title-weight`,`title-tracking`],dialog:[`scrim`,`bg`,`fg`,`radius`,`padding`,`duration`,`title-font-size`,`title-leading`,`title-weight`,`title-tracking`],badge:[`radius`,`px`,`py`,`font-weight`,`primary-bg`,`primary-bg-hover`,`primary-fg`,`destructive-bg`,`destructive-bg-hover`,`destructive-fg`],tabs:[`radius`,`gap`,`trigger-fg`,`trigger-font-weight`,`disabled-opacity`,`indicator-radius`,`indicator-bg`,`indicator-duration`,`indicator-ease`,`selected-shadow`,`content-duration`],toast:[`bg`,`fg`,`border`,`radius`,`success-bg`,`success-fg`,`success-border`,`error-bg`,`error-fg`,`error-border`]},b={$comment:`기존 사용처 호환용 별칭. 새 코드는 --sys-*와 --comp-*를 쓴다.`,imagen:`--background.--foreground.--card.--card-foreground.--popover.--popover-foreground.--primary.--primary-foreground.--primary-soft.--primary-soft-foreground.--secondary.--secondary-foreground.--muted.--muted-foreground.--accent.--accent-foreground.--destructive.--destructive-foreground.--success.--warning.--border.--input.--ring.--radius.--palette-zinc-50.--palette-zinc-100.--palette-zinc-200.--palette-zinc-900.--palette-ink-16.--palette-ink-20.--palette-ink-26.--palette-violet-400.--palette-violet-500.--palette-violet-600.--palette-white-a9`.split(`.`),nemodrop:[],jukeroom:[`--background`,`--foreground`,`--card`,`--card-foreground`,`--popover`,`--popover-foreground`,`--primary`,`--primary-foreground`,`--secondary`,`--secondary-foreground`,`--muted`,`--muted-foreground`,`--accent`,`--accent-foreground`,`--destructive`,`--border`,`--input`,`--ring`,`--radius`]},x={$comment:g,themes:_,sys:v,comp:y,aliases:b}})))()}var C;function w(){return(w=e((()=>{C=`/* ImageGen 테마 · nemo-ui에서 관리합니다. 앱에서 직접 고치지 말고 원본을 바꾼 뒤 동기화하세요.\r
  *\r
  * 1. 원시   --ref-*   값 자체. 컴포넌트에서 직접 쓰지 않는다.\r
  * 2. 의미   --sys-*   역할 이름. 라이트·다크는 이 계층에서만 갈린다.\r
@@ -749,7 +749,7 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{P as t,i as n,n as r,r
 }\r
 `})))()}var D;function O(){return(O=e((()=>{D=`/* JukeRoom 테마 · nemo-ui에서 관리합니다. 앱에서 직접 고치지 말고 원본을 바꾼 뒤 동기화하세요.\r
  *\r
- * 음악 플레이어처럼 면은 조용하게 두고 베리 한 색으로 재생·선택·주요 동작을 가리킨다.\r
+ * 음악 플레이어처럼 면은 조용하게 두고 오렌지 한 색으로 재생·선택·주요 동작을 가리킨다.\r
  * 라이트는 따뜻한 오프화이트, 다크는 짙은 차콜. 그라데이션·유리 효과·색 그림자는 쓰지 않는다.\r
  *\r
  * 1. 원시   --ref-*   값 자체. 컴포넌트에서 직접 쓰지 않는다.\r
@@ -783,16 +783,16 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{P as t,i as n,n as r,r
   --ref-charcoal-900: oklch(0.205 0.007 60);\r
   --ref-charcoal-950: oklch(0.17 0.006 60);\r
   --ref-charcoal-ink: oklch(0.21 0.012 60);\r
-  /* Berry · 단일 포인트 (hue 350) */\r
-  --ref-berry-50: oklch(0.965 0.022 350);\r
-  --ref-berry-100: oklch(0.93 0.045 350);\r
-  --ref-berry-200: oklch(0.86 0.09 350);\r
-  --ref-berry-300: oklch(0.8 0.13 350);\r
-  --ref-berry-400: oklch(0.72 0.18 350);\r
-  --ref-berry-500: oklch(0.6 0.21 350);\r
-  --ref-berry-600: oklch(0.52 0.21 350);\r
-  --ref-berry-700: oklch(0.46 0.19 350);\r
-  --ref-berry-800: oklch(0.4 0.16 350);\r
+  /* Orange · 레코드 라벨에서 가져온 강조색 */\r
+  --ref-orange-50: oklch(0.94990 0.03046 57.92);\r
+  --ref-orange-100: oklch(0.92468 0.04529 55.33);\r
+  --ref-orange-200: oklch(0.83234 0.09680 40.37);\r
+  --ref-orange-300: oklch(0.80296 0.11938 44.07);\r
+  --ref-orange-400: oklch(0.74817 0.15857 41.49);\r
+  --ref-orange-500: oklch(0.59177 0.19423 36.22);\r
+  --ref-orange-600: oklch(0.54939 0.18621 35.51);\r
+  --ref-orange-700: oklch(0.48678 0.16693 35.28);\r
+  --ref-orange-800: oklch(0.46060 0.14320 37.28);\r
   /* Status */\r
   --ref-red-400: oklch(0.7 0.17 25);\r
   --ref-red-600: oklch(0.55 0.2 27);\r
@@ -820,12 +820,12 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{P as t,i as n,n as r,r
   --sys-color-foreground: var(--ref-charcoal-ink);\r
   --sys-color-card: var(--ref-paper-0);\r
   --sys-color-popover: var(--ref-paper-0);\r
-  --sys-color-primary: var(--ref-berry-600);\r
+  --sys-color-primary: var(--ref-orange-600);\r
   --sys-color-primary-foreground: var(--ref-paper-0);\r
-  --sys-color-primary-hover: var(--ref-berry-700);\r
-  --sys-color-primary-soft: var(--ref-berry-50);\r
-  --sys-color-primary-soft-foreground: var(--ref-berry-800);\r
-  --sys-color-primary-soft-hover: var(--ref-berry-100);\r
+  --sys-color-primary-hover: var(--ref-orange-700);\r
+  --sys-color-primary-soft: var(--ref-orange-50);\r
+  --sys-color-primary-soft-foreground: var(--ref-orange-800);\r
+  --sys-color-primary-soft-hover: var(--ref-orange-100);\r
   --sys-color-secondary: var(--ref-paper-100);\r
   --sys-color-muted: var(--ref-paper-100);\r
   --sys-color-muted-foreground: var(--ref-paper-600);\r
@@ -834,7 +834,7 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{P as t,i as n,n as r,r
   --sys-color-border: var(--ref-paper-200);\r
   --sys-color-border-subtle: var(--ref-paper-150);\r
   --sys-color-border-strong: var(--ref-paper-300);\r
-  --sys-color-ring: var(--ref-berry-500);\r
+  --sys-color-ring: var(--ref-orange-500);\r
   --sys-color-destructive: var(--ref-red-600);\r
   --sys-color-destructive-foreground: var(--ref-paper-0);\r
   --sys-color-destructive-hover: var(--ref-red-700);\r
@@ -866,7 +866,7 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{P as t,i as n,n as r,r
     0 24px 48px -12px\r
       color-mix(in oklch, var(--ref-charcoal-ink) 22%, transparent);\r
   --sys-shadow-brand: 0 1px 2px 0\r
-    color-mix(in oklch, var(--ref-berry-800) 18%, transparent);\r
+    color-mix(in oklch, var(--ref-orange-800) 18%, transparent);\r
 \r
   --sys-motion-fast: var(--ref-duration-150);\r
 }\r
@@ -877,18 +877,18 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{P as t,i as n,n as r,r
   --sys-color-foreground: var(--ref-paper-50);\r
   --sys-color-card: var(--ref-charcoal-900);\r
   --sys-color-popover: var(--ref-charcoal-850);\r
-  --sys-color-primary: var(--ref-berry-400);\r
+  --sys-color-primary: var(--ref-orange-400);\r
   --sys-color-primary-foreground: var(--ref-charcoal-950);\r
-  --sys-color-primary-hover: var(--ref-berry-300);\r
+  --sys-color-primary-hover: var(--ref-orange-300);\r
   --sys-color-primary-soft: color-mix(\r
     in oklch,\r
-    var(--ref-berry-400) 16%,\r
+    var(--ref-orange-400) 16%,\r
     transparent\r
   );\r
-  --sys-color-primary-soft-foreground: var(--ref-berry-200);\r
+  --sys-color-primary-soft-foreground: var(--ref-orange-200);\r
   --sys-color-primary-soft-hover: color-mix(\r
     in oklch,\r
-    var(--ref-berry-400) 24%,\r
+    var(--ref-orange-400) 24%,\r
     transparent\r
   );\r
   --sys-color-secondary: var(--ref-charcoal-800);\r
@@ -899,7 +899,7 @@ import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{P as t,i as n,n as r,r
   --sys-color-border: var(--ref-charcoal-700);\r
   --sys-color-border-subtle: var(--ref-charcoal-800);\r
   --sys-color-border-strong: var(--ref-charcoal-650);\r
-  --sys-color-ring: var(--ref-berry-400);\r
+  --sys-color-ring: var(--ref-orange-400);\r
   --sys-color-destructive: var(--ref-red-400);\r
   --sys-color-destructive-foreground: var(--ref-charcoal-950);\r
   --sys-color-destructive-hover: var(--ref-red-400);\r
