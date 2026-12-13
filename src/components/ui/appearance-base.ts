@@ -231,7 +231,7 @@ export const tabs = {
     "hover:text-(--sys-color-foreground) disabled:pointer-events-none disabled:opacity-(--comp-tabs-disabled-opacity) data-[state=active]:text-(--sys-color-foreground)",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
     // 선택 표시가 준비되기 전(하이드레이션 전)에만 트리거가 직접 그린다.
-    "data-[state=active]:bg-(--comp-tabs-indicator-bg) group-data-[indicator]/segment:data-[state=active]:bg-transparent",
+    "data-[state=active]:bg-(--comp-tabs-indicator-bg) data-[state=active]:shadow-(--comp-tabs-selected-shadow) group-data-[indicator]/segment:data-[state=active]:bg-transparent group-data-[indicator]/segment:data-[state=active]:shadow-none",
     "group-data-[variant=line]/tabs-list:flex-none group-data-[variant=line]/tabs-list:rounded-none group-data-[variant=line]/tabs-list:pb-2.5 group-data-[variant=line]/tabs-list:data-[state=active]:bg-transparent group-data-[variant=line]/tabs-list:data-[state=active]:shadow-none",
     "group-data-[variant=line]/tabs-list:data-[state=active]:after:absolute group-data-[variant=line]/tabs-list:data-[state=active]:after:inset-x-0 group-data-[variant=line]/tabs-list:data-[state=active]:after:-bottom-px group-data-[variant=line]/tabs-list:data-[state=active]:after:h-0.5 group-data-[variant=line]/tabs-list:data-[state=active]:after:rounded-full group-data-[variant=line]/tabs-list:data-[state=active]:after:bg-(--sys-color-primary) group-data-[indicator]/segment:after:hidden",
   ].join(" "),

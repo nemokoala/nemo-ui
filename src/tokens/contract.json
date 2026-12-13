@@ -158,6 +158,7 @@
       "indicator-bg",
       "indicator-duration",
       "indicator-ease",
+      "selected-shadow",
       "content-duration"
     ]
   },

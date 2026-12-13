@@ -83,7 +83,7 @@ export const appearance = {
   ...tabs,
   TabsTrigger: cn(
     tabs.TabsTrigger,
-    "h-[calc(100%-1px)] gap-1.5 border border-transparent px-2 py-1 transition-all focus-visible:border-(--sys-color-ring) focus-visible:ring-[3px] focus-visible:ring-(--sys-color-ring)/50 focus-visible:outline-1 focus-visible:outline-(--sys-color-ring) focus-visible:outline-solid data-[state=active]:shadow-xs group-data-[indicator]/segment:data-[state=active]:shadow-none",
+    "h-[calc(100%-1px)] gap-1.5 border border-transparent px-2 py-1 transition-all focus-visible:border-(--sys-color-ring) focus-visible:ring-[3px] focus-visible:ring-(--sys-color-ring)/50 focus-visible:outline-1 focus-visible:outline-(--sys-color-ring) focus-visible:outline-solid",
   ),
   TabsIndicator: cn(tabs.TabsIndicator, "shadow-xs"),
 };
