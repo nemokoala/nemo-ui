@@ -110,7 +110,7 @@ import {
 
 ## 탭 전환 — Tabs
 
-같은 자리에서 보기를 바꿀 때 씁니다. 다른 페이지로 이동하는 메뉴라면 링크를 씁니다. 선택된 탭 뒤의 알약은 탭을 따라 미끄러집니다(움직임 줄이기 설정을 존중합니다).
+같은 자리에서 보기를 바꿀 때 씁니다. 다른 페이지로 이동하는 메뉴라면 링크를 씁니다. 세 서비스에 모두 동기화됩니다. 선택 표시는 탭을 따라 움직이며, 속도와 모양은 테마의 `--comp-tabs-*`가 정합니다. 움직임 줄이기 설정을 존중합니다.
 
 ```tsx
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -126,9 +126,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 ```
 
 - `Tabs`: `value`/`onValueChange`(제어) 또는 `defaultValue`(비제어). `TabsTrigger`와 `TabsContent`는 같은 `value`로 짝을 맞춥니다.
-- `TabsList`에는 탭 묶음의 이름을 `aria-label`로 줍니다.
+- `TabsList`에는 탭 묶음의 이름을 `aria-label`로 줍니다. `variant`는 `"default"`(알약, 기본값)와 `"line"`(밑줄)입니다. 밑줄형은 탭 안의 2단계 선택에 씁니다.
+- `TabsTrigger`는 `TabsList` 바로 아래에 둡니다. 선택 표시가 직계 자식 중에서 선택된 탭을 찾습니다.
 - 키보드: Tab으로 선택된 탭에 들어가고, ←→로 탭을 옮기면 바로 선택됩니다. Home·End로 처음·끝 탭으로 갑니다. 다시 Tab을 누르면 패널로 이동합니다.
-- `TabsList`는 내용 너비(`w-fit`)입니다. 가로를 꽉 채우려면 `className="w-full"`을 줍니다.
+- ImageGen·JukeRoom의 `TabsList`는 내용 너비(`w-fit`)입니다. 가로를 꽉 채우려면 `className="w-full"`을 줍니다. NemoDrop은 처음부터 가로를 채웁니다.
+- NemoDrop은 사용자가 탭을 바꾸면 새 내용이 이동 방향에서 들어옵니다. `Tabs`가 새 패널에 `data-motion`을 붙이고 테마 클래스가 움직임을 정합니다.
 
 <!-- @list -->
 

@@ -147,6 +147,18 @@
       "destructive-bg",
       "destructive-bg-hover",
       "destructive-fg"
+    ],
+    "tabs": [
+      "radius",
+      "gap",
+      "trigger-fg",
+      "trigger-font-weight",
+      "disabled-opacity",
+      "indicator-radius",
+      "indicator-bg",
+      "indicator-duration",
+      "indicator-ease",
+      "content-duration"
     ]
   },
   "aliases": {

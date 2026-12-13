@@ -159,6 +159,23 @@ export const Navigation: Story = {
     </Tabs>
   ),
 };
+export const NavigationLine: Story = {
+  name: "탭 전환 — 밑줄형",
+  render: () => (
+    <Tabs defaultValue="file">
+      <TabsList variant="line" aria-label="보낼 것">
+        <TabsTrigger value="file">파일</TabsTrigger>
+        <TabsTrigger value="text">텍스트</TabsTrigger>
+        <TabsTrigger value="link" disabled>
+          링크
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="file">파일을 올립니다</TabsContent>
+      <TabsContent value="text">글을 붙여 넣습니다</TabsContent>
+      <TabsContent value="link">준비 중</TabsContent>
+    </Tabs>
+  ),
+};
 const rows = [
   { name: "노트", count: 3 },
   { name: "펜", count: 7 },
