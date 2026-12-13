@@ -65,6 +65,8 @@ npm run build-storybook
 
 공개 배포는 저장소 쓰기 권한이 있는 개인 GitHub 계정으로 npm run deploy를 실행합니다. 동기화 테스트, 타입 검사와 정적 빌드가 통과하면 결과물만 gh-pages 브랜치에 올립니다. GitHub Pages가 이 브랜치의 루트에서 게시합니다. npm run deploy -- --dry-run으로 푸시 없이 변경량을 확인할 수 있습니다. main에 푸시하는 것만으로는 웹사이트가 갱신되지 않습니다.
 
+PR과 main 푸시마다 GitHub Actions(`.github/workflows/check.yml`)가 동기화 테스트, 타입 검사, Storybook 정적 빌드를 돌립니다. 배포는 하지 않습니다.
+
 ## 앱에 반영하기
 
 소스 파일을 각 앱에 포함하므로 앱 빌드 시 이 저장소에 접근할 필요가 없습니다. 테마별 대상 파일은 `nemo-ui.json`에 있습니다.
