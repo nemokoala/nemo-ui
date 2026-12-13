@@ -272,13 +272,14 @@
 
   --comp-dialog-scrim: color-mix(in oklab, black 50%, transparent);
   --comp-dialog-bg: var(--sys-color-background);
-  --comp-dialog-fg: inherit;
+  --comp-dialog-fg: currentColor;
   --comp-dialog-radius: var(--sys-radius-control);
   --comp-dialog-padding: 1.5rem;
   --comp-dialog-duration: 200ms;
   --comp-dialog-title-font-size: 1.125rem;
   --comp-dialog-title-leading: 1;
   --comp-dialog-title-weight: 600;
+  /* 자간은 부모 값을 그대로 따른다(letter-spacing에만 쓴다). */
   --comp-dialog-title-tracking: inherit;
 
   --comp-badge-radius: calc(var(--sys-radius-control) - 2px);

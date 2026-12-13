@@ -285,6 +285,7 @@
   --comp-dialog-title-font-size: 1.0625rem;
   --comp-dialog-title-leading: 1.4;
   --comp-dialog-title-weight: 600;
+  /* 자간은 부모 값을 그대로 따른다(letter-spacing에만 쓴다). */
   --comp-dialog-title-tracking: inherit;
 
   --comp-badge-radius: calc(infinity * 1px);
