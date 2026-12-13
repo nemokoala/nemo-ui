@@ -1,0 +1,53 @@
+// 테마의 appearance.ts를 Node에서 그대로 불러온다. 타입은 Node가 지우고 "@/" 경로만 src로 잇는다.
+import { registerHooks } from "node:module";
+
+const src = new URL("../src/", import.meta.url).href;
+registerHooks({
+  resolve(specifier, context, next) {
+    return next(
+      specifier.startsWith("@/") ? src + specifier.slice(2) + ".ts" : specifier,
+      context,
+    );
+  },
+});
+
+export const variants = [
+  "default",
+  "soft",
+  "destructive",
+  "outline",
+  "secondary",
+  "ghost",
+  "link",
+  "overlay",
+];
+export const sizes = [
+  "default",
+  "xs",
+  "sm",
+  "lg",
+  "icon",
+  "icon-xs",
+  "icon-sm",
+  "icon-lg",
+];
+
+// 테마가 내보내는 모든 클래스 문자열: 버튼은 variant × size, 나머지는 슬롯 이름별.
+export async function load(theme) {
+  const { appearance, buttonVariants, fieldClassName } = await import(
+    src + "themes/" + theme + "/appearance.ts"
+  );
+  const buttons = {};
+  for (const variant of variants)
+    for (const size of sizes)
+      buttons[variant + "/" + size] = buttonVariants({ variant, size });
+  const { buttonVariants: same, ...slots } = appearance;
+  return {
+    button: (variant = "default", size = "default") =>
+      buttons[variant + "/" + size].split(" "),
+    buttonVariants,
+    buttons,
+    slots: { fieldClassName, ...slots },
+    same: same === buttonVariants,
+  };
+}

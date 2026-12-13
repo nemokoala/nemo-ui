@@ -50,14 +50,15 @@ npm run storybook
 ## 공통 UI 구조
 
 - `src/components/ui`에 공통 마크업과 키보드 동작을 둡니다. JSX에는 서비스 분기가 없습니다. Button, Input, Textarea, Card는 세 앱에 같은 파일로 들어갑니다. ImageGen은 Dialog, Select, Tabs, DataTable 등 13개 파일도 사용합니다.
-- 각 테마의 `src/themes/<theme>/appearance.ts`는 변형별 상태 표현(hover, 포커스, 비활성)을 담고, 크기·모서리·글자·주요 색은 `--comp-*`로 읽습니다. 세 테마의 variant·size와 슬롯 이름은 같아야 하며 타입 검사가 확인합니다.
+- `src/components/ui/appearance-base.ts`에 세 테마가 함께 쓰는 Button·Input·Textarea·Card 스타일(variant, size, hover, 포커스)을 둡니다. 크기·모서리·글자·색은 `--comp-*`와 `--sys-*`로 읽으므로 값을 바꿀 때는 `tokens.css`만 고칩니다. 세 앱에 같은 파일로 들어갑니다.
+- 각 테마의 `src/themes/<theme>/appearance.ts`는 공통 스타일에 서비스 고유 클래스만 덧붙입니다. ImageGen의 `dark:` 우선순위, NemoDrop·JukeRoom의 눌림 표현과 링크 여백이 여기에 있습니다. 공통 파일은 클래스를 빼거나 서비스로 분기하지 않으므로, 한 테마에만 없는 클래스는 공통에 넣지 않습니다. 세 테마의 variant·size와 슬롯 이름은 같아야 하며 타입 검사와 테스트가 확인합니다.
 - Storybook은 `src/components/ui/appearance.ts`로 세 테마를 전환하고, 각 테마의 `preview.css`에서 앱과 같은 Tailwind 매핑을 씁니다. 문서 전체에 테마를 적용해 포털까지 전환합니다.
 - 호스트가 제공하는 `@/lib/utils`의 `cn`은 클래스 충돌을 처리하고 `@/lib/ui-slot`의 `Slot`은 해당 프로젝트의 Radix 패키지에 연결됩니다. `radix-ui` 통합 패키지를 쓰는 앱은 `import { Slot as S } from "radix-ui"; export const Slot = S.Root;`처럼 연결합니다.
 
 ## 검사
 
 ```sh
-npm test               # 토큰 계약, 기존 값 보존, 동기화 회귀
+npm test               # 토큰 계약, 기존 값 보존, 테마별 클래스 우선순위, 동기화 회귀
 npm run typecheck      # 세 테마의 API 일치 포함
 npm run build-storybook
 ```
@@ -70,9 +71,9 @@ npm run build-storybook
 
 | 테마     | 관리 파일 | 위치                                                     |
 | -------- | --------- | -------------------------------------------------------- |
-| imagen   | 20개      | `components/ui/*` 18개, `styles/nemo.css`, `scripts/nemo-ui.mjs` |
-| nemodrop | 7개       | `components/ui/{button,input,textarea,card,appearance}`, `styles/nemo.css`, 스크립트 |
-| jukeroom | 7개       | `src/components/ui/{button,input,textarea,card,appearance}`, `src/styles/nemo.css`, 스크립트 |
+| imagen   | 21개      | `components/ui/*` 19개, `styles/nemo.css`, `scripts/nemo-ui.mjs` |
+| nemodrop | 8개       | `components/ui/{button,input,textarea,card,appearance,appearance-base}`, `styles/nemo.css`, 스크립트 |
+| jukeroom | 8개       | `src/components/ui/{button,input,textarea,card,appearance,appearance-base}`, `src/styles/nemo.css`, 스크립트 |
 
 ```sh
 npm run ui:update                       # 원격 main의 한 커밋에서 가져오기
@@ -84,6 +85,7 @@ npm run ui:check                        # 네트워크 없이 잠금 파일과 �
 - 관리 파일을 직접 고쳤으면 덮어쓰기 전에 중단합니다. 쓰는 도중 실패하면 이번에 쓴 파일을 되돌립니다.
 - 원본의 구조 버전이 잠금 파일보다 낮으면 받지 않습니다. 로컬 원본으로 올린 뒤 아직 원격 main이 예전 구조일 때 `ui:update`가 되돌리지 않도록 막습니다. 스크립트보다 높은 버전이면 스크립트를 먼저 바꾸라고 안내합니다.
 - `scripts/nemo-ui.mjs`도 관리 파일이라 다음부터는 함께 갱신됩니다.
+- 원본에 관리 파일이 늘어도 구조 버전이 같으면 `ui:update`만으로 받습니다. 20개·7개를 관리하던 앱은 `appearance-base.ts`가 더해져 21개·8개가 됩니다.
 
 ### v1에서 올리기 (기존 19개·6개 관리 앱)
 
