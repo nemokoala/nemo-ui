@@ -4,12 +4,12 @@
 
 ImageGen, NemoDrop, JukeRoom이 함께 쓰는 React 19 컴포넌트와 Tailwind CSS 4 테마입니다. Storybook 상단에서 서비스를 고르고 라이트와 다크 모드를 전환해 보세요. 같은 입력 폼에서 색상, 입력 높이, 카드 모서리가 바뀝니다.
 
-| 기본 규격   | ImageGen          | NemoDrop          | JukeRoom                 |
-| ----------- | ----------------- | ----------------- | ------------------------ |
-| 강조색      | 바이올렛          | 코발트            | 베리 (오프화이트·차콜 면) |
+| 기본 규격   | ImageGen          | NemoDrop          | JukeRoom                   |
+| ----------- | ----------------- | ----------------- | -------------------------- |
+| 강조색      | 바이올렛          | 코발트            | 베리 (오프화이트·차콜 면)  |
 | 기본 버튼   | 40px · 14px · 500 | 40px · 13px · 600 | 40px · 14px · 600 · 알약형 |
-| 입력 높이   | 36px              | 48px              | 40px                     |
-| 카드 모서리 | 14px              | 16px              | 16px                     |
+| 입력 높이   | 36px              | 48px              | 40px                       |
+| 카드 모서리 | 14px              | 16px              | 16px                       |
 
 ## 둘러보기
 
@@ -34,11 +34,11 @@ npm run storybook
 
 각 테마의 `src/themes/<theme>/tokens.css`가 앱의 `styles/nemo.css`가 됩니다. 토큰은 원시 → 의미 → 컴포넌트의 3계층이고, 같은 파일 끝에 앱 호환용 별칭을 덧붙입니다. 별칭은 계층이 아니며 값을 따로 갖지 않습니다.
 
-| 계층     | 이름                                     | 규칙                                                                 |
-| -------- | ---------------------------------------- | -------------------------------------------------------------------- |
-| 원시     | `--ref-*`                                | 값 자체. 서비스마다 이름이 다르고 컴포넌트에서 쓰지 않습니다.          |
-| 의미     | `--sys-color-*`, `--sys-radius-*`, `--sys-text-*`, `--sys-shadow-*`, `--sys-motion-*` | 세 서비스가 같은 이름을 씁니다. 라이트·다크는 여기서만 갈립니다. |
-| 컴포넌트 | `--comp-control-*`, `--comp-button-*`, `--comp-field-*`, `--comp-textarea-*`, `--comp-panel-*`, `--comp-card-*`, `--comp-dialog-*`, `--comp-badge-*` | Button·Input·Textarea·Card·Dialog·Badge의 높이, 여백, 글자, 모서리, 그림자, 주요 색. |
+| 계층     | 이름                                                                                                                                                                  | 규칙                                                                                      |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| 원시     | `--ref-*`                                                                                                                                                             | 값 자체. 서비스마다 이름이 다르고 컴포넌트에서 쓰지 않습니다.                             |
+| 의미     | `--sys-color-*`, `--sys-radius-*`, `--sys-text-*`, `--sys-shadow-*`, `--sys-motion-*`                                                                                 | 세 서비스가 같은 이름을 씁니다. 라이트·다크는 여기서만 갈립니다.                          |
+| 컴포넌트 | `--comp-control-*`, `--comp-button-*`, `--comp-field-*`, `--comp-textarea-*`, `--comp-panel-*`, `--comp-card-*`, `--comp-dialog-*`, `--comp-badge-*`, `--comp-tabs-*` | Button·Input·Textarea·Card·Dialog·Badge·Tabs의 높이, 여백, 글자, 모서리, 그림자, 주요 색. |
 
 호환 별칭(`--primary`, `--palette-*` 등)은 앱의 기존 사용처를 위해서만 둡니다. 모두 `var(--sys-*)` 또는 `var(--ref-*)`를 가리킬 뿐 값을 직접 갖지 않으므로, 값은 3계층에서만 관리합니다. 새 코드는 `--sys-*`, `--comp-*`를 씁니다. 별칭 목록은 테마마다 `contract.json`의 `aliases`에 있습니다.
 
@@ -49,7 +49,7 @@ npm run storybook
 
 ## 공통 UI 구조
 
-- `src/components/ui`에 공통 마크업과 키보드 동작을 둡니다. JSX에는 서비스 분기가 없습니다. Button, Input, Textarea, Card, Badge, Dialog는 세 앱에 같은 파일로 들어갑니다. ImageGen은 Select, Tabs, DataTable 등 11개 파일도 사용합니다.
+- `src/components/ui`에 공통 마크업과 키보드 동작을 둡니다. JSX에는 서비스 분기가 없습니다. Button, Input, Textarea, Card, Badge, Dialog, Tabs는 세 앱에 같은 파일로 들어갑니다. ImageGen은 Select, DataTable 등 9개 파일도 사용합니다.
 - `src/components/ui/appearance-base.ts`에 세 테마가 함께 쓰는 Button·Input·Textarea·Card·Dialog·Badge 스타일(variant, size, hover, 포커스)을 둡니다. 크기·모서리·글자·색은 `--comp-*`와 `--sys-*`로 읽으므로 값을 바꿀 때는 `tokens.css`만 고칩니다. 세 앱에 같은 파일로 들어갑니다.
 - 각 테마의 `src/themes/<theme>/appearance.ts`는 공통 스타일에 서비스 고유 클래스만 덧붙입니다. ImageGen의 `dark:` 우선순위, NemoDrop·JukeRoom의 눌림 표현과 링크 여백이 여기에 있습니다. 공통 파일은 클래스를 빼거나 서비스로 분기하지 않으므로, 한 테마에만 없는 클래스는 공통에 넣지 않습니다. 세 테마의 variant·size와 슬롯 이름은 같아야 하며 타입 검사와 테스트가 확인합니다.
 - Storybook은 `src/components/ui/appearance.ts`로 세 테마를 전환하고, 각 테마의 `preview.css`에서 앱과 같은 Tailwind 매핑을 씁니다. 문서 전체에 테마를 적용해 포털까지 전환합니다.
@@ -69,11 +69,11 @@ npm run build-storybook
 
 소스 파일을 각 앱에 포함하므로 앱 빌드 시 이 저장소에 접근할 필요가 없습니다. 테마별 대상 파일은 `nemo-ui.json`에 있습니다.
 
-| 테마     | 관리 파일 | 위치                                                     |
-| -------- | --------- | -------------------------------------------------------- |
-| imagen   | 21개      | `components/ui/*` 19개, `styles/nemo.css`, `scripts/nemo-ui.mjs` |
-| nemodrop | 10개      | `components/ui/{button,input,textarea,card,badge,dialog,appearance,appearance-base}`, `styles/nemo.css`, 스크립트 |
-| jukeroom | 10개      | `src/components/ui/{button,input,textarea,card,badge,dialog,appearance,appearance-base}`, `src/styles/nemo.css`, 스크립트 |
+| 테마     | 관리 파일 | 위치                                                                                                                                             |
+| -------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| imagen   | 21개      | `components/ui/*` 19개, `styles/nemo.css`, `scripts/nemo-ui.mjs`                                                                                 |
+| nemodrop | 12개      | `components/ui/{button,input,textarea,card,badge,dialog,tabs,sliding-indicator,appearance,appearance-base}`, `styles/nemo.css`, 스크립트         |
+| jukeroom | 12개      | `src/components/ui/{button,input,textarea,card,badge,dialog,tabs,sliding-indicator,appearance,appearance-base}`, `src/styles/nemo.css`, 스크립트 |
 
 ```sh
 npm run ui:update                       # 원격 main의 한 커밋에서 가져오기
@@ -85,7 +85,7 @@ npm run ui:check                        # 네트워크 없이 잠금 파일과 �
 - 관리 파일을 직접 고쳤으면 덮어쓰기 전에 중단합니다. 쓰는 도중 실패하면 이번에 쓴 파일을 되돌립니다.
 - 원본의 구조 버전이 잠금 파일보다 낮으면 받지 않습니다. 로컬 원본으로 올린 뒤 아직 원격 main이 예전 구조일 때 `ui:update`가 되돌리지 않도록 막습니다. 스크립트보다 높은 버전이면 스크립트를 먼저 바꾸라고 안내합니다.
 - `scripts/nemo-ui.mjs`도 관리 파일이라 다음부터는 함께 갱신됩니다.
-- 원본에 관리 파일이 늘어도 구조 버전이 같으면 `ui:update`만으로 받습니다. 다만 새로 관리하게 된 파일과 같은 이름의 파일이 앱에 이미 있으면 멈춥니다. NemoDrop·JukeRoom의 `badge.tsx`, `dialog.tsx`가 그렇습니다. 차이를 확인한 뒤 `--adopt`로 넘겨받습니다.
+- 원본에 관리 파일이 늘어도 구조 버전이 같으면 `ui:update`만으로 받습니다. 다만 새로 관리하게 된 파일과 같은 이름의 파일이 앱에 이미 있으면 멈춥니다. NemoDrop·JukeRoom의 `badge.tsx`, `dialog.tsx`, `tabs.tsx`가 그렇습니다. 차이를 확인한 뒤 `--adopt`로 넘겨받습니다.
 
 ### v1에서 올리기 (기존 19개·6개 관리 앱)
 

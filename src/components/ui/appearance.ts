@@ -8,6 +8,7 @@ export {
   badgeVariants,
   buttonVariants,
   fieldClassName,
+  tabsListVariants,
 } from "../../themes/imagen/appearance";
 
 export const themes = { imagen, nemodrop, jukeroom };
@@ -19,18 +20,26 @@ type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 type Options<T extends { buttonVariants: (...args: never[]) => unknown }> =
   NonNullable<Parameters<T["buttonVariants"]>[0]>;
 type Shape<T> = {
-  [K in keyof T]: K extends "buttonVariants" | "badgeVariants" ? unknown : T[K];
+  [K in keyof T]: K extends
+    "buttonVariants" | "badgeVariants" | "tabsListVariants"
+    ? unknown
+    : T[K];
 };
 type BadgeOptions<T extends { badgeVariants: (...args: never[]) => unknown }> =
   NonNullable<Parameters<T["badgeVariants"]>[0]>;
+type TabsOptions<
+  T extends { tabsListVariants: (...args: never[]) => unknown },
+> = NonNullable<Parameters<T["tabsListVariants"]>[0]>;
 const parity: [
   Same<Options<typeof imagen>, Options<typeof nemodrop>>,
   Same<Options<typeof imagen>, Options<typeof jukeroom>>,
   Same<BadgeOptions<typeof imagen>, BadgeOptions<typeof nemodrop>>,
   Same<BadgeOptions<typeof imagen>, BadgeOptions<typeof jukeroom>>,
+  Same<TabsOptions<typeof imagen>, TabsOptions<typeof nemodrop>>,
+  Same<TabsOptions<typeof imagen>, TabsOptions<typeof jukeroom>>,
   Same<Shape<typeof imagen>, Shape<typeof nemodrop>>,
   Same<Shape<typeof imagen>, Shape<typeof jukeroom>>,
-] = [true, true, true, true, true, true];
+] = [true, true, true, true, true, true, true, true];
 void parity;
 
 export function useAppearance() {

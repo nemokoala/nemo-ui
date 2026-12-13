@@ -175,13 +175,18 @@ test("각 테마 appearance는 핵심 규격을 --comp-*로 읽고 크기를 하
     "--comp-badge-radius",
     "--comp-badge-px",
     "--comp-badge-primary-bg",
+    "--comp-tabs-radius",
+    "--comp-tabs-indicator-bg",
+    "--comp-tabs-indicator-duration",
   ];
   for (const theme of contract.themes) {
-    const { badges, button, buttons, slots, same } = appearances[theme];
-    assert.ok(same, theme + " appearance.buttonVariants·badgeVariants");
+    const { badges, button, buttons, slots, same, tabsLists } =
+      appearances[theme];
+    assert.ok(same, theme + " appearance의 variants가 내보낸 것과 같음");
     const all = [
       ...Object.values(buttons),
       ...Object.values(badges),
+      ...Object.values(tabsLists),
       ...Object.values(slots),
     ].join(" ");
     for (const name of required)
@@ -209,11 +214,16 @@ test("세 테마는 같은 variant·size·슬롯을 내보낸다", () => {
     assert.deepEqual(Object.keys(other.buttons), Object.keys(first.buttons));
     assert.deepEqual(Object.keys(other.slots), Object.keys(first.slots));
     assert.deepEqual(Object.keys(other.badges), badgeVariantNames);
+    assert.deepEqual(
+      Object.keys(other.tabsLists),
+      Object.keys(first.tabsLists),
+    );
   }
   for (const theme of contract.themes)
     for (const [name, value] of Object.entries({
       ...appearances[theme].buttons,
       ...appearances[theme].badges,
+      ...appearances[theme].tabsLists,
       ...appearances[theme].slots,
     }))
       assert.doesNotMatch(value, /undefined|null|\s{2}/, theme + " " + name);
@@ -241,8 +251,8 @@ test("appearance의 각 클래스 묶음은 기본 tailwind-merge를 거쳐도 �
       assert.deepEqual(lost(group), [], path + ": " + group);
   // 공통과 테마 예외를 합친 결과. 버튼은 size가 base를 덮는 것(xs의 모서리·간격, 링크 여백)만 허용한다.
   for (const theme of contract.themes) {
-    const { badges, buttons, slots } = appearances[theme];
-    for (const [name, value] of Object.entries(slots))
+    const { badges, buttons, slots, tabsLists } = appearances[theme];
+    for (const [name, value] of Object.entries({ ...slots, ...tabsLists }))
       assert.deepEqual(lost(value), [], theme + " " + name);
     // 배지는 variant가 base의 테두리 색과 포커스 링 색을 덮는 것만 허용한다.
     for (const [name, value] of Object.entries(badges))
@@ -388,6 +398,52 @@ test("Dialog·Badge는 호출부 override가 기존처럼 통한다", async () =
   assert.doesNotMatch(appearances.imagen.slots.DialogContent, /sm:max-w-/);
   for (const theme of ["nemodrop", "jukeroom"])
     assert.match(appearances[theme].slots.DialogContent, /sm:max-w-lg/);
+});
+
+// 선택 표시는 SlidingIndicator의 기본 모양을 Tabs 토큰으로 덮어 그린다. 덮이지 않으면 두 값이 함께 남는다.
+test("Tabs는 선택 표시를 토큰으로 덮고 호출부 override가 기존처럼 통한다", async () => {
+  const { twMerge } = await import("tailwind-merge");
+  const indicator = (await read("src/components/ui/sliding-indicator.tsx"))
+    .match(
+      /"pointer-events-none invisible[^"]*"|"group-data-\[indicator\][^"]*"|"ease-\[[^"]*"/g,
+    )
+    .map((text) => text.slice(1, -1))
+    .join(" ");
+  assert.match(indicator, /rounded-md bg-card shadow-sm/);
+  for (const theme of contract.themes) {
+    const { slots, tabsLists } = appearances[theme];
+    const merged = (base, caller) => twMerge(base, caller).split(" ");
+    const drawn = merged(indicator, slots.TabsIndicator);
+    for (const name of [
+      "rounded-md",
+      "bg-card",
+      "data-[disabled]:opacity-50",
+      "ease-[cubic-bezier(0.32,0.72,0,1)]",
+      "motion-safe:group-data-[indicator]/segment:duration-300",
+    ])
+      assert.ok(!drawn.includes(name), theme + " 선택 표시에 " + name);
+    for (const name of slots.TabsIndicator.split(" "))
+      assert.ok(drawn.includes(name), theme + " 선택 표시 " + name);
+    // 프로필의 넓은 목록, 관리자의 가로 스크롤 목록
+    const list = merged(
+      tabsLists["TabsList:default"],
+      "mb-8 h-11 w-full max-w-md justify-start",
+    );
+    for (const name of list)
+      assert.doesNotMatch(
+        name,
+        /^(?:h-10|h-\(|w-fit|justify-center)$/,
+        theme + " " + name,
+      );
+    assert.deepEqual(
+      merged(slots.TabsTrigger, "text-base").filter((name) =>
+        /^(?:text-\(length|leading-)/.test(name),
+      ),
+      [],
+      theme + " 탭 글자 크기",
+    );
+    assert.ok(merged(slots.TabsContent, "mt-6 flex").includes("flex"), theme);
+  }
 });
 
 // oklch(L C h) → WCAG 상대 휘도. 토큰 원시 값은 모두 oklch로 적는다.
