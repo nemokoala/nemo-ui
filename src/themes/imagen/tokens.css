@@ -309,7 +309,7 @@
   --comp-toast-bg: var(--sys-color-popover);
   --comp-toast-fg: var(--sys-color-popover-foreground);
   --comp-toast-border: var(--sys-color-border);
-  --comp-toast-radius: 0.5rem;
+  --comp-toast-radius: var(--sys-radius-tile);
   /* richColors를 줄 때의 성공·오류 색. Sonner 기본값이다. */
   --comp-toast-success-bg: hsl(143 85% 96%);
   --comp-toast-success-fg: hsl(140 100% 27%);

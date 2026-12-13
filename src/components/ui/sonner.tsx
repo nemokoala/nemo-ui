@@ -26,7 +26,7 @@ const tokens = {
   "--border-radius": "var(--comp-toast-radius)",
 } as CSSProperties;
 
-function Toaster(props: ToasterProps) {
+function Toaster({ style, ...props }: ToasterProps) {
   const { resolvedTheme } = useTheme();
 
   return (
@@ -40,8 +40,9 @@ function Toaster(props: ToasterProps) {
         error: <OctagonXIcon className="size-4" />,
         loading: <Loader2Icon className="size-4 animate-spin" />,
       }}
-      style={tokens}
       {...props}
+      // 앱이 style을 넘겨도 토큰 매핑은 남긴다.
+      style={{ ...tokens, ...style }}
     />
   );
 }
