@@ -11,8 +11,8 @@ const script = join(root, "scripts/nemo-ui.mjs");
 const v1Script = join(root, "tests/fixtures/v1-nemo-ui.mjs");
 const manifest = JSON.parse(await readFile(join(root, "nemo-ui.json"), "utf8"));
 const normalize = (text) => text.replaceAll("\r\n", "\n");
-const counts = { imagen: 21, nemodrop: 8, jukeroom: 8 };
-// v1 스크립트가 관리하던 파일 수. 동기화 스크립트와 appearance-base.ts는 그 뒤에 더해졌다.
+const counts = { imagen: 21, nemodrop: 10, jukeroom: 10 };
+// v1 스크립트가 관리하던 파일 수. 그 뒤에 더해진 파일은 여기에 없다.
 const v1Counts = { imagen: 19, nemodrop: 6 };
 
 async function temp(t) {
@@ -50,7 +50,7 @@ for (const theme of Object.keys(counts)) {
       assert.equal(saved.source, "local");
       assert.equal(Object.keys(saved.files).length, counts[theme]);
       assert.equal(
-        Boolean(saved.files["components/ui/dialog.tsx"]),
+        Boolean(saved.files["components/ui/data-table.tsx"]),
         theme === "imagen",
       );
       for (const [path, src] of Object.entries(manifest.themes[theme]))

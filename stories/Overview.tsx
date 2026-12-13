@@ -1171,9 +1171,9 @@ export function Overview({ mode }: { mode: string }) {
           <h1>세 서비스 테마로 보는 컴포넌트 16종</h1>
           <p className="ov-lead">
             같은 컴포넌트를 ImageGen, NemoDrop, JukeRoom의 토큰으로 그립니다.
-            Button·Input·Textarea·Card는 세 서비스에 모두 들어가고, 나머지는
-            지금 ImageGen에만 동기화됩니다. 상단 툴바에서 서비스와 화면 모드를
-            바꾸면 아래 예시와 값이 모두 함께 바뀝니다.
+            Button·Input·Textarea·Card·Badge·Dialog는 세 서비스에 모두 들어가고,
+            나머지는 지금 ImageGen에만 동기화됩니다. 상단 툴바에서 서비스와 화면
+            모드를 바꾸면 아래 예시와 값이 모두 함께 바뀝니다.
           </p>
           <div className="ov-hero-meta">
             <span className="ov-current">

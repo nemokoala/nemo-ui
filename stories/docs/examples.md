@@ -2,7 +2,7 @@
 
 ## 이 문서에서 찾을 수 있는 것
 
-별도 스토리가 없는 컴포넌트의 사용법과 여러 컴포넌트를 함께 쓰는 예시입니다. 아래 컴포넌트는 모두 **ImageGen에만 동기화**됩니다. 세 서비스 공통은 `Button`, `Input`, `Textarea`, `Card` 네 가지입니다.
+별도 스토리가 없는 컴포넌트의 사용법과 여러 컴포넌트를 함께 쓰는 예시입니다. `Dialog`는 세 서비스에 모두 동기화되고 나머지는 **ImageGen에만 동기화**됩니다. 세 서비스 공통은 `Button`, `Input`, `Textarea`, `Card`, `Badge`, `Dialog` 여섯 가지입니다.
 
 | 컴포넌트                                                                                                                        | 가져오는 곳                  | 이 문서의 절   |
 | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------- |
@@ -53,7 +53,8 @@ import {
 ```
 
 - `DialogTitle`은 꼭 넣습니다. 대화상자의 이름으로 읽힙니다. 설명이 없으면 `DialogContent`에 `aria-describedby={undefined}`를 줍니다.
-- `DialogContent`는 포털·배경 막·오른쪽 위 닫기 버튼을 함께 그립니다. 닫기 버튼의 스크린 리더 이름은 영어 `Close`로 고정되어 있습니다.
+- `DialogContent`는 포털·배경 막·오른쪽 위 닫기 버튼을 함께 그립니다. 닫기 버튼의 스크린 리더 이름은 영어 `Close`로 고정되어 있습니다. 닫기 버튼을 직접 그리려면 `showCloseButton={false}`를 줍니다. `DialogFooter`에 `showCloseButton`을 주면 `Close` 버튼이 맨 뒤에 붙습니다.
+- 배경 막의 색, 모서리, 여백, 제목 글자는 테마의 `--comp-dialog-*`가 정합니다. 폭은 `DialogContent`의 `className`으로 바꿉니다. NemoDrop·JukeRoom은 넓은 화면의 최대 폭이 `sm:max-w-lg`라서 `sm:max-w-*`로 바꿉니다.
 - 키보드: Esc로 닫고, Tab은 대화상자 안에서만 돕니다.
 - **포커스 되돌리기**: `DialogTrigger`로 열면 닫힐 때 포커스가 트리거로 돌아옵니다. `open`/`onOpenChange`로 직접 열었다면 `DialogContent`의 `onCloseAutoFocus`에서 원래 버튼으로 포커스를 옮깁니다.
 - 열림 상태를 제어하려면 `Dialog`에 `open`과 `onOpenChange`를 줍니다. 저장 후 닫을 때는 `onOpenChange(false)`를 부릅니다.
