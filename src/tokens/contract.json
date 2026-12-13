@@ -160,6 +160,18 @@
       "indicator-ease",
       "selected-shadow",
       "content-duration"
+    ],
+    "toast": [
+      "bg",
+      "fg",
+      "border",
+      "radius",
+      "success-bg",
+      "success-fg",
+      "success-border",
+      "error-bg",
+      "error-fg",
+      "error-border"
     ]
   },
   "aliases": {

@@ -2,7 +2,7 @@
 
 ## 이 문서에서 찾을 수 있는 것
 
-별도 스토리가 없는 컴포넌트의 사용법과 여러 컴포넌트를 함께 쓰는 예시입니다. `Dialog`는 세 서비스에 모두 동기화되고 나머지는 **ImageGen에만 동기화**됩니다. 세 서비스 공통은 `Button`, `Input`, `Textarea`, `Card`, `Badge`, `Dialog` 여섯 가지입니다.
+별도 스토리가 없는 컴포넌트의 사용법과 여러 컴포넌트를 함께 쓰는 예시입니다. `Dialog`, `Tabs`, `Toaster`는 세 서비스에 모두 동기화되고 나머지는 **ImageGen에만 동기화**됩니다. 세 서비스 공통은 `Button`, `Input`, `Textarea`, `Card`, `Badge`, `Dialog`, `Tabs`, `Toaster` 여덟 가지입니다.
 
 | 컴포넌트                                                                                                                        | 가져오는 곳                  | 이 문서의 절   |
 | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | -------------- |
@@ -185,3 +185,26 @@ const columns: ColumnDef<Track>[] = [
 ## 상태 표시
 
 `Badge`로 상태를 낱말로 붙이고, 처음 불러오는 자리는 `Skeleton`으로 잡아 둡니다. 자세한 내용은 Badge·Skeleton 문서를 봅니다.
+
+<!-- @toast -->
+
+## 토스트 — Toaster
+
+동작 결과를 잠깐 알릴 때 씁니다. 사용자가 반드시 읽고 답해야 하는 내용은 `Dialog`를 씁니다. `Toaster`는 앱에 한 번만 두고(보통 최상위 Provider), 알림은 `sonner`의 `toast`로 띄웁니다.
+
+```tsx
+import { toast } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
+
+// 최상위에 한 번
+<Toaster position="top-center" richColors />;
+
+// 어디서든
+toast.success("저장했습니다");
+toast.error("올리지 못했습니다", { description: "파일이 너무 큽니다." });
+```
+
+- 색과 모서리는 테마의 `--comp-toast-*`가 정합니다. 성공·오류 색은 `richColors`를 줄 때만 쓰입니다.
+- 위치(`position`), 지속 시간(`duration`), 닫기 버튼(`closeButton`)은 `Toaster`의 props로 앱이 정합니다.
+- 라이트·다크는 `next-themes`의 현재 모드를 따릅니다.
+- 접근성: 토스트는 스크린 리더에 자동으로 읽힙니다. 몇 초 뒤 사라지므로 되돌리기 같은 중요한 동작을 토스트에만 두지 않습니다.
