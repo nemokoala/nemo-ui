@@ -32,6 +32,7 @@ const meta = {
         "ghost",
         "muted",
         "danger-ghost",
+        "reaction",
         "floating",
         "glass",
         "outline",

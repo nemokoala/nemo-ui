@@ -17,10 +17,11 @@ export function Card({
       className={cn(
         styles.Card,
         variant === "flush" && "gap-0 py-0",
-        variant === "media" && "gap-1 border-0 py-0 shadow-none",
+        variant === "media" && "h-full gap-1 border-0 py-0 shadow-none",
         variant === "error" &&
           "border-(--sys-color-destructive)/30 bg-(--sys-color-destructive)/5 px-(--comp-panel-padding)",
-        variant === "raised" && "border-0 bg-(--sys-color-card)/80 shadow-xl",
+        variant === "raised" &&
+          "border-0 bg-(--sys-color-card)/80 shadow-(--sys-shadow-overlay)",
         className,
       )}
       {...props}

@@ -516,3 +516,8 @@ test("플로팅 버튼은 모든 테마의 기본·호버 상태에서 대비가
     }
   }
 });
+
+test("전체 화면과 강조 카드에 Tailwind 기본 팔레트나 그림자 단계를 쓰지 않는다", async () => {
+  assert.match(await read("src/components/ui/dialog.tsx"), /bg-\(--comp-dialog-fullscreen-bg\)/);
+  assert.match(await read("src/components/ui/card.tsx"), /shadow-\(--sys-shadow-overlay\)/);
+});

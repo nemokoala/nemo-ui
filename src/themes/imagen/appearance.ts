@@ -23,6 +23,7 @@ import {
 export const buttonVariants = buttonStyles({
   base: "transition-all disabled:opacity-50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
   variant: {
+    reaction: "dark:bg-(--comp-button-reaction-fg)/15",
     destructive:
       "shadow-xs focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
     // 다크 값을 dark: 유틸리티로 다시 지정해 호출부의 bg-*·hover:bg-*보다 우선하게 한다.

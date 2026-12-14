@@ -69,7 +69,7 @@ function DialogContent({
           (variant === "media" || variant === "fullscreen") &&
             "rounded-none border-0 bg-transparent shadow-none",
           variant === "fullscreen" &&
-            "h-dvh w-screen max-w-none sm:max-w-none bg-black/95 text-(--sys-color-on-media)",
+            "h-dvh w-screen max-w-none sm:max-w-none bg-(--comp-dialog-fullscreen-bg) text-(--sys-color-on-media)",
           className,
         )}
         {...props}

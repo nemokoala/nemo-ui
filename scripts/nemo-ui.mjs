@@ -166,8 +166,12 @@ for (const [path, src] of Object.entries(themeFiles))
 // 기존 v2 업데이트기는 checks를 무시하고 먼저 자기 자신을 갱신한다.
 // 테마별 파일에 실행 스크립트를 임의로 섞을 수 없도록 경로를 고정한다.
 const entry = { ...themeFiles };
-for (const path of ["scripts/check-ui-overrides.mjs", "scripts/check-ui-overrides.test.mjs"]) {
-  if (!manifest.checks?.includes(path)) fail("공통 검사기가 없는 원본입니다.", path);
+for (const path of [
+  "scripts/check-ui-overrides.mjs",
+  "scripts/check-ui-overrides.test.mjs",
+]) {
+  if (!manifest.checks?.includes(path))
+    fail("공통 검사기가 없는 원본입니다.", path);
   entry[path] = path;
 }
 
