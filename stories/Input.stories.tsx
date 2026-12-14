@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Input } from "../src";
+import { Button, Input } from "../src";
 import { FieldMatrix, Fields } from "./Examples";
 import { guidePage } from "./docs/page";
 import guide from "./docs/input.md?raw";
@@ -59,6 +59,18 @@ export const Default: Story = {
     disabled: false,
     "aria-invalid": false,
   },
+};
+
+export const WithAction: Story = {
+  name: "검색 입력과 버튼",
+  render: () => (
+    <div className="flex w-full max-w-md items-center gap-2">
+      <Input type="search" aria-label="검색어" placeholder="곡명 또는 아티스트" />
+      <Button type="button" variant="solid" size="field">
+        검색
+      </Button>
+    </div>
+  ),
 };
 
 export const States: Story = {
