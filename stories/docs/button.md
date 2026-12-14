@@ -18,7 +18,7 @@ JukeRoom의 기본 버튼은 밝은 배경에서 짙은 오렌지와 흰 글자,
 
 ### 공통 외형 선택
 
-보조 아이콘은 `muted`, 삭제 같은 보조 동작은 `danger-ghost`, 떠 있는 주 동작은 `floating`, 이미지 위의 반투명 동작은 `glass`를 씁니다. 둥근 외곽은 `shape="round"`로 선택합니다. 서비스별 브랜드 버튼에는 해당 앱의 전용 컴포넌트를 사용합니다.
+좋아요처럼 선택된 반응은 테마의 `--comp-button-reaction-fg`로 표시합니다. 버튼에 `variant="reaction"`과 `aria-pressed`를 지정합니다. 보조 아이콘은 `muted`, 삭제 같은 보조 동작은 `danger-ghost`, 떠 있는 주 동작은 `floating`, 이미지 위의 반투명 동작은 `glass`를 씁니다. 둥근 외곽은 `shape="round"`로 선택합니다. 서비스별 브랜드 버튼에는 해당 앱의 전용 컴포넌트를 사용합니다.
 
 ## 기본 사용
 

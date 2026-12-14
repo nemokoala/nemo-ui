@@ -79,6 +79,7 @@
       "primary-bg-hover",
       "primary-fg",
       "primary-shadow",
+      "reaction-fg",
       "floating-bg",
       "floating-bg-hover",
       "outline-bg",
@@ -128,6 +129,7 @@
     ],
     "dialog": [
       "scrim",
+      "fullscreen-bg",
       "bg",
       "fg",
       "radius",
