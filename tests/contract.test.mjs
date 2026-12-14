@@ -263,12 +263,18 @@ test("appearance의 각 클래스 묶음은 기본 tailwind-merge를 거쳐도 �
           theme + " 배지 " + name,
         );
     for (const [name, value] of Object.entries(buttons))
-      for (const dropped of lost(value))
+      for (const dropped of lost(value)) {
+        // 인라인 링크는 크기와 무관하게 h-auto를 쓴다.
+        if (name === "link/field" && dropped === "h-(--comp-field-h)") {
+          assert.match(twMerge(value), /\bh-auto\b/);
+          continue;
+        }
         assert.match(
           dropped,
           /^(?:gap-2|rounded-\(--comp-control-radius\)|\[&_svg:not\(\[class\*='size-'\]\)\]:size-\(--comp-button-icon-size\)|h-\(--comp-control-h-\w+\)|px-\(--comp-button-px-\w+\)|has-\[>svg\]:px-\(--comp-button-icon-px-\w+\)|focus-visible:ring-\(--comp-focus-ring-color\))$/,
           theme + " " + name,
         );
+      }
   }
 });
 

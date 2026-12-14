@@ -122,3 +122,8 @@ node scripts/nemo-ui.mjs --theme jukeroom --from ../nemo-ui --adopt   # 넘겨�
 ```
 
 앱의 전역 CSS에서 `styles/nemo.css`를 가장 먼저 불러오고, 테마의 Tailwind 매핑과 `@/lib/utils`, `radix-ui` 패키지를 확인하세요.
+
+### 입력과 카드 조합
+
+- `Textarea`의 `embedded`는 포커스를 표시하는 `focus-within` 컨테이너 안에서만 사용합니다. 최소 높이는 `size`의 sm, md, lg, xl, 2xl, 3xl 중에서 선택합니다.
+- 이미지 카드는 `media`, 옅은 배경은 `subtle`, 내부에서 여백을 정하는 강조 카드는 `raised`를 씁니다. 표는 `spacing="relaxed"`로 좌우 여백을 늘리고 합계 셀에 `emphasis`를 적용합니다.
