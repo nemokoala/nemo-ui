@@ -501,3 +501,18 @@ test("JukeRoom 기본 버튼과 강조 글자는 두 모드에서 4.5:1 이상�
     }
   }
 });
+
+test("플로팅 버튼은 모든 테마의 기본·호버 상태에서 대비가 4.5:1 이상이다", async () => {
+  for (const theme of contract.themes) {
+    const rules = parse(await read("src/themes/" + theme + "/tokens.css"));
+    for (const mode of ["light", "dark"]) {
+      const map = scope(rules, mode);
+      const fg = luminance(resolve(map, "--comp-button-primary-fg"));
+      for (const name of ["--comp-button-floating-bg","--comp-button-floating-bg-hover"]) {
+        const bg = luminance(resolve(map, name));
+        const ratio = (Math.max(fg, bg)+0.05)/(Math.min(fg, bg)+0.05);
+        assert.ok(ratio >= 4.5, theme+" "+mode+" "+name+" "+ratio.toFixed(2));
+      }
+    }
+  }
+});

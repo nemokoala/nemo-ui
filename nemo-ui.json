@@ -1,6 +1,7 @@
 {
   "$comment": "테마별로 앱에 들어가는 파일. 키는 앱 기준 경로, 값은 이 저장소의 원본. scripts/nemo-ui.mjs가 읽는다. 구조가 바뀌면 version을 올린다.",
   "version": 2,
+  "checks": ["scripts/check-ui-overrides.mjs", "scripts/check-ui-overrides.test.mjs"],
   "themes": {
     "imagen": {
       "components/ui/button.tsx": "src/components/ui/button.tsx",

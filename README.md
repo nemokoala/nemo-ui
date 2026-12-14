@@ -77,9 +77,9 @@ PR과 main 푸시마다 GitHub Actions(`.github/workflows/check.yml`)가 동기�
 
 | 테마     | 관리 파일 | 위치                                                                                                                                                    |
 | -------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| imagen   | 22개      | `components/ui/*` 20개, `styles/nemo.css`, `scripts/nemo-ui.mjs`                                                                                        |
-| nemodrop | 13개      | `components/ui/{button,input,textarea,card,badge,dialog,tabs,sliding-indicator,sonner,appearance,appearance-base}`, `styles/nemo.css`, 스크립트         |
-| jukeroom | 13개      | `src/components/ui/{button,input,textarea,card,badge,dialog,tabs,sliding-indicator,sonner,appearance,appearance-base}`, `src/styles/nemo.css`, 스크립트 |
+| imagen   | 24개      | `components/ui/*` 20개, `styles/nemo.css`, `scripts/nemo-ui.mjs`                                                                                        |
+| nemodrop | 15개      | `components/ui/{button,input,textarea,card,badge,dialog,tabs,sliding-indicator,sonner,appearance,appearance-base}`, `styles/nemo.css`, 스크립트         |
+| jukeroom | 15개      | `src/components/ui/{button,input,textarea,card,badge,dialog,tabs,sliding-indicator,sonner,appearance,appearance-base}`, `src/styles/nemo.css`, 스크립트 |
 
 ```sh
 npm run ui:update                       # 원격 main의 한 커밋에서 가져오기
@@ -92,6 +92,14 @@ npm run ui:check                        # 네트워크 없이 잠금 파일과 �
 - 원본의 구조 버전이 잠금 파일보다 낮으면 받지 않습니다. 로컬 원본으로 올린 뒤 아직 원격 main이 예전 구조일 때 `ui:update`가 되돌리지 않도록 막습니다. 스크립트보다 높은 버전이면 스크립트를 먼저 바꾸라고 안내합니다.
 - `scripts/nemo-ui.mjs`도 관리 파일이라 다음부터는 함께 갱신됩니다.
 - 원본에 관리 파일이 늘어도 구조 버전이 같으면 `ui:update`만으로 받습니다. 다만 새로 관리하게 된 파일과 같은 이름의 파일이 앱에 이미 있으면 멈춥니다. NemoDrop·JukeRoom의 `badge.tsx`, `dialog.tsx`, `tabs.tsx`, `sonner.tsx`가 그렇습니다. 차이를 확인한 뒤 `--adopt`로 넘겨받습니다.
+
+### 공통 외형 검사
+
+위 파일 수에는 모든 테마에 배포되는 `scripts/check-ui-overrides.mjs`와 `scripts/check-ui-overrides.test.mjs`가 포함됩니다. 이 저장소가 두 파일의 원본입니다. 앱에 별도 검사기를 만들거나 동기화된 파일을 수정하지 마세요.
+
+- 기존 v2 앱은 최초 한 번만 `npm run ui:update`를 두 차례 실행합니다. 첫 실행에서 업데이트기가 바뀌고 두 번째 실행에서 검사기도 관리 대상이 됩니다. 같은 경로의 기존 구현은 차이를 검토한 뒤에만 `--adopt`를 사용합니다.
+- 각 앱은 postcss, postcss-selector-parser, typescript를 개발 의존성으로 둡니다. 해시 검사 뒤 `node scripts/check-ui-overrides.mjs`를 실행하고 `node --test scripts/check-ui-overrides.test.mjs`로 규칙을 검증합니다. Agent Kit의 편집 훅도 같은 검사기를 사용합니다.
+- 공통 CSS 변수 재정의와 공통 컴포넌트의 색·높이·패딩·글꼴·테두리·그림자 변경을 검사합니다. 너비, 위치, 바깥 여백과 Skeleton의 모양, PlainButton의 제품별 외형은 허용합니다. 정적 검사로 확인할 수 없는 동적 클래스나 래퍼는 화면 검증과 리뷰에서 확인합니다.
 
 ### v1에서 올리기 (기존 19개·6개 관리 앱)
 
