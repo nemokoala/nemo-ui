@@ -208,3 +208,11 @@ toast.error("올리지 못했습니다", { description: "파일이 너무 큽니
 - 위치(`position`), 지속 시간(`duration`), 닫기 버튼(`closeButton`)은 `Toaster`의 props로 앱이 정합니다.
 - 라이트·다크는 `next-themes`의 현재 모드를 따릅니다.
 - 접근성: 토스트는 스크린 리더에 자동으로 읽힙니다. 몇 초 뒤 사라지므로 되돌리기 같은 중요한 동작을 토스트에만 두지 않습니다.
+
+<!-- @surfaces -->
+## 화면별 조합
+
+- 검색·비밀번호 입력은 Input의 adornment를 start 또는 end로 선택합니다. 읽기 전용 표시에는 disabled와 locked를 함께 주고, 선택창도 잠긴 경우 SelectTrigger에 locked를 줍니다. 촘촘한 입력은 compact로 표시합니다.
+- Textarea는 code(고정폭), embedded(입력 그룹 내부), muted(댓글 편집)를 지원합니다. Label은 caption 또는 regular, Badge는 soft를 선택할 수 있습니다.
+- Card는 flush(내부 여백 없음), media(이미지), error(오류), raised(강조)를 지원합니다.
+- DialogContent는 flush(자체 여백을 가진 내용), media(투명 미리보기), fullscreen(전체 화면)을 지원합니다. 내장 닫기 버튼을 끌 때는 키보드로 누를 수 있는 별도 닫기 동작을 제공합니다.

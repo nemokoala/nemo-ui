@@ -79,6 +79,8 @@
       "primary-bg-hover",
       "primary-fg",
       "primary-shadow",
+      "floating-bg",
+      "floating-bg-hover",
       "outline-bg",
       "outline-bg-hover",
       "outline-fg",

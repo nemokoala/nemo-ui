@@ -18,6 +18,10 @@ export const variants = [
   "outline",
   "secondary",
   "ghost",
+  "muted",
+  "danger-ghost",
+  "floating",
+  "glass",
   "link",
   "overlay",
 ];
@@ -38,6 +42,7 @@ export const badgeVariantNames = [
   "destructive",
   "outline",
   "neutral",
+  "soft",
 ];
 
 export const tabsListVariantNames = ["default", "line"];

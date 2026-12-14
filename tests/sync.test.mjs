@@ -11,7 +11,7 @@ const script = join(root, "scripts/nemo-ui.mjs");
 const v1Script = join(root, "tests/fixtures/v1-nemo-ui.mjs");
 const manifest = JSON.parse(await readFile(join(root, "nemo-ui.json"), "utf8"));
 const normalize = (text) => text.replaceAll("\r\n", "\n");
-const counts = { imagen: 22, nemodrop: 13, jukeroom: 13 };
+const counts = { imagen: 24, nemodrop: 15, jukeroom: 15 };
 // v1 스크립트가 관리하던 파일 수. 그 뒤에 더해진 파일은 여기에 없다.
 const v1Counts = { imagen: 19, nemodrop: 6 };
 
@@ -59,6 +59,10 @@ for (const theme of Object.keys(counts)) {
           normalize(await read(root, src)),
           path,
         );
+      for (const path of manifest.checks) {
+        assert.ok(saved.files[path]);
+        assert.equal(await read(dir,path),normalize(await read(root,path)));
+      }
       const prefix = theme === "jukeroom" ? "src/" : "";
       assert.match(
         await read(dir, prefix + "styles/nemo.css"),
@@ -194,4 +198,17 @@ test("매니페스트는 허용한 경로만 가리킨다", () => {
       assert.doesNotMatch(path + src, /\.\./, theme);
       assert.match(src, /^(src\/|scripts\/nemo-ui\.mjs$)/, theme);
     }
+});
+
+test("검사기와 테스트를 관리하고 변경된 검사기를 덮어쓰지 않는다", async (t) => {
+  const app = await temp(t);
+  const run=runner(app,"imagen");
+  const path="scripts/check-ui-overrides.mjs";
+  await put(app,path,"// local");
+  assert.match(run("--from",root).stderr,/check-ui-overrides/);
+  assert.equal(run("--from",root,"--adopt").status,0);
+  await put(app,path,"// changed");
+  assert.equal(run("--check").status,1);
+  assert.match(run("--from",root).stderr,/check-ui-overrides/);
+  assert.equal(await read(app,path),"// changed");
 });

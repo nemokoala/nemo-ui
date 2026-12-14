@@ -22,7 +22,14 @@ const meta = {
       description: "강조 정도",
       table: { defaultValue: { summary: '"default"' } },
       control: "select",
-      options: ["default", "secondary", "outline", "neutral", "destructive"],
+      options: [
+        "default",
+        "secondary",
+        "outline",
+        "neutral",
+        "soft",
+        "destructive",
+      ],
     },
     asChild: {
       description: "자식 요소(`<a>` 등)에 모양을 넘깁니다.",

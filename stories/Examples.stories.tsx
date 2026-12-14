@@ -4,6 +4,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 import {
   Button,
+  Card,
+  Input,
   Badge,
   Checkbox,
   DataTable,
@@ -50,6 +52,7 @@ export default {
         { section: "actions", story: Actions },
         { section: "status", story: Status },
         { section: "toast", story: Toast },
+        { section: "surfaces", story: Surfaces },
       ]),
       description: {
         component:
@@ -250,4 +253,51 @@ export const List: Story = {
       </div>
     );
   },
+};
+
+export const Surfaces: Story = {
+  name: "입력과 미리보기",
+  render: () => (
+    <div className="grid w-72 gap-4">
+      <Card variant="flush">
+        <div className="grid gap-3 p-3">
+          <Label htmlFor="sample-search">검색</Label>
+          <div className="relative">
+            <span
+              aria-hidden
+              className="absolute start-3 top-1/2 -translate-y-1/2"
+            >
+              #
+            </span>
+            <Input id="sample-search" adornment="start" placeholder="키워드" />
+          </div>
+          <Textarea
+            variant="code"
+            aria-label="코드"
+            defaultValue="const a = 1;"
+          />
+          <Badge variant="soft">미리보기</Badge>
+        </div>
+      </Card>
+      {(["media", "fullscreen"] as const).map((variant) => (
+        <Dialog key={variant}>
+          <DialogTrigger asChild>
+            <Button variant="floating" shape="round">{variant}</Button>
+          </DialogTrigger>
+          <DialogContent
+            variant={variant}
+            showCloseButton={false}
+            aria-describedby={undefined}
+          >
+            <div className="grid place-content-center gap-4 rounded-lg bg-black p-6 text-white">
+              <DialogTitle>미리보기</DialogTitle>
+              <DialogClose asChild>
+                <Button variant="overlay">닫기</Button>
+              </DialogClose>
+            </div>
+          </DialogContent>
+        </Dialog>
+      ))}
+    </div>
+  ),
 };
