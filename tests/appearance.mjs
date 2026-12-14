@@ -21,6 +21,7 @@ export const variants = [
   "muted",
   "danger-ghost",
   "reaction",
+  "solid",
   "floating",
   "glass",
   "link",
@@ -34,6 +35,8 @@ export const sizes = [
   "icon",
   "icon-xs",
   "icon-sm",
+  "field",
+  "icon-control",
   "icon-lg",
 ];
 

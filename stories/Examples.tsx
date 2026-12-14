@@ -298,6 +298,7 @@ const variants = [
   "muted",
   "danger-ghost",
   "reaction",
+  "solid",
   "floating",
   "glass",
   "soft",

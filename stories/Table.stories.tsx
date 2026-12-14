@@ -84,3 +84,12 @@ export const Default: Story = {
     </Table>
   ),
 };
+
+export const Relaxed: Story = {
+  render: () => (
+    <Table spacing="relaxed">
+      <TableHeader><TableRow><TableHead>기간</TableHead><TableHead>합계</TableHead></TableRow></TableHeader>
+      <TableBody><TableRow><TableCell>이번 주</TableCell><TableCell emphasis>1,000</TableCell></TableRow></TableBody>
+    </Table>
+  ),
+};

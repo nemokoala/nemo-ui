@@ -259,6 +259,11 @@ export const Surfaces: Story = {
   name: "입력과 미리보기",
   render: () => (
     <div className="grid w-72 gap-4">
+      <Card variant="media">이미지 미리보기</Card>
+      <Card variant="subtle">프로필</Card>
+      <Card variant="raised"><div className="p-4">내용 없음</div></Card>
+      <div className="rounded-md focus-within:ring-2"><Textarea variant="embedded" aria-label="댓글" /></div>
+      <div className="flex"><Input aria-label="검색어" /><Button variant="solid" size="field">검색</Button></div>
       <Card variant="flush">
         <div className="grid gap-3 p-3">
           <Label htmlFor="sample-search">검색</Label>
@@ -273,6 +278,7 @@ export const Surfaces: Story = {
           </div>
           <Textarea
             variant="code"
+            size="2xl"
             aria-label="코드"
             defaultValue="const a = 1;"
           />
