@@ -16,6 +16,7 @@ import {
   tabsInline,
   tabsListStyles,
   textarea,
+  dropdownMenu,
   tooltip,
 } from "@/components/ui/appearance-base";
 
@@ -94,6 +95,7 @@ export const appearance = {
     dialog.DialogClose,
     "top-6 right-6 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg:not([class*='size-'])]:size-5",
   ),
+  ...dropdownMenu,
   ...tooltip,
   ...tabs,
   TabsTrigger: cn(

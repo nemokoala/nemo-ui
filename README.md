@@ -51,7 +51,7 @@ npm run storybook
 
 ## 공통 UI 구조
 
-- `src/components/ui`에 공통 마크업과 키보드 동작을 둡니다. JSX에는 서비스 분기가 없습니다. Button, Input, Textarea, Card, Badge, Dialog, Tabs, Toaster(sonner)는 모든 앱에 같은 파일로 들어갑니다. ImageGen은 Select, DataTable 등 9개 파일도 사용합니다. Tooltip은 ImageGen을 뺀 나머지 앱에 들어갑니다. ImageGen은 사이드바가 쓰는 앱의 툴팁을 유지합니다.
+- `src/components/ui`에 공통 마크업과 키보드 동작을 둡니다. JSX에는 서비스 분기가 없습니다. Button, Input, Textarea, Card, Badge, Dialog, Tabs, Toaster(sonner)는 모든 앱에 같은 파일로 들어갑니다. ImageGen은 Select, DataTable 등 9개 파일도 사용합니다. DropdownMenu는 네모 노트에만 들어갑니다. ImageGen은 같은 이름의 앱 파일을 아직 씁니다. Tooltip은 ImageGen을 뺀 나머지 앱에 들어갑니다. ImageGen은 사이드바가 쓰는 앱의 툴팁을 유지합니다.
 - `src/components/ui/appearance-base.ts`에 모든 테마가 함께 쓰는 Button·Input·Textarea·Card·Dialog·Badge 스타일(variant, size, hover, 포커스)을 둡니다. 크기·모서리·글자·색은 `--comp-*`와 `--sys-*`로 읽으므로 값을 바꿀 때는 `tokens.css`만 고칩니다. 모든 앱에 같은 파일로 들어갑니다.
 - 각 테마의 `src/themes/<theme>/appearance.ts`는 공통 스타일에 서비스 고유 클래스만 덧붙입니다. ImageGen의 `dark:` 우선순위, NemoDrop·JukeRoom의 눌림 표현과 링크 여백이 여기에 있습니다. 공통 파일은 클래스를 빼거나 서비스로 분기하지 않으므로, 한 테마에만 없는 클래스는 공통에 넣지 않습니다. 모든 테마의 variant·size와 슬롯 이름은 같아야 하며 타입 검사와 테스트가 확인합니다.
 - Storybook은 `src/components/ui/appearance.ts`로 모든 테마를 전환하고, 각 테마의 `preview.css`에서 앱과 같은 Tailwind 매핑을 씁니다. 문서 전체에 테마를 적용해 포털까지 전환합니다.
@@ -82,7 +82,7 @@ PR과 main 푸시마다 GitHub Actions(`.github/workflows/check.yml`)가 동기�
 | imagen   | 24개      | `components/ui/*` 20개, `styles/nemo.css`, `scripts/nemo-ui.mjs`                                                                                        |
 | nemodrop | 16개      | `components/ui/{button,input,textarea,card,badge,dialog,tabs,tooltip,sliding-indicator,sonner,appearance,appearance-base}`, `styles/nemo.css`, 스크립트         |
 | jukeroom | 16개      | `src/components/ui/{button,input,textarea,card,badge,dialog,tabs,tooltip,sliding-indicator,sonner,appearance,appearance-base}`, `src/styles/nemo.css`, 스크립트 |
-| nemonote | 16개      | jukeroom과 같은 위치 |
+| nemonote | 17개      | jukeroom과 같은 위치에 `dropdown-menu`를 더함 |
 
 ```sh
 npm run ui:update                       # 원격 main의 한 커밋에서 가져오기

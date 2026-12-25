@@ -182,6 +182,20 @@ export const dialog = {
 export const dialogFluid =
   "w-full max-w-[calc(100%-2rem)] outline-none sm:max-w-lg";
 
+// ─── DropdownMenu ───────────────────────────────────────────────────────
+export const dropdownMenu = {
+  // 버튼 쪽 모서리에서 펼쳐진다. 시간은 동작 줄이기 설정을 따르는 토큰을 쓴다.
+  DropdownMenuContent: [
+    "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 duration-(--sys-motion-fast)",
+    "data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+    "z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-44 origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto",
+    "rounded-(--sys-radius-tile) border border-(--sys-color-border) bg-(--sys-color-popover) p-1 text-(--sys-color-popover-foreground) shadow-(--sys-shadow-overlay)",
+  ].join(" "),
+  DropdownMenuItem:
+    "flex cursor-pointer items-center gap-2.5 rounded-(--sys-radius-sm) px-3 py-2 text-(length:--sys-text-label) leading-(--sys-text-label-leading) outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-(--sys-color-accent) data-[variant=destructive]:text-(--sys-color-destructive) [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  DropdownMenuSeparator: "my-1 h-px bg-(--sys-color-border)",
+};
+
 // ─── Tooltip ────────────────────────────────────────────────────────────
 export const tooltip = {
   Tooltip:
