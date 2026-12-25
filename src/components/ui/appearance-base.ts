@@ -183,6 +183,10 @@ export const dialogFluid =
   "w-full max-w-[calc(100%-2rem)] outline-none sm:max-w-lg";
 
 // ─── DropdownMenu ───────────────────────────────────────────────────────
+// 고대비 모드는 배경색을 덮어쓰므로 outline-hidden이 그때만 보이는 외곽선으로 강조를 대신한다.
+const dropdownMenuItem =
+  "flex cursor-pointer items-center gap-2.5 rounded-(--sys-radius-sm) px-3 py-2 text-(length:--sys-text-label) leading-(--sys-text-label-leading) outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-(--sys-color-accent) data-[highlighted]:outline-hidden [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0";
+
 export const dropdownMenu = {
   // 버튼 쪽 모서리에서 펼쳐진다. 시간은 동작 줄이기 설정을 따르는 토큰을 쓴다.
   DropdownMenuContent: [
@@ -191,9 +195,15 @@ export const dropdownMenu = {
     "z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-44 origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto",
     "rounded-(--sys-radius-tile) border border-(--sys-color-border) bg-(--sys-color-popover) p-1 text-(--sys-color-popover-foreground) shadow-(--sys-shadow-overlay)",
   ].join(" "),
-  // 고대비 모드는 배경색을 덮어쓰므로 outline-hidden이 그때만 보이는 외곽선으로 강조를 대신한다.
-  DropdownMenuItem:
-    "flex cursor-pointer items-center gap-2.5 rounded-(--sys-radius-sm) px-3 py-2 text-(length:--sys-text-label) leading-(--sys-text-label-leading) outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-(--sys-color-accent) data-[highlighted]:outline-hidden data-[variant=destructive]:text-(--sys-color-destructive) data-[variant=destructive]:data-[highlighted]:text-(--sys-color-destructive-hover) [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  DropdownMenuItem: [
+    dropdownMenuItem,
+    "data-[variant=destructive]:text-(--sys-color-destructive) data-[variant=destructive]:data-[highlighted]:text-(--sys-color-destructive-hover)",
+  ].join(" "),
+  DropdownMenuLabel:
+    "px-3 py-2 text-(length:--sys-text-caption) leading-(--sys-text-caption-leading) text-(--sys-color-muted-foreground)",
+  DropdownMenuRadioItem: dropdownMenuItem,
+  // 고른 항목에만 체크가 뜬다. 자리는 늘 두어 항목끼리 글자 시작 위치가 같다.
+  DropdownMenuRadioIndicator: "size-4 shrink-0",
   DropdownMenuSeparator: "my-1 h-px bg-(--sys-color-border)",
 };
 

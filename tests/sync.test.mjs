@@ -11,7 +11,7 @@ const script = join(root, "scripts/nemo-ui.mjs");
 const v1Script = join(root, "tests/fixtures/v1-nemo-ui.mjs");
 const manifest = JSON.parse(await readFile(join(root, "nemo-ui.json"), "utf8"));
 const normalize = (text) => text.replaceAll("\r\n", "\n");
-const counts = { imagen: 24, nemodrop: 16, jukeroom: 16, nemonote: 17 };
+const counts = { imagen: 25, nemodrop: 16, jukeroom: 16, nemonote: 17 };
 // v1 스크립트가 관리하던 파일 수. 그 뒤에 더해진 파일은 여기에 없다.
 const v1Counts = { imagen: 19, nemodrop: 6 };
 

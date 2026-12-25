@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import {
   FolderInputIcon,
+  LanguagesIcon,
   MoreHorizontalIcon,
   PinIcon,
   Trash2Icon,
@@ -10,6 +11,9 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "../src";
@@ -26,7 +30,7 @@ const meta = {
       page: guidePage(guide),
       description: {
         component:
-          "버튼을 누르면 뜨는 짧은 동작 목록입니다. 네모 노트에 있습니다.",
+          "버튼을 누르면 뜨는 짧은 동작 목록입니다. ImageGen과 네모 노트에 있습니다.",
       },
     },
   },
@@ -77,4 +81,25 @@ export const Highlighted: Story = {
     canvasElement.ownerDocument
       .querySelector<HTMLElement>("[data-variant=destructive]")
       ?.focus(),
+};
+// 고른 항목의 체크와 묶음 이름의 글자 대비를 접근성 검사가 보게 한다.
+export const RadioOpen: Story = {
+  ...Open,
+  name: "하나만 고르는 항목",
+  render: (args) => (
+    <DropdownMenu {...args}>
+      <DropdownMenuTrigger asChild>
+        <Button type="button" variant="ghost" size="icon" aria-label="언어">
+          <LanguagesIcon />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuLabel>언어</DropdownMenuLabel>
+        <DropdownMenuRadioGroup value="ko">
+          <DropdownMenuRadioItem value="ko">한국어</DropdownMenuRadioItem>
+          <DropdownMenuRadioItem value="en">English</DropdownMenuRadioItem>
+        </DropdownMenuRadioGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  ),
 };
