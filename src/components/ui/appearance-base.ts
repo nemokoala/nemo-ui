@@ -191,8 +191,9 @@ export const dropdownMenu = {
     "z-50 max-h-(--radix-dropdown-menu-content-available-height) min-w-44 origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto",
     "rounded-(--sys-radius-tile) border border-(--sys-color-border) bg-(--sys-color-popover) p-1 text-(--sys-color-popover-foreground) shadow-(--sys-shadow-overlay)",
   ].join(" "),
+  // 고대비 모드는 배경색을 덮어쓰므로 outline-hidden이 그때만 보이는 외곽선으로 강조를 대신한다.
   DropdownMenuItem:
-    "flex cursor-pointer items-center gap-2.5 rounded-(--sys-radius-sm) px-3 py-2 text-(length:--sys-text-label) leading-(--sys-text-label-leading) outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-(--sys-color-accent) data-[variant=destructive]:text-(--sys-color-destructive) [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+    "flex cursor-pointer items-center gap-2.5 rounded-(--sys-radius-sm) px-3 py-2 text-(length:--sys-text-label) leading-(--sys-text-label-leading) outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-(--sys-color-accent) data-[highlighted]:outline-hidden data-[variant=destructive]:text-(--sys-color-destructive) data-[variant=destructive]:data-[highlighted]:text-(--sys-color-destructive-hover) [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   DropdownMenuSeparator: "my-1 h-px bg-(--sys-color-border)",
 };
 

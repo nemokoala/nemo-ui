@@ -69,3 +69,12 @@ export const Open: Story = {
   tags: ["!autodocs"],
   args: { defaultOpen: true, modal: false },
 };
+// 강조된 위험 항목의 글자 대비를 접근성 검사가 보게 한다.
+export const Highlighted: Story = {
+  ...Open,
+  name: "위험 항목 강조",
+  play: async ({ canvasElement }) =>
+    canvasElement.ownerDocument
+      .querySelector<HTMLElement>("[data-variant=destructive]")
+      ?.focus(),
+};
