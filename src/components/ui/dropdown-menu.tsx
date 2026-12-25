@@ -2,6 +2,7 @@
 
 import type { ComponentProps } from "react";
 import { DropdownMenu as Primitive } from "radix-ui";
+import { CheckIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAppearance } from "./appearance";
 
@@ -53,6 +54,50 @@ function DropdownMenuItem({
   );
 }
 
+function DropdownMenuLabel({
+  className,
+  ...props
+}: ComponentProps<typeof Primitive.Label>) {
+  const styles = useAppearance();
+  return (
+    <Primitive.Label
+      data-slot="dropdown-menu-label"
+      className={cn(styles.DropdownMenuLabel, className)}
+      {...props}
+    />
+  );
+}
+
+function DropdownMenuRadioGroup(
+  props: ComponentProps<typeof Primitive.RadioGroup>,
+) {
+  return (
+    <Primitive.RadioGroup data-slot="dropdown-menu-radio-group" {...props} />
+  );
+}
+
+function DropdownMenuRadioItem({
+  className,
+  children,
+  ...props
+}: ComponentProps<typeof Primitive.RadioItem>) {
+  const styles = useAppearance();
+  return (
+    <Primitive.RadioItem
+      data-slot="dropdown-menu-radio-item"
+      className={cn(styles.DropdownMenuRadioItem, className)}
+      {...props}
+    >
+      <span className={styles.DropdownMenuRadioIndicator}>
+        <Primitive.ItemIndicator>
+          <CheckIcon />
+        </Primitive.ItemIndicator>
+      </span>
+      {children}
+    </Primitive.RadioItem>
+  );
+}
+
 function DropdownMenuSeparator({
   className,
   ...props
@@ -72,5 +117,8 @@ export {
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
   DropdownMenuSeparator,
 };

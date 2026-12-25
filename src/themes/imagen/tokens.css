@@ -173,6 +173,12 @@
   );
 }
 
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sys-motion-fast: 0ms;
+  }
+}
+
 /* ─── 3. 컴포넌트 ─────────────────────────────────────────────────────── */
 :root,
 .dark {
