@@ -95,7 +95,7 @@ export const RadioOpen: Story = {
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuLabel>언어</DropdownMenuLabel>
-        <DropdownMenuRadioGroup value="ko">
+        <DropdownMenuRadioGroup aria-label="언어" value="ko">
           <DropdownMenuRadioItem value="ko">한국어</DropdownMenuRadioItem>
           <DropdownMenuRadioItem value="en">English</DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>

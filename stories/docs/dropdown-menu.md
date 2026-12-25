@@ -31,12 +31,16 @@ import {
 
 ## 하나만 고르는 항목
 
-고른 항목 앞에 체크가 뜹니다. 이미 고른 항목을 다시 눌러도 `onValueChange`가 불리므로, 같은 값이면 호출부에서 건너뜁니다.
+고른 항목 앞에 체크가 뜹니다. `DropdownMenuLabel`은 묶음과 자동으로 이어지지 않으므로, 스크린 리더가 읽을 묶음 이름은 `DropdownMenuRadioGroup`에 `aria-label`로 적습니다. 이미 고른 항목을 다시 눌러도 `onValueChange`가 불리므로, 같은 값이면 호출부에서 건너뜁니다.
 
 ```tsx
 <DropdownMenuContent>
   <DropdownMenuLabel>언어</DropdownMenuLabel>
-  <DropdownMenuRadioGroup value={locale} onValueChange={changeLocale}>
+  <DropdownMenuRadioGroup
+    aria-label="언어"
+    value={locale}
+    onValueChange={changeLocale}
+  >
     <DropdownMenuRadioItem value="ko">한국어</DropdownMenuRadioItem>
     <DropdownMenuRadioItem value="en">English</DropdownMenuRadioItem>
   </DropdownMenuRadioGroup>
