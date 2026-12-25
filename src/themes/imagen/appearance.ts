@@ -16,6 +16,7 @@ import {
   tabsInline,
   tabsListStyles,
   textarea,
+  dropdownMenu,
   tooltip,
 } from "@/components/ui/appearance-base";
 
@@ -93,6 +94,12 @@ export const appearance = {
   DialogClose: cn(
     dialog.DialogClose,
     "top-6 right-6 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg:not([class*='size-'])]:size-5",
+  ),
+  ...dropdownMenu,
+  // 이 테마의 destructive-hover는 투명도를 섞은 색이라 글자로 쓰면 강조 배경에서 4.5:1에 못 미친다.
+  DropdownMenuItem: cn(
+    dropdownMenu.DropdownMenuItem,
+    "data-[variant=destructive]:data-[highlighted]:text-[color-mix(in_oklab,var(--sys-color-destructive)_85%,var(--sys-color-foreground))]",
   ),
   ...tooltip,
   ...tabs,
