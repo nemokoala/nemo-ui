@@ -11,7 +11,8 @@ export {
   tabsListVariants,
 } from "../../themes/imagen/appearance";
 
-export const themes = { imagen, nemodrop, jukeroom };
+// 네모 노트는 색(tokens.css)만 다르고 모양은 JukeRoom 파일을 그대로 받는다.
+export const themes = { imagen, nemodrop, jukeroom, nemonote: jukeroom };
 export type Theme = keyof typeof themes;
 export const Service = createContext<Theme>("imagen");
 

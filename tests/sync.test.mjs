@@ -11,7 +11,7 @@ const script = join(root, "scripts/nemo-ui.mjs");
 const v1Script = join(root, "tests/fixtures/v1-nemo-ui.mjs");
 const manifest = JSON.parse(await readFile(join(root, "nemo-ui.json"), "utf8"));
 const normalize = (text) => text.replaceAll("\r\n", "\n");
-const counts = { imagen: 24, nemodrop: 15, jukeroom: 15 };
+const counts = { imagen: 24, nemodrop: 15, jukeroom: 15, nemonote: 15 };
 // v1 스크립트가 관리하던 파일 수. 그 뒤에 더해진 파일은 여기에 없다.
 const v1Counts = { imagen: 19, nemodrop: 6 };
 
@@ -63,7 +63,7 @@ for (const theme of Object.keys(counts)) {
         assert.ok(saved.files[path]);
         assert.equal(await read(dir,path),normalize(await read(root,path)));
       }
-      const prefix = theme === "jukeroom" ? "src/" : "";
+      const prefix = "src/styles/nemo.css" in manifest.themes[theme] ? "src/" : "";
       assert.match(
         await read(dir, prefix + "styles/nemo.css"),
         /--comp-control-h-md/,

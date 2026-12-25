@@ -32,5 +32,7 @@
   "overview--playground color-contrast jukeroom/dark": 65,
   "overview--playground color-contrast jukeroom/light": 65,
   "overview--playground color-contrast nemodrop/dark": 5,
-  "overview--playground color-contrast nemodrop/light": 68
+  "overview--playground color-contrast nemodrop/light": 68,
+  "overview--playground color-contrast nemonote/dark": 65,
+  "overview--playground color-contrast nemonote/light": 65
 }

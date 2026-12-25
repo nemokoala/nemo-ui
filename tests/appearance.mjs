@@ -1,4 +1,5 @@
 // 테마의 appearance.ts를 Node에서 그대로 불러온다. 타입은 Node가 지우고 "@/" 경로만 src로 잇는다.
+import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 
 const src = new URL("../src/", import.meta.url).href;
@@ -10,6 +11,15 @@ registerHooks({
     );
   },
 });
+
+// 다른 테마의 모양을 함께 쓰는 테마가 있으므로 앱에 실제로 들어가는 파일을 따른다.
+const manifest = JSON.parse(
+  readFileSync(new URL("../nemo-ui.json", import.meta.url), "utf8"),
+);
+export const appearancePath = (theme) =>
+  Object.entries(manifest.themes[theme]).find(([path]) =>
+    path.endsWith("components/ui/appearance.ts"),
+  )[1];
 
 export const variants = [
   "default",
@@ -59,7 +69,7 @@ export async function load(theme) {
     buttonVariants,
     fieldClassName,
     tabsListVariants,
-  } = await import(src + "themes/" + theme + "/appearance.ts");
+  } = await import(new URL("../" + appearancePath(theme), import.meta.url).href);
   const buttons = {};
   for (const variant of variants)
     for (const size of sizes)

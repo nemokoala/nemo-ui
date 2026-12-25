@@ -4,9 +4,15 @@ import { Service, type Theme } from "../src/components/ui/appearance";
 import imagen from "../src/themes/imagen/preview.css?inline";
 import nemodrop from "../src/themes/nemodrop/preview.css?inline";
 import jukeroom from "../src/themes/jukeroom/preview.css?inline";
+import nemonote from "../src/themes/nemonote/preview.css?inline";
 import "./preview.css";
 
-const sheets: Record<Theme, string> = { imagen, nemodrop, jukeroom };
+const sheets: Record<Theme, string> = {
+  imagen,
+  nemodrop,
+  jukeroom,
+  nemonote,
+};
 
 // 포털로 열리는 목록과 대화상자에도 같은 테마가 적용되어야 한다.
 function ThemeScope({
@@ -47,6 +53,7 @@ export default {
           { value: "imagen", title: "ImageGen" },
           { value: "nemodrop", title: "NemoDrop" },
           { value: "jukeroom", title: "JukeRoom" },
+          { value: "nemonote", title: "네모 노트" },
         ],
       },
     },

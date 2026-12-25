@@ -60,12 +60,14 @@ import { CardAnatomy, PlusIcon, useComputed } from "./Examples";
 import imagenCss from "../src/themes/imagen/tokens.css?raw";
 import nemodropCss from "../src/themes/nemodrop/tokens.css?raw";
 import jukeroomCss from "../src/themes/jukeroom/tokens.css?raw";
+import nemonoteCss from "../src/themes/nemonote/tokens.css?raw";
 import "./overview.css";
 
 const serviceNames: Record<Theme, string> = {
   imagen: "ImageGen",
   nemodrop: "NemoDrop",
   jukeroom: "JukeRoom",
+  nemonote: "네모 노트",
 };
 
 const Mode = createContext("light");
@@ -502,6 +504,7 @@ const tokenSources: Record<Theme, string> = {
   imagen: imagenCss,
   nemodrop: nemodropCss,
   jukeroom: jukeroomCss,
+  nemonote: nemonoteCss,
 };
 // 현재 테마 원본에서 이 의미 토큰을 직접 가리키는 컴포넌트 토큰을 찾아 역할로 보여 준다.
 function usedBy(theme: Theme, token: string) {
@@ -1168,10 +1171,11 @@ export function Overview({ mode }: { mode: string }) {
       <div className="nemo-overview">
         <header className="ov-hero ov-wrap">
           <p className="ov-eyebrow">Nemo UI · 컴포넌트 카탈로그</p>
-          <h1>세 서비스 테마로 보는 컴포넌트 16종</h1>
+          <h1>네 서비스 테마로 보는 컴포넌트 16종</h1>
           <p className="ov-lead">
-            같은 컴포넌트를 ImageGen, NemoDrop, JukeRoom의 토큰으로 그립니다.
-            Button·Input·Textarea·Card·Badge·Dialog는 세 서비스에 모두 들어가고,
+            같은 컴포넌트를 ImageGen, NemoDrop, JukeRoom, 네모 노트의 토큰으로
+            그립니다.
+            Button·Input·Textarea·Card·Badge·Dialog는 네 서비스에 모두 들어가고,
             나머지는 지금 ImageGen에만 동기화됩니다. 상단 툴바에서 서비스와 화면
             모드를 바꾸면 아래 예시와 값이 모두 함께 바뀝니다.
           </p>

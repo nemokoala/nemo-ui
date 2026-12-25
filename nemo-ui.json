@@ -56,6 +56,21 @@
       "src/components/ui/appearance-base.ts": "src/components/ui/appearance-base.ts",
       "src/styles/nemo.css": "src/themes/jukeroom/tokens.css",
       "scripts/nemo-ui.mjs": "scripts/nemo-ui.mjs"
+    },
+    "nemonote": {
+      "src/components/ui/button.tsx": "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx": "src/components/ui/input.tsx",
+      "src/components/ui/card.tsx": "src/components/ui/card.tsx",
+      "src/components/ui/textarea.tsx": "src/components/ui/textarea.tsx",
+      "src/components/ui/badge.tsx": "src/components/ui/badge.tsx",
+      "src/components/ui/dialog.tsx": "src/components/ui/dialog.tsx",
+      "src/components/ui/sliding-indicator.tsx": "src/components/ui/sliding-indicator.tsx",
+      "src/components/ui/sonner.tsx": "src/components/ui/sonner.tsx",
+      "src/components/ui/tabs.tsx": "src/components/ui/tabs.tsx",
+      "src/components/ui/appearance.ts": "src/themes/jukeroom/appearance.ts",
+      "src/components/ui/appearance-base.ts": "src/components/ui/appearance-base.ts",
+      "src/styles/nemo.css": "src/themes/nemonote/tokens.css",
+      "scripts/nemo-ui.mjs": "scripts/nemo-ui.mjs"
     }
   }
 }

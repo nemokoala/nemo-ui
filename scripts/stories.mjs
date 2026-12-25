@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { chromium } from "playwright";
 
-export const themes = ["imagen", "nemodrop", "jukeroom"];
+export const themes = ["imagen", "nemodrop", "jukeroom", "nemonote"];
 export const modes = ["light", "dark"];
 
 const types = {

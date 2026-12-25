@@ -3,7 +3,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { parse, refs, resolve, scope } from "./css.mjs";
-import { badgeVariantNames, load, sizes, variants } from "./appearance.mjs";
+import {
+  appearancePath,
+  badgeVariantNames,
+  load,
+  sizes,
+  variants,
+} from "./appearance.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (path) => readFile(root + path, "utf8");
@@ -149,7 +155,7 @@ const appearances = Object.fromEntries(
 );
 const sources = [
   "src/components/ui/appearance-base.ts",
-  ...contract.themes.map((theme) => "src/themes/" + theme + "/appearance.ts"),
+  ...new Set(contract.themes.map(appearancePath)),
 ];
 
 test("각 테마 appearance는 핵심 규격을 --comp-*로 읽고 크기를 하드코딩하지 않는다", () => {
@@ -203,8 +209,8 @@ test("각 테마 appearance는 핵심 규격을 --comp-*로 읽고 크기를 하
   }
 });
 
-// 세 테마는 같은 variant·size와 슬롯을 내보낸다. 타입 검사(parity)와 같은 내용을 값으로도 본다.
-test("세 테마는 같은 variant·size·슬롯을 내보낸다", () => {
+// 모든 테마는 같은 variant·size와 슬롯을 내보낸다. 타입 검사(parity)와 같은 내용을 값으로도 본다.
+test("모든 테마는 같은 variant·size·슬롯을 내보낸다", () => {
   const [first, ...rest] = contract.themes.map((theme) => appearances[theme]);
   assert.equal(
     Object.keys(first.buttons).length,
@@ -477,8 +483,8 @@ function luminance(value) {
   return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
 }
 
-test("JukeRoom 입력 placeholder는 기본·포커스 배경에서 4.5:1 이상이다", async () => {
-  const rules = parse(await read("src/themes/jukeroom/tokens.css"));
+for (const theme of ["jukeroom", "nemonote"]) test(theme + " 입력 placeholder는 기본·포커스 배경에서 4.5:1 이상이다", async () => {
+  const rules = parse(await read("src/themes/" + theme + "/tokens.css"));
   for (const mode of ["light", "dark"]) {
     const map = scope(rules, mode);
     const fg = luminance(resolve(map, "--comp-field-placeholder"));
@@ -490,8 +496,8 @@ test("JukeRoom 입력 placeholder는 기본·포커스 배경에서 4.5:1 이상
   }
 });
 
-test("JukeRoom 기본 버튼과 강조 글자는 두 모드에서 4.5:1 이상이다", async () => {
-  const rules = parse(await read("src/themes/jukeroom/tokens.css"));
+for (const theme of ["jukeroom", "nemonote"]) test(theme + " 기본 버튼과 강조 글자는 두 모드에서 4.5:1 이상이다", async () => {
+  const rules = parse(await read("src/themes/" + theme + "/tokens.css"));
   for (const mode of ["light", "dark"]) {
     const map = scope(rules, mode);
     for (const [foreground, background] of [

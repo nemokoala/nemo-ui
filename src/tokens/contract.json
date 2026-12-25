@@ -1,6 +1,6 @@
 {
   "$comment": "세 서비스가 같은 이름으로 정의하는 의미(sys)·컴포넌트(comp) 토큰 목록. 원시(ref) 이름은 서비스마다 다르다. tests/contract.test.mjs가 각 테마의 tokens.css와 비교한다.",
-  "themes": ["imagen", "nemodrop", "jukeroom"],
+  "themes": ["imagen", "nemodrop", "jukeroom", "nemonote"],
   "sys": {
     "color": [
       "background",
@@ -221,6 +221,27 @@
     ],
     "nemodrop": [],
     "jukeroom": [
+      "--background",
+      "--foreground",
+      "--card",
+      "--card-foreground",
+      "--popover",
+      "--popover-foreground",
+      "--primary",
+      "--primary-foreground",
+      "--secondary",
+      "--secondary-foreground",
+      "--muted",
+      "--muted-foreground",
+      "--accent",
+      "--accent-foreground",
+      "--destructive",
+      "--border",
+      "--input",
+      "--ring",
+      "--radius"
+    ],
+    "nemonote": [
       "--background",
       "--foreground",
       "--card",

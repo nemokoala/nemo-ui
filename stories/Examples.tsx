@@ -11,6 +11,7 @@ import contract from "../src/tokens/contract.json";
 import imagenCss from "../src/themes/imagen/tokens.css?raw";
 import nemodropCss from "../src/themes/nemodrop/tokens.css?raw";
 import jukeroomCss from "../src/themes/jukeroom/tokens.css?raw";
+import nemonoteCss from "../src/themes/nemonote/tokens.css?raw";
 import {
   Button,
   Card,
@@ -81,6 +82,7 @@ const sources: Record<Theme, string> = {
   imagen: imagenCss,
   nemodrop: nemodropCss,
   jukeroom: jukeroomCss,
+  nemonote: nemonoteCss,
 };
 
 const flatten = (prefix: string, groups: Record<string, string[]>) =>
@@ -248,7 +250,7 @@ export function TokenLayers() {
       <section aria-labelledby="layer-sys">
         <h2 id="layer-sys">2. 의미 --sys-*</h2>
         <p>
-          세 서비스가 같은 이름을 씁니다. 라이트와 다크는 이 계층에서 갈립니다.
+          모든 서비스가 같은 이름을 씁니다. 라이트와 다크는 이 계층에서 갈립니다.
         </p>
         {sysGroups.map(({ group, names }) => (
           <Table

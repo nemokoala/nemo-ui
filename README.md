@@ -1,8 +1,8 @@
 # Nemo UI
 
-[Storybook 열기](https://storybook.nemokoala.com/) · [세 테마 비교하기](https://storybook.nemokoala.com/?path=/story/overview--playground)
+[Storybook 열기](https://storybook.nemokoala.com/) · [테마 비교하기](https://storybook.nemokoala.com/?path=/story/overview--playground)
 
-ImageGen, NemoDrop, JukeRoom이 함께 쓰는 React 19 컴포넌트와 Tailwind CSS 4 테마입니다. Storybook 상단에서 서비스를 고르고 라이트와 다크 모드를 전환해 보세요. 같은 입력 폼에서 색상, 입력 높이, 카드 모서리가 바뀝니다.
+ImageGen, NemoDrop, JukeRoom, 네모 노트가 함께 쓰는 React 19 컴포넌트와 Tailwind CSS 4 테마입니다. Storybook 상단에서 서비스를 고르고 라이트와 다크 모드를 전환해 보세요. 같은 입력 폼에서 색상, 입력 높이, 카드 모서리가 바뀝니다.
 
 | 기본 규격   | ImageGen          | NemoDrop          | JukeRoom                   |
 | ----------- | ----------------- | ----------------- | -------------------------- |
@@ -11,9 +11,11 @@ ImageGen, NemoDrop, JukeRoom이 함께 쓰는 React 19 컴포넌트와 Tailwind 
 | 입력 높이   | 36px              | 48px              | 40px                       |
 | 카드 모서리 | 14px              | 16px              | 16px                       |
 
+네모 노트(`nemonote`)는 강조색만 잉크 블루이고 나머지 규격은 JukeRoom과 같습니다. 모양 파일(`appearance.ts`)은 JukeRoom 것을 그대로 받으므로 JukeRoom의 모양을 바꾸면 네모 노트도 함께 바뀝니다. `tokens.css`는 따로 있습니다.
+
 ## 둘러보기
 
-- **Overview**에서 같은 폼을 여섯 가지 조합(세 서비스 × 라이트·다크)으로 확인합니다.
+- **Overview**에서 같은 폼을 여덟 가지 조합(네 서비스 × 라이트·다크)으로 확인합니다.
 - **Tokens › 3계층 구조**는 현재 테마의 원시 → 의미 → 컴포넌트 토큰과 선언, 실제 적용 값을 표로 보여 줍니다. 호환 별칭도 함께 표시합니다.
 - **Button › 모든 변형과 크기**, **Input › 입력과 여러 줄 입력**, **Card › 구성 요소**에서 변형·크기·오류·비활성 상태를 한 화면에서 봅니다. **Card › 부분 다크 영역**은 라이트 화면 안의 `dark` 영역에서도 토큰이 다크 값으로 바뀌는지 확인합니다.
 - 폼 안에서는 `type="button"` 또는 `type="submit"`을 명시합니다. 링크는 `Button asChild`로 감쌉니다.
@@ -37,29 +39,29 @@ npm run storybook
 | 계층     | 이름                                                                                                                                                                                    | 규칙                                                                                            |
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | 원시     | `--ref-*`                                                                                                                                                                               | 값 자체. 서비스마다 이름이 다르고 컴포넌트에서 쓰지 않습니다.                                   |
-| 의미     | `--sys-color-*`, `--sys-radius-*`, `--sys-text-*`, `--sys-shadow-*`, `--sys-motion-*`                                                                                                   | 세 서비스가 같은 이름을 씁니다. 라이트·다크는 여기서만 갈립니다.                                |
+| 의미     | `--sys-color-*`, `--sys-radius-*`, `--sys-text-*`, `--sys-shadow-*`, `--sys-motion-*`                                                                                                   | 모든 서비스가 같은 이름을 씁니다. 라이트·다크는 여기서만 갈립니다.                                |
 | 컴포넌트 | `--comp-control-*`, `--comp-button-*`, `--comp-field-*`, `--comp-textarea-*`, `--comp-panel-*`, `--comp-card-*`, `--comp-dialog-*`, `--comp-badge-*`, `--comp-tabs-*`, `--comp-toast-*` | Button·Input·Textarea·Card·Dialog·Badge·Tabs·Toast의 높이, 여백, 글자, 모서리, 그림자, 주요 색. |
 
 호환 별칭(`--primary`, `--palette-*` 등)은 앱의 기존 사용처를 위해서만 둡니다. 모두 `var(--sys-*)` 또는 `var(--ref-*)`를 가리킬 뿐 값을 직접 갖지 않으므로, 값은 3계층에서만 관리합니다. 새 코드는 `--sys-*`, `--comp-*`를 씁니다. 별칭 목록은 테마마다 `contract.json`의 `aliases`에 있습니다.
 
-- 공통 키 목록은 `src/tokens/contract.json`입니다. 세 테마는 의미·컴포넌트 키를 빠짐없이 같은 이름으로 정의해야 하며, 테스트가 이를 확인합니다.
+- 공통 키 목록은 `src/tokens/contract.json`입니다. 모든 테마는 의미·컴포넌트 키를 빠짐없이 같은 이름으로 정의해야 하며, 테스트가 이를 확인합니다.
 - 다른 토큰을 참조하는 의미·컴포넌트·호환 토큰은 `:root, .dark`에 선언합니다. 일부 영역에만 `dark` 클래스를 붙여도 그 안에서 다시 계산됩니다.
 - 참조 방향은 원시 → 의미 → 컴포넌트입니다. 반대 방향이나 없는 이름을 가리키면 테스트가 실패합니다.
 - 제품 전용 토큰(사이드바, 차트, 브랜드 띠 등)은 각 앱에 둡니다.
 
 ## 공통 UI 구조
 
-- `src/components/ui`에 공통 마크업과 키보드 동작을 둡니다. JSX에는 서비스 분기가 없습니다. Button, Input, Textarea, Card, Badge, Dialog, Tabs, Toaster(sonner)는 세 앱에 같은 파일로 들어갑니다. ImageGen은 Select, DataTable 등 9개 파일도 사용합니다.
-- `src/components/ui/appearance-base.ts`에 세 테마가 함께 쓰는 Button·Input·Textarea·Card·Dialog·Badge 스타일(variant, size, hover, 포커스)을 둡니다. 크기·모서리·글자·색은 `--comp-*`와 `--sys-*`로 읽으므로 값을 바꿀 때는 `tokens.css`만 고칩니다. 세 앱에 같은 파일로 들어갑니다.
-- 각 테마의 `src/themes/<theme>/appearance.ts`는 공통 스타일에 서비스 고유 클래스만 덧붙입니다. ImageGen의 `dark:` 우선순위, NemoDrop·JukeRoom의 눌림 표현과 링크 여백이 여기에 있습니다. 공통 파일은 클래스를 빼거나 서비스로 분기하지 않으므로, 한 테마에만 없는 클래스는 공통에 넣지 않습니다. 세 테마의 variant·size와 슬롯 이름은 같아야 하며 타입 검사와 테스트가 확인합니다.
-- Storybook은 `src/components/ui/appearance.ts`로 세 테마를 전환하고, 각 테마의 `preview.css`에서 앱과 같은 Tailwind 매핑을 씁니다. 문서 전체에 테마를 적용해 포털까지 전환합니다.
-- 호스트가 제공하는 `@/lib/utils`의 `cn`은 클래스 충돌을 처리합니다. Radix는 세 앱 모두 `radix-ui` 통합 패키지에서 가져옵니다(`import { Dialog, Slot } from "radix-ui"`). 개별 `@radix-ui/react-*` 패키지만 있는 앱은 `radix-ui`를 먼저 설치합니다.
+- `src/components/ui`에 공통 마크업과 키보드 동작을 둡니다. JSX에는 서비스 분기가 없습니다. Button, Input, Textarea, Card, Badge, Dialog, Tabs, Toaster(sonner)는 모든 앱에 같은 파일로 들어갑니다. ImageGen은 Select, DataTable 등 9개 파일도 사용합니다.
+- `src/components/ui/appearance-base.ts`에 모든 테마가 함께 쓰는 Button·Input·Textarea·Card·Dialog·Badge 스타일(variant, size, hover, 포커스)을 둡니다. 크기·모서리·글자·색은 `--comp-*`와 `--sys-*`로 읽으므로 값을 바꿀 때는 `tokens.css`만 고칩니다. 모든 앱에 같은 파일로 들어갑니다.
+- 각 테마의 `src/themes/<theme>/appearance.ts`는 공통 스타일에 서비스 고유 클래스만 덧붙입니다. ImageGen의 `dark:` 우선순위, NemoDrop·JukeRoom의 눌림 표현과 링크 여백이 여기에 있습니다. 공통 파일은 클래스를 빼거나 서비스로 분기하지 않으므로, 한 테마에만 없는 클래스는 공통에 넣지 않습니다. 모든 테마의 variant·size와 슬롯 이름은 같아야 하며 타입 검사와 테스트가 확인합니다.
+- Storybook은 `src/components/ui/appearance.ts`로 모든 테마를 전환하고, 각 테마의 `preview.css`에서 앱과 같은 Tailwind 매핑을 씁니다. 문서 전체에 테마를 적용해 포털까지 전환합니다.
+- 호스트가 제공하는 `@/lib/utils`의 `cn`은 클래스 충돌을 처리합니다. Radix는 모든 앱이 `radix-ui` 통합 패키지에서 가져옵니다(`import { Dialog, Slot } from "radix-ui"`). 개별 `@radix-ui/react-*` 패키지만 있는 앱은 `radix-ui`를 먼저 설치합니다.
 
 ## 검사
 
 ```sh
 npm test               # 토큰 계약, 기존 값 보존, 테마별 클래스 우선순위, 동기화 회귀
-npm run typecheck      # 세 테마의 API 일치 포함
+npm run typecheck      # 모든 테마의 API 일치 포함
 npm run build-storybook
 ```
 
@@ -67,7 +69,7 @@ npm run build-storybook
 
 PR과 main 푸시마다 GitHub Actions(`.github/workflows/check.yml`)가 동기화 테스트, 타입 검사, Storybook 정적 빌드, 접근성 검사를 돌립니다. 배포는 하지 않습니다.
 
-- **접근성 검사** (`npm run a11y`): 빌드된 Storybook의 모든 스토리를 세 테마의 라이트·다크로 열어 axe-core(WCAG 2.1 A·AA)로 검사합니다. `tests/a11y-baseline.json`은 이미 알고 있는 위반(색 대비)의 개수이고, 이보다 늘면 실패합니다. 위반을 줄였으면 `npm run a11y -- --update`로 기준선을 낮춥니다.
+- **접근성 검사** (`npm run a11y`): 빌드된 Storybook의 모든 스토리를 모든 테마의 라이트·다크로 열어 axe-core(WCAG 2.1 A·AA)로 검사합니다. `tests/a11y-baseline.json`은 이미 알고 있는 위반(색 대비)의 개수이고, 이보다 늘면 실패합니다. 위반을 줄였으면 `npm run a11y -- --update`로 기준선을 낮춥니다.
 - **화면 비교** (`.github/workflows/visual.yml`): PR마다 기준 브랜치와 PR을 같은 러너에서 빌드해 스토리 화면을 찍고 견줍니다. 기준 이미지는 저장하지 않습니다. 1px 이내로 밀린 차이는 같다고 봅니다. 화면이 달라지면 실패하고 `visual-diff` 아티팩트에 전·후·차이 이미지를 남깁니다. 의도한 변경이면 PR에 `visual-change` 라벨을 붙입니다. 라벨이 붙어 있는 동안에는 뒤따르는 푸시의 화면 변경도 통과하므로, 푸시를 더 할 때는 요약의 달라진 화면 목록을 다시 확인합니다.
 - 로컬에서 돌릴 때는 `npm run build-storybook` 뒤에 실행합니다. Playwright 브라우저를 받지 않았다면 `PLAYWRIGHT_CHANNEL=chrome`으로 설치된 Chrome을 씁니다.
 
@@ -80,6 +82,7 @@ PR과 main 푸시마다 GitHub Actions(`.github/workflows/check.yml`)가 동기�
 | imagen   | 24개      | `components/ui/*` 20개, `styles/nemo.css`, `scripts/nemo-ui.mjs`                                                                                        |
 | nemodrop | 15개      | `components/ui/{button,input,textarea,card,badge,dialog,tabs,sliding-indicator,sonner,appearance,appearance-base}`, `styles/nemo.css`, 스크립트         |
 | jukeroom | 15개      | `src/components/ui/{button,input,textarea,card,badge,dialog,tabs,sliding-indicator,sonner,appearance,appearance-base}`, `src/styles/nemo.css`, 스크립트 |
+| nemonote | 15개      | jukeroom과 같은 위치 |
 
 ```sh
 npm run ui:update                       # 원격 main의 한 커밋에서 가져오기
