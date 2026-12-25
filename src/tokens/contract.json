@@ -167,6 +167,7 @@
       "selected-shadow",
       "content-duration"
     ],
+    "tooltip": ["bg", "fg", "radius"],
     "toast": [
       "bg",
       "fg",

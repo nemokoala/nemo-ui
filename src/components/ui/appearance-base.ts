@@ -182,6 +182,12 @@ export const dialog = {
 export const dialogFluid =
   "w-full max-w-[calc(100%-2rem)] outline-none sm:max-w-lg";
 
+// ─── Tooltip ────────────────────────────────────────────────────────────
+export const tooltip = {
+  Tooltip:
+    "pointer-events-none z-50 max-w-64 rounded-(--comp-tooltip-radius) bg-(--comp-tooltip-bg) px-2.5 py-1.5 text-(length:--sys-text-caption) leading-(--sys-text-caption-leading) text-balance break-keep text-(--comp-tooltip-fg) select-none",
+};
+
 // ─── Badge ──────────────────────────────────────────────────────────────
 const badge =
   "inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-(--comp-badge-radius) px-(--comp-badge-px) py-(--comp-badge-py) text-(length:--sys-text-caption) leading-(--sys-text-caption-leading) font-(--comp-badge-font-weight) [&>svg]:pointer-events-none [&>svg]:size-3";

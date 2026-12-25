@@ -16,6 +16,7 @@ import {
   tabsInline,
   tabsListStyles,
   textarea,
+  tooltip,
 } from "@/components/ui/appearance-base";
 
 // 공통 스타일은 appearance-base.ts, 값은 styles/nemo.css의 --comp-*에 있다.
@@ -93,6 +94,7 @@ export const appearance = {
     dialog.DialogClose,
     "top-6 right-6 rounded-xs opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:outline-hidden data-[state=open]:bg-accent data-[state=open]:text-muted-foreground [&_svg:not([class*='size-'])]:size-5",
   ),
+  ...tooltip,
   ...tabs,
   TabsTrigger: cn(
     tabs.TabsTrigger,

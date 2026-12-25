@@ -40,7 +40,7 @@ npm run storybook
 | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
 | 원시     | `--ref-*`                                                                                                                                                                               | 값 자체. 서비스마다 이름이 다르고 컴포넌트에서 쓰지 않습니다.                                   |
 | 의미     | `--sys-color-*`, `--sys-radius-*`, `--sys-text-*`, `--sys-shadow-*`, `--sys-motion-*`                                                                                                   | 모든 서비스가 같은 이름을 씁니다. 라이트·다크는 여기서만 갈립니다.                                |
-| 컴포넌트 | `--comp-control-*`, `--comp-button-*`, `--comp-field-*`, `--comp-textarea-*`, `--comp-panel-*`, `--comp-card-*`, `--comp-dialog-*`, `--comp-badge-*`, `--comp-tabs-*`, `--comp-toast-*` | Button·Input·Textarea·Card·Dialog·Badge·Tabs·Toast의 높이, 여백, 글자, 모서리, 그림자, 주요 색. |
+| 컴포넌트 | `--comp-control-*`, `--comp-button-*`, `--comp-field-*`, `--comp-textarea-*`, `--comp-panel-*`, `--comp-card-*`, `--comp-dialog-*`, `--comp-badge-*`, `--comp-tabs-*`, `--comp-tooltip-*`, `--comp-toast-*` | Button·Input·Textarea·Card·Dialog·Badge·Tabs·Tooltip·Toast의 높이, 여백, 글자, 모서리, 그림자, 주요 색. |
 
 호환 별칭(`--primary`, `--palette-*` 등)은 앱의 기존 사용처를 위해서만 둡니다. 모두 `var(--sys-*)` 또는 `var(--ref-*)`를 가리킬 뿐 값을 직접 갖지 않으므로, 값은 3계층에서만 관리합니다. 새 코드는 `--sys-*`, `--comp-*`를 씁니다. 별칭 목록은 테마마다 `contract.json`의 `aliases`에 있습니다.
 
@@ -51,7 +51,7 @@ npm run storybook
 
 ## 공통 UI 구조
 
-- `src/components/ui`에 공통 마크업과 키보드 동작을 둡니다. JSX에는 서비스 분기가 없습니다. Button, Input, Textarea, Card, Badge, Dialog, Tabs, Toaster(sonner)는 모든 앱에 같은 파일로 들어갑니다. ImageGen은 Select, DataTable 등 9개 파일도 사용합니다.
+- `src/components/ui`에 공통 마크업과 키보드 동작을 둡니다. JSX에는 서비스 분기가 없습니다. Button, Input, Textarea, Card, Badge, Dialog, Tabs, Toaster(sonner)는 모든 앱에 같은 파일로 들어갑니다. ImageGen은 Select, DataTable 등 9개 파일도 사용합니다. Tooltip은 ImageGen을 뺀 나머지 앱에 들어갑니다. ImageGen은 사이드바가 쓰는 앱의 툴팁을 유지합니다.
 - `src/components/ui/appearance-base.ts`에 모든 테마가 함께 쓰는 Button·Input·Textarea·Card·Dialog·Badge 스타일(variant, size, hover, 포커스)을 둡니다. 크기·모서리·글자·색은 `--comp-*`와 `--sys-*`로 읽으므로 값을 바꿀 때는 `tokens.css`만 고칩니다. 모든 앱에 같은 파일로 들어갑니다.
 - 각 테마의 `src/themes/<theme>/appearance.ts`는 공통 스타일에 서비스 고유 클래스만 덧붙입니다. ImageGen의 `dark:` 우선순위, NemoDrop·JukeRoom의 눌림 표현과 링크 여백이 여기에 있습니다. 공통 파일은 클래스를 빼거나 서비스로 분기하지 않으므로, 한 테마에만 없는 클래스는 공통에 넣지 않습니다. 모든 테마의 variant·size와 슬롯 이름은 같아야 하며 타입 검사와 테스트가 확인합니다.
 - Storybook은 `src/components/ui/appearance.ts`로 모든 테마를 전환하고, 각 테마의 `preview.css`에서 앱과 같은 Tailwind 매핑을 씁니다. 문서 전체에 테마를 적용해 포털까지 전환합니다.
@@ -80,9 +80,9 @@ PR과 main 푸시마다 GitHub Actions(`.github/workflows/check.yml`)가 동기�
 | 테마     | 관리 파일 | 위치                                                                                                                                                    |
 | -------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | imagen   | 24개      | `components/ui/*` 20개, `styles/nemo.css`, `scripts/nemo-ui.mjs`                                                                                        |
-| nemodrop | 15개      | `components/ui/{button,input,textarea,card,badge,dialog,tabs,sliding-indicator,sonner,appearance,appearance-base}`, `styles/nemo.css`, 스크립트         |
-| jukeroom | 15개      | `src/components/ui/{button,input,textarea,card,badge,dialog,tabs,sliding-indicator,sonner,appearance,appearance-base}`, `src/styles/nemo.css`, 스크립트 |
-| nemonote | 15개      | jukeroom과 같은 위치 |
+| nemodrop | 16개      | `components/ui/{button,input,textarea,card,badge,dialog,tabs,tooltip,sliding-indicator,sonner,appearance,appearance-base}`, `styles/nemo.css`, 스크립트         |
+| jukeroom | 16개      | `src/components/ui/{button,input,textarea,card,badge,dialog,tabs,tooltip,sliding-indicator,sonner,appearance,appearance-base}`, `src/styles/nemo.css`, 스크립트 |
+| nemonote | 16개      | jukeroom과 같은 위치 |
 
 ```sh
 npm run ui:update                       # 원격 main의 한 커밋에서 가져오기

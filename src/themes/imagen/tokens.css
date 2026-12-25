@@ -318,6 +318,10 @@
   --comp-tabs-selected-shadow: var(--sys-shadow-raised);
   --comp-tabs-content-duration: 0ms;
 
+  --comp-tooltip-bg: var(--sys-color-foreground);
+  --comp-tooltip-fg: var(--sys-color-background);
+  --comp-tooltip-radius: var(--sys-radius-sm);
+
   --comp-toast-bg: var(--sys-color-popover);
   --comp-toast-fg: var(--sys-color-popover-foreground);
   --comp-toast-border: var(--sys-color-border);
